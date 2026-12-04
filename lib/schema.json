@@ -2206,6 +2206,24 @@
           "enum": [
             "Map"
           ]
+        },
+        "markerShape": {
+          "type": "string",
+          "enum": [
+            "dot",
+            "pin"
+          ],
+          "description": "Shape of the markers.",
+          "default": "dot"
+        },
+        "markerColor": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Hex colour of markers that don't set their own `color`."
+        },
+        "markerActionLabel": {
+          "type": "string",
+          "description": "Adds a button with this wording to the popup of each marker in `markersArrayPath` that has `launches`. It opens the first launch."
         }
       },
       "required": [
