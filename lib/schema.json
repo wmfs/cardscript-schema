@@ -1262,6 +1262,32 @@
           "description": "Wording of the button in the marker popup when markerClick is `confirm`.",
           "default": "Choose this address"
         },
+        "markerShape": {
+          "type": "string",
+          "enum": [
+            "pin",
+            "dot"
+          ],
+          "description": "Shape of the markers on the results map. The selected address is always a bigger pin.",
+          "default": "pin"
+        },
+        "markerColor": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Hex colour of the markers on the results map.",
+          "default": "#1d70b8"
+        },
+        "selectedMarkerColor": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Hex colour of the selected address's pin and its label on the results map.",
+          "default": "#d4351c"
+        },
+        "showSelectedMarkerLabel": {
+          "type": "boolean",
+          "description": "Show a short label (the first line of the address) next to the selected pin.",
+          "default": true
+        },
         "allowManualEntry": {
           "type": "boolean",
           "description": "Show 'I can't find the address' and let the user enter it by hand.",
