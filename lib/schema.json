@@ -1315,8 +1315,8 @@
         "currentLocationMarkerColor": {
           "type": "string",
           "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
-          "description": "Hex colour of the 'You are here' marker.",
-          "default": "#d4351c"
+          "description": "Hex colour of the 'You are here' marker (a dot, unlike the result pins).",
+          "default": "#1d70b8"
         },
         "allowManualEntry": {
           "type": "boolean",
@@ -2258,7 +2258,7 @@
         "selectedMarkerColor": {
           "type": "string",
           "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
-          "description": "Hex colour of markers with `selected: true` (a bigger pin, like the selected address in `Input.Address`). Defaults to the marker colour."
+          "description": "Hex colour of markers with `selected: true` (a bigger pin, like the selected address in `Input.Address`). Defaults to the marker colour. Such a marker can also set `selectedLabel`, e.g. `{{ data.gazetteer.addressLabel }}`, shown next to the pin and cut to the first part of the address."
         },
         "markerOutlineColor": {
           "type": "string",
