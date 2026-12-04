@@ -1288,6 +1288,36 @@
           "description": "Show a short label (the first line of the address) next to the selected pin.",
           "default": true
         },
+        "markerOutlineColor": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Hex colour of the pin outline and centre, and the halo around the selected label.",
+          "default": "#ffffff"
+        },
+        "popupActionColor": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Hex colour of the button in a marker popup.",
+          "default": "#00703c"
+        },
+        "popupActionTextColor": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Hex colour of the text on the button in a marker popup.",
+          "default": "#ffffff"
+        },
+        "popupSecondaryTextColor": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Hex colour of the lines after the first in a marker popup.",
+          "default": "#505a5f"
+        },
+        "currentLocationMarkerColor": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Hex colour of the 'You are here' marker.",
+          "default": "#d4351c"
+        },
         "allowManualEntry": {
           "type": "boolean",
           "description": "Show 'I can't find the address' and let the user enter it by hand.",
@@ -2224,6 +2254,35 @@
         "markerActionLabel": {
           "type": "string",
           "description": "Adds a button with this wording to the popup of each marker in `markersArrayPath` that has `launches`. It opens the first launch."
+        },
+        "selectedMarkerColor": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Hex colour of markers with `selected: true` (a bigger pin, like the selected address in `Input.Address`). Defaults to the marker colour."
+        },
+        "markerOutlineColor": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Hex colour of the pin outline and centre, and the halo around the selected label.",
+          "default": "#ffffff"
+        },
+        "popupActionColor": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Hex colour of the button in a marker popup.",
+          "default": "#00703c"
+        },
+        "popupActionTextColor": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Hex colour of the text on the button in a marker popup.",
+          "default": "#ffffff"
+        },
+        "popupSecondaryTextColor": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Hex colour of the lines after the first in a marker popup.",
+          "default": "#505a5f"
         }
       },
       "required": [
