@@ -2255,10 +2255,19 @@
           "type": "string",
           "description": "Adds a button with this wording to the popup of each marker in `markersArrayPath` that has `launches`. It opens the first launch."
         },
+        "markerDetails": {
+          "type": "string",
+          "enum": [
+            "popup",
+            "panel"
+          ],
+          "description": "Where a clicked marker's details show: `popup` next to the marker, or `panel` over the left of the map (the map moves so the marker stays in view, and hovering a marker shows a tooltip).",
+          "default": "popup"
+        },
         "selectedMarkerColor": {
           "type": "string",
           "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
-          "description": "Hex colour of markers with `selected: true` (a bigger pin, like the selected address in `Input.Address`). Defaults to the marker colour. Such a marker can also set `selectedLabel`, e.g. `{{ data.gazetteer.addressLabel }}`, shown next to the pin and cut to the first part of the address."
+          "description": "Hex colour of a selected marker: one with `selected: true` (a bigger pin, like the selected address in `Input.Address`), or one whose details are open in the panel (`markerDetails: panel`). Defaults to the marker colour. A `selected: true` marker can also set `selectedLabel`, e.g. `{{ data.gazetteer.addressLabel }}`, shown next to the pin and cut to the first part of the address."
         },
         "markerOutlineColor": {
           "type": "string",
