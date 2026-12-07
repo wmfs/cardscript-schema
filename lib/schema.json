@@ -1299,6 +1299,11 @@
           "description": "Zoom of the chosen address's still map.",
           "default": 16
         },
+        "groupMarkersWithin": {
+          "type": "number",
+          "description": "Results map: addresses within this many metres share one pin with a count (0 = only the exact same spot, max 100).",
+          "default": 10
+        },
         "markerShape": {
           "type": "string",
           "enum": [
