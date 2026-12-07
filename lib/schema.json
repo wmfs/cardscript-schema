@@ -1262,6 +1262,43 @@
           "description": "Wording of the button in the marker popup when markerClick is `confirm`.",
           "default": "Choose this address"
         },
+        "text": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Replaces any of the picker's wording by key, e.g. `{ \"cantFind\": \"Address not listed?\" }` (keys: tymly-address-picker README)."
+        },
+        "map": {
+          "type": "object",
+          "description": "Settings for the picker's maps: `mapStyles`, `zoom`, `flyToZoom`, `geolocationZoom`, `height`, `panelWidth`, `focusColor`, `fitMaxZoom`, `text`."
+        },
+        "defaultCentre": {
+          "type": "object",
+          "properties": {
+            "latitude": {
+              "type": "number"
+            },
+            "longitude": {
+              "type": "number"
+            }
+          },
+          "description": "Where the manual entry pin starts when the user's location isn't known.",
+          "default": {
+            "latitude": 52.4862,
+            "longitude": -1.8904
+          }
+        },
+        "staticMapStyle": {
+          "type": "string",
+          "description": "Mapbox style (\"owner/style\") of the chosen address's still map.",
+          "default": "mapbox/streets-v11"
+        },
+        "staticMapZoom": {
+          "type": "number",
+          "description": "Zoom of the chosen address's still map.",
+          "default": 16
+        },
         "markerShape": {
           "type": "string",
           "enum": [
@@ -2236,6 +2273,94 @@
           "enum": [
             "Map"
           ]
+        },
+        "mapStyles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "style": {
+                "type": "string"
+              },
+              "pitch": {
+                "type": "number"
+              },
+              "bearing": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "value",
+              "style"
+            ]
+          },
+          "description": "Map styles to switch between (one hides the switch). Default: Streets, Satellite, 3D Buildings."
+        },
+        "zoom": {
+          "type": "number",
+          "description": "Starting zoom.",
+          "default": 16
+        },
+        "flyToZoom": {
+          "type": "number",
+          "description": "Zoom when the map flies to a point.",
+          "default": 15
+        },
+        "geolocationZoom": {
+          "type": "number",
+          "description": "Zoom when centred on the user's location.",
+          "default": 9
+        },
+        "fitMaxZoom": {
+          "type": "number",
+          "description": "Closest zoom when fitting several markers into view.",
+          "default": 17
+        },
+        "panelWidth": {
+          "type": "number",
+          "description": "Width in px of the details panel (`markerDetails: panel`).",
+          "default": 320
+        },
+        "focusColor": {
+          "type": "string",
+          "description": "Keyboard focus outline colour in the details panel.",
+          "default": "#ffdd00"
+        },
+        "mapHeight": {
+          "type": "string",
+          "description": "Map height (CSS). Default 50vh, or 300px on small screens."
+        },
+        "mapText": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Map wording: `close`, `scrollForMore`, `details`."
+        },
+        "labelFont": {
+          "type": [
+            "array",
+            "string"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "Font stack for text drawn on the map (labels, counts), from the map style's fonts.",
+          "default": [
+            "Open Sans Semibold",
+            "Arial Unicode MS Bold"
+          ]
+        },
+        "tooltipMaxWidth": {
+          "type": "string",
+          "description": "Max width of the hover tooltip, e.g. `260px`.",
+          "default": "260px"
         },
         "markerShape": {
           "type": "string",
