@@ -870,6 +870,10 @@
         "value": {
           "type": "string",
           "description": "The value of the fact."
+        },
+        "showWhen": {
+          "type": "string",
+          "description": "Expression deciding whether this fact is shown, e.g. `data.source === 'OTHER'`. Replaces the automatic hiding of empty values, so use `\"true\"` to always show this one fact. (There is no per-fact `showIfUndefined`: `showWhen` covers it.)"
         }
       },
       "required": [
@@ -893,6 +897,11 @@
           "items": {
             "$ref": "#/definitions/Fact"
           }
+        },
+        "showAllIfUndefined": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show every fact even when its value is empty. By default a fact whose `value` refers only to empty data is hidden. A fact with its own `showWhen` is not affected."
         },
         "type": {
           "type": "string",
