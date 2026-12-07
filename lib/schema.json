@@ -138,16 +138,10 @@
           "$ref": "#/definitions/Action.Submit"
         },
         {
-          "$ref": "#/definitions/Action.ShowCard"
-        },
-        {
           "$ref": "#/definitions/Action.OpenUrl"
         },
         {
           "$ref": "#/definitions/Action.Cancel"
-        },
-        {
-          "$ref": "#/definitions/Action.Save"
         },
         {
           "$ref": "#/definitions/Action.PushCard"
@@ -316,58 +310,6 @@
       ],
       "type": "object"
     },
-    "Action.Save": {
-      "type": "object",
-      "additionalProperties": true,
-      "description": "Allows to save a form to continue later.",
-      "properties": {
-        "type": {
-          "type": "string",
-          "description": "Must be `\"Action.Save\"`."
-        },
-        "title": {
-          "type": "string",
-          "description": "Label for button or link that represents this action."
-        },
-        "iconUrl": {
-          "type": "string",
-          "format": "uri",
-          "description": "Optional icon to be shown on the action in conjunction with the title",
-          "version": "1.1"
-        }
-      },
-      "required": [
-        "type"
-      ]
-    },
-    "Action.ShowCard": {
-      "type": "object",
-      "additionalProperties": true,
-      "description": "Defines an AdaptiveCard which is shown to the user when the button or link is clicked.",
-      "properties": {
-        "type": {
-          "type": "string",
-          "description": "Must be `\"Action.ShowCard\"`."
-        },
-        "title": {
-          "type": "string",
-          "description": "Label for button or link that represents this action."
-        },
-        "iconUrl": {
-          "type": "string",
-          "format": "uri",
-          "description": "Optional icon to be shown on the action in conjunction with the title",
-          "version": "1.1"
-        },
-        "card": {
-          "$ref": "#/definitions/AdaptiveCard"
-        }
-      },
-      "required": [
-        "type",
-        "card"
-      ]
-    },
     "Action.Submit": {
       "type": "object",
       "additionalProperties": true,
@@ -486,49 +428,6 @@
         "type"
       ]
     },
-    "AddressBlock": {
-      "additionalProperties": true,
-      "type": "object",
-      "description": "Displays an address.",
-      "version": "1.1",
-      "allOf": [
-        {
-          "$ref": "#/definitions/CardElement"
-        }
-      ],
-      "properties": {
-        "type": {
-          "type": "string",
-          "description": "Must be `\"AddressBlock\"`.",
-          "enum": [
-            "AddressBlock"
-          ]
-        },
-        "title": {
-          "type": "string",
-          "description": "Title of the AddressBlock.",
-          "default": "Address"
-        },
-        "dataPath": {
-          "type": "string",
-          "description": "Points to the holding the address."
-        },
-        "multiline": {
-          "type": "boolean",
-          "default": true,
-          "description": "Wether the address in multiple lines."
-        },
-        "lineDelimited": {
-          "type": "string",
-          "default": ",",
-          "description": "The string of character(s) which the address is delimited by."
-        }
-      },
-      "required": [
-        "type",
-        "dataPath"
-      ]
-    },
     "CardElement": {
       "additionalProperties": true,
       "properties": {
@@ -628,16 +527,10 @@
               "$ref": "#/definitions/Input.Email"
             },
             {
-              "$ref": "#/definitions/Input.Currency"
-            },
-            {
               "$ref": "#/definitions/Input.Address"
             },
             {
               "$ref": "#/definitions/Input.ApiLookup"
-            },
-            {
-              "$ref": "#/definitions/Input.Gender"
             },
             {
               "$ref": "#/definitions/Input.Name"
@@ -652,13 +545,7 @@
               "$ref": "#/definitions/Input.DateTime"
             },
             {
-              "$ref": "#/definitions/AddressBlock"
-            },
-            {
               "$ref": "#/definitions/Map"
-            },
-            {
-              "$ref": "#/definitions/PhaseBanner"
             },
             {
               "$ref": "#/definitions/Separator"
@@ -755,9 +642,13 @@
           "type": "string",
           "description": "Text to be displayed in chip."
         },
+        "colour": {
+          "type": "string",
+          "description": "Colour of the chip"
+        },
         "color": {
           "type": "string",
-          "description": "Color of the chip"
+          "description": "Alias of `colour`."
         }
       },
       "required": [
@@ -911,19 +802,6 @@
             "Container"
           ]
         },
-        "color": {
-          "type": "string",
-          "description": "Controls the color of the Container.",
-          "enum": [
-            "default",
-            "dark",
-            "light",
-            "accent",
-            "good",
-            "warning",
-            "attention"
-          ]
-        },
         "items": {
           "description": "The card elements to render inside the `Container`.",
           "$ref": "#/definitions/CardElements"
@@ -958,6 +836,23 @@
             "bottom"
           ],
           "version": "1.1"
+        },
+        "colour": {
+          "type": "string",
+          "description": "Controls the colour of the Container.",
+          "enum": [
+            "default",
+            "dark",
+            "light",
+            "accent",
+            "good",
+            "warning",
+            "attention"
+          ]
+        },
+        "color": {
+          "type": "string",
+          "description": "Alias of `colour`."
         }
       },
       "required": [
@@ -1351,45 +1246,6 @@
         "choices"
       ]
     },
-    "Input.Currency": {
-      "additionalProperties": true,
-      "type": "object",
-      "description": "Lets a user enter a currency value.",
-      "allOf": [
-        {
-          "$ref": "#/definitions/CardElement"
-        }
-      ],
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the value. Used to identify collected input when the Submit action is performed."
-        },
-        "type": {
-          "type": "string",
-          "description": "Must be `\"Input.Currency\"`.",
-          "enum": [
-            "Input.Currency"
-          ]
-        },
-        "placeholder": {
-          "type": "string",
-          "description": "Description of the input desired. Displayed when no text has been input."
-        },
-        "max": {
-          "type": "number",
-          "description": "Hint of maximum value (may be ignored by some clients)."
-        },
-        "min": {
-          "type": "number",
-          "description": "Hint of minimum value (may be ignored by some clients)."
-        }
-      },
-      "required": [
-        "type",
-        "id"
-      ]
-    },
     "Input.Date": {
       "additionalProperties": true,
       "type": "object",
@@ -1531,57 +1387,6 @@
           "enum": [
             "Input.FileUpload"
           ]
-        }
-      },
-      "required": [
-        "type",
-        "id"
-      ]
-    },
-    "Input.Gender": {
-      "additionalProperties": true,
-      "type": "object",
-      "description": "Lets a user enter a gender.",
-      "allOf": [
-        {
-          "$ref": "#/definitions/CardElement"
-        }
-      ],
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the value. Used to identify collected input when the Submit action is performed."
-        },
-        "type": {
-          "type": "string",
-          "description": "Must be `\"Input.Gender\"`.",
-          "enum": [
-            "Input.Gender"
-          ]
-        },
-        "term": {
-          "type": "string",
-          "description": "Whether the gender or sex should be asked.",
-          "enum": [
-            "sex",
-            "gender"
-          ],
-          "default": "gender"
-        },
-        "preferNotToSay": {
-          "type": "boolean",
-          "description": "Includes Prefer not to say gender in list.",
-          "default": false
-        },
-        "preferToSelfDescribe": {
-          "type": "boolean",
-          "description": "Includes Prefer not to self describe gender in list.",
-          "default": false
-        },
-        "includeTransgender": {
-          "type": "boolean",
-          "description": "Includes transgender in list.",
-          "default": false
         }
       },
       "required": [
@@ -2176,7 +1981,7 @@
     "Media": {
       "additionalProperties": true,
       "type": "object",
-      "description": "Displays a media player for audio or video content.",
+      "description": "Not supported yet. Displays a media player for audio or video content.",
       "version": "1.1",
       "allOf": [
         {
@@ -2215,7 +2020,7 @@
     "MediaSource": {
       "additionalProperties": true,
       "type": "object",
-      "description": "Defines a source for a Media element",
+      "description": "Not supported yet. Defines a source for a Media element",
       "version": "1.1",
       "properties": {
         "type": {
@@ -2240,37 +2045,6 @@
         "type",
         "mimeType",
         "url"
-      ]
-    },
-    "PhaseBanner": {
-      "additionalProperties": true,
-      "type": "object",
-      "description": "Displays a banner highlighting a phase.",
-      "version": "1.1",
-      "allOf": [
-        {
-          "$ref": "#/definitions/CardElement"
-        }
-      ],
-      "properties": {
-        "type": {
-          "type": "string",
-          "description": "Must be `\"PhaseBanner\"`.",
-          "enum": [
-            "PhaseBanner"
-          ]
-        },
-        "phase": {
-          "type": "string",
-          "description": "The phase which the service is in.",
-          "enum": [
-            "alpha",
-            "beta"
-          ]
-        }
-      },
-      "required": [
-        "type"
       ]
     },
     "Separator": {
@@ -2486,19 +2260,6 @@
         }
       ],
       "properties": {
-        "color": {
-          "type": "string",
-          "description": "Controls the color of `TextBlock` elements.",
-          "enum": [
-            "default",
-            "dark",
-            "light",
-            "accent",
-            "good",
-            "warning",
-            "attention"
-          ]
-        },
         "horizontalAlignment": {
           "$ref": "#/definitions/HorizontalAlignment"
         },
@@ -2546,6 +2307,23 @@
           "type": "boolean",
           "description": "If `true`, allow text to wrap. Otherwise, text is clipped.",
           "default": true
+        },
+        "colour": {
+          "type": "string",
+          "description": "Controls the colour of `TextBlock` elements.",
+          "enum": [
+            "default",
+            "dark",
+            "light",
+            "accent",
+            "good",
+            "warning",
+            "attention"
+          ]
+        },
+        "color": {
+          "type": "string",
+          "description": "Alias of `colour`."
         }
       },
       "required": [
