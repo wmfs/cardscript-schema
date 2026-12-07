@@ -1271,7 +1271,7 @@
         },
         "map": {
           "type": "object",
-          "description": "Settings for the picker's maps: `mapStyles`, `zoom`, `flyToZoom`, `geolocationZoom`, `height`, `panelWidth`, `focusColor`, `fitMaxZoom`, `text`."
+          "description": "Settings for the picker's maps: `mapStyles`, `zoom`, `flyToZoom`, `geolocationZoom`, `height`, `panelWidth`, `focusColor`, `fitMaxZoom`, `recentre`, `text`."
         },
         "defaultCentre": {
           "type": "object",
@@ -2322,6 +2322,11 @@
           "description": "Closest zoom when fitting several markers into view.",
           "default": 17
         },
+        "recentre": {
+          "type": "boolean",
+          "description": "Recentre button under the zoom buttons: back to the selected marker, else the starting view. Not shown on locked maps.",
+          "default": true
+        },
         "panelWidth": {
           "type": "number",
           "description": "Width in px of the details panel (`markerDetails: panel`).",
@@ -2341,7 +2346,7 @@
           "additionalProperties": {
             "type": "string"
           },
-          "description": "Map wording: `close`, `scrollForMore`, `details`."
+          "description": "Map wording: `close`, `scrollForMore`, `details`, `recentreSelected`, `recentreStart`."
         },
         "labelFont": {
           "type": [
