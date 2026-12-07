@@ -642,13 +642,9 @@
           "type": "string",
           "description": "Text to be displayed in chip."
         },
-        "colour": {
-          "type": "string",
-          "description": "Colour of the chip"
-        },
         "color": {
           "type": "string",
-          "description": "Alias of `colour`."
+          "description": "Color of the chip"
         }
       },
       "required": [
@@ -802,6 +798,19 @@
             "Container"
           ]
         },
+        "color": {
+          "type": "string",
+          "description": "Controls the color of the Container.",
+          "enum": [
+            "default",
+            "dark",
+            "light",
+            "accent",
+            "good",
+            "warning",
+            "attention"
+          ]
+        },
         "items": {
           "description": "The card elements to render inside the `Container`.",
           "$ref": "#/definitions/CardElements"
@@ -836,23 +845,6 @@
             "bottom"
           ],
           "version": "1.1"
-        },
-        "colour": {
-          "type": "string",
-          "description": "Controls the colour of the Container.",
-          "enum": [
-            "default",
-            "dark",
-            "light",
-            "accent",
-            "good",
-            "warning",
-            "attention"
-          ]
-        },
-        "color": {
-          "type": "string",
-          "description": "Alias of `colour`."
         }
       },
       "required": [
@@ -2260,6 +2252,19 @@
         }
       ],
       "properties": {
+        "color": {
+          "type": "string",
+          "description": "Controls the color of `TextBlock` elements.",
+          "enum": [
+            "default",
+            "dark",
+            "light",
+            "accent",
+            "good",
+            "warning",
+            "attention"
+          ]
+        },
         "horizontalAlignment": {
           "$ref": "#/definitions/HorizontalAlignment"
         },
@@ -2307,23 +2312,6 @@
           "type": "boolean",
           "description": "If `true`, allow text to wrap. Otherwise, text is clipped.",
           "default": true
-        },
-        "colour": {
-          "type": "string",
-          "description": "Controls the colour of `TextBlock` elements.",
-          "enum": [
-            "default",
-            "dark",
-            "light",
-            "accent",
-            "good",
-            "warning",
-            "attention"
-          ]
-        },
-        "color": {
-          "type": "string",
-          "description": "Alias of `colour`."
         }
       },
       "required": [
