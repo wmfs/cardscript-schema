@@ -1262,6 +1262,34 @@
           "description": "Wording of the button in the marker popup when markerClick is `confirm`.",
           "default": "Choose this address"
         },
+        "nearbyEndpoint": {
+          "type": [
+            "string",
+            "boolean"
+          ],
+          "description": "Endpoint that finds addresses near the pin on the manual entry map, to offer them and suggest the street, town, county and postcode. `false` turns it off.",
+          "default": "wmfs_addressPickerNearby_1_0"
+        },
+        "nearbyRadius": {
+          "type": "integer",
+          "description": "Metres from the pin to look for existing addresses to offer (\"Is it one of these?\").",
+          "default": 40
+        },
+        "suggestRadius": {
+          "type": "integer",
+          "description": "Metres from the pin to look for a street, town, county and postcode to suggest.",
+          "default": 250
+        },
+        "nearbyLimit": {
+          "type": "integer",
+          "description": "Most existing addresses to offer.",
+          "default": 3
+        },
+        "showFieldHints": {
+          "type": "boolean",
+          "description": "Show \"Did you mean \u2026?\" under manual entry fields that differ from what the pin suggests.",
+          "default": true
+        },
         "markerShape": {
           "type": "string",
           "enum": [
