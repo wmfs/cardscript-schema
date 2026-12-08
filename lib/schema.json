@@ -1167,7 +1167,7 @@
     "Input.Address": {
       "additionalProperties": true,
       "type": "object",
-      "description": "Lets a user enter an address.",
+      "description": "Lets a user find an address in the gazetteer, or enter one by hand. Writes the selected UPRN to `id`, plus addressLabel, selectedAddress, cannotFindAddress and the manual entry fields (all prefixed with `idPrefix_` when set).",
       "allOf": [
         {
           "$ref": "#/definitions/CardElement"
@@ -1176,7 +1176,7 @@
       "properties": {
         "id": {
           "type": "string",
-          "description": "Unique identifier for the value. Used to identify collected input when the Submit action is performed."
+          "description": "Where the selected UPRN is written. Used to identify collected input when the Submit action is performed."
         },
         "type": {
           "type": "string",
@@ -1184,6 +1184,214 @@
           "enum": [
             "Input.Address"
           ]
+        },
+        "idPrefix": {
+          "type": "string",
+          "description": "Prefix for the other values the picker writes, e.g. `home` gives `home_cannotFindAddress`. Use when a card has more than one address picker."
+        },
+        "title": {
+          "type": "string",
+          "description": "Label for the search box.",
+          "default": "Find the address"
+        },
+        "subtitle": {
+          "type": "string",
+          "description": "Hint under the label. Use an empty string to hide it.",
+          "default": "Start typing a postcode, street, building name or UPRN."
+        },
+        "placeholder": {
+          "type": "string",
+          "description": "Placeholder text in the search box."
+        },
+        "searchEndpoint": {
+          "type": "string",
+          "description": "State machine that runs the search.",
+          "default": "wmfs_addressPickerSearch_1_0"
+        },
+        "detailsEndpoint": {
+          "type": [
+            "string",
+            "boolean"
+          ],
+          "description": "State machine that returns property details (masking number, classification, status, hierarchy) once an address is chosen. Set to false to turn off.",
+          "default": "wmfs_addressPickerDetails_1_0"
+        },
+        "searchFields": {
+          "type": [
+            "string",
+            "array"
+          ],
+          "description": "Search fields to pass to the search endpoint."
+        },
+        "resultsPerPage": {
+          "type": "integer",
+          "description": "Results shown per page (1 to 50).",
+          "default": 8
+        },
+        "tooManyResults": {
+          "type": "integer",
+          "description": "Above this many matches, the user is asked to narrow the search instead of seeing results.",
+          "default": 500
+        },
+        "searchAsYouType": {
+          "type": "boolean",
+          "description": "Search as the user types (3 or more characters), as well as on Enter and the Search button.",
+          "default": true
+        },
+        "allowGeoLocation": {
+          "type": "boolean",
+          "description": "Show 'Use my current location'.",
+          "default": true
+        },
+        "showMap": {
+          "type": "boolean",
+          "description": "Show maps: results on a map, the chosen address and a pin on manual entry.",
+          "default": true
+        },
+        "markerClick": {
+          "type": "string",
+          "enum": [
+            "confirm",
+            "select"
+          ],
+          "description": "What clicking a marker on the results map does. `confirm` shows the address with a button to choose it; `select` chooses it straight away.",
+          "default": "confirm"
+        },
+        "markerActionLabel": {
+          "type": "string",
+          "description": "Wording of the button in the marker popup when markerClick is `confirm`.",
+          "default": "Choose this address"
+        },
+        "text": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Replaces any of the picker's wording by key, e.g. `{ \"cantFind\": \"Address not listed?\" }` (keys: tymly-address-picker README)."
+        },
+        "map": {
+          "type": "object",
+          "description": "Settings for the picker's maps: `mapStyles`, `zoom`, `flyToZoom`, `geolocationZoom`, `height`, `panelWidth`, `focusColor`, `fitMaxZoom`, `recentre`, `text`."
+        },
+        "defaultCentre": {
+          "type": "object",
+          "properties": {
+            "latitude": {
+              "type": "number"
+            },
+            "longitude": {
+              "type": "number"
+            }
+          },
+          "description": "Where the manual entry pin starts when the user's location isn't known.",
+          "default": {
+            "latitude": 52.4862,
+            "longitude": -1.8904
+          }
+        },
+        "staticMapStyle": {
+          "type": "string",
+          "description": "Mapbox style (\"owner/style\") of the chosen address's still map.",
+          "default": "mapbox/streets-v11"
+        },
+        "staticMapZoom": {
+          "type": "number",
+          "description": "Zoom of the chosen address's still map.",
+          "default": 16
+        },
+        "groupMarkersWithin": {
+          "type": "number",
+          "description": "Results map: addresses within this many metres share one pin with a count (0 = only the exact same spot, max 100).",
+          "default": 10
+        },
+        "markerShape": {
+          "type": "string",
+          "enum": [
+            "pin",
+            "dot"
+          ],
+          "description": "Shape of the markers on the results map. The selected address is always a bigger pin.",
+          "default": "pin"
+        },
+        "markerColor": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Hex colour of the markers on the results map.",
+          "default": "#1d70b8"
+        },
+        "selectedMarkerColor": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Hex colour of the selected address's pin and its label on the results map.",
+          "default": "#d4351c"
+        },
+        "showSelectedMarkerLabel": {
+          "type": "boolean",
+          "description": "Show a short label (the first line of the address) next to the selected pin.",
+          "default": true
+        },
+        "markerOutlineColor": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Hex colour of the pin outline and centre, and the halo around the selected label.",
+          "default": "#ffffff"
+        },
+        "popupActionColor": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Hex colour of the button in a marker popup.",
+          "default": "#00703c"
+        },
+        "popupActionTextColor": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Hex colour of the text on the button in a marker popup.",
+          "default": "#ffffff"
+        },
+        "popupSecondaryTextColor": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Hex colour of the lines after the first in a marker popup.",
+          "default": "#505a5f"
+        },
+        "currentLocationMarkerColor": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Hex colour of the 'You are here' marker (a dot, unlike the result pins).",
+          "default": "#1d70b8"
+        },
+        "allowManualEntry": {
+          "type": "boolean",
+          "description": "Show 'I can't find the address' and let the user enter it by hand.",
+          "default": true
+        },
+        "manualEntryTitle": {
+          "type": "string",
+          "description": "Heading for manual entry.",
+          "default": "Enter the address"
+        },
+        "manualEntryNotice": {
+          "type": "string",
+          "description": "Notice shown above manual entry. Use an empty string to hide it."
+        },
+        "manualEntryFields": {
+          "type": "array",
+          "description": "Fields for manual entry, in order. Each is a key (buildingName, addressLine1, addressLine2, townOrCity, county, postcode) or an object with key and optional title, hint, required, postcode and message.",
+          "default": [
+            "addressLine1",
+            "addressLine2",
+            "townOrCity",
+            "county",
+            "postcode"
+          ]
+        },
+        "onSelectionEndpoint": {
+          "type": "object",
+          "description": "State machine to run when an address is chosen: `name` and optional `params` ({{ }} templates against data). Its output is merged into the card data."
+        },
+        "validation": {
+          "type": "object",
+          "description": "`required` (default true), `requiredIf` (expression) and `message`."
         }
       },
       "required": [
@@ -2070,6 +2278,155 @@
           "enum": [
             "Map"
           ]
+        },
+        "mapStyles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "style": {
+                "type": "string"
+              },
+              "pitch": {
+                "type": "number"
+              },
+              "bearing": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "value",
+              "style"
+            ]
+          },
+          "description": "Map styles to switch between (one hides the switch). Default: Streets, Satellite, 3D Buildings."
+        },
+        "zoom": {
+          "type": "number",
+          "description": "Starting zoom.",
+          "default": 16
+        },
+        "flyToZoom": {
+          "type": "number",
+          "description": "Zoom when the map flies to a point.",
+          "default": 15
+        },
+        "geolocationZoom": {
+          "type": "number",
+          "description": "Zoom when centred on the user's location.",
+          "default": 9
+        },
+        "fitMaxZoom": {
+          "type": "number",
+          "description": "Closest zoom when fitting several markers into view.",
+          "default": 17
+        },
+        "recentre": {
+          "type": "boolean",
+          "description": "Recentre button under the zoom buttons: back to the selected marker, else the starting view. Not shown on locked maps.",
+          "default": true
+        },
+        "panelWidth": {
+          "type": "number",
+          "description": "Width in px of the details panel (`markerDetails: panel`).",
+          "default": 320
+        },
+        "focusColor": {
+          "type": "string",
+          "description": "Keyboard focus outline colour in the details panel.",
+          "default": "#ffdd00"
+        },
+        "mapHeight": {
+          "type": "string",
+          "description": "Map height (CSS). Default 50vh, or 300px on small screens."
+        },
+        "mapText": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Map wording: `close`, `scrollForMore`, `details`, `recentreSelected`, `recentreStart`."
+        },
+        "labelFont": {
+          "type": [
+            "array",
+            "string"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "Font stack for text drawn on the map (labels, counts), from the map style's fonts.",
+          "default": [
+            "Open Sans Semibold",
+            "Arial Unicode MS Bold"
+          ]
+        },
+        "tooltipMaxWidth": {
+          "type": "string",
+          "description": "Max width of the hover tooltip, e.g. `260px`.",
+          "default": "260px"
+        },
+        "markerShape": {
+          "type": "string",
+          "enum": [
+            "dot",
+            "pin"
+          ],
+          "description": "Shape of the markers.",
+          "default": "dot"
+        },
+        "markerColor": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Hex colour of markers that don't set their own `color`."
+        },
+        "markerActionLabel": {
+          "type": "string",
+          "description": "Adds a button with this wording to the popup of each marker in `markersArrayPath` that has `launches`. It opens the first launch."
+        },
+        "markerDetails": {
+          "type": "string",
+          "enum": [
+            "popup",
+            "panel"
+          ],
+          "description": "Where a clicked marker's details show: `popup` next to the marker, or `panel` over the left of the map (the map moves so the marker stays in view, and hovering a marker shows a tooltip).",
+          "default": "popup"
+        },
+        "selectedMarkerColor": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Hex colour of a selected marker: one with `selected: true` (a bigger pin, like the selected address in `Input.Address`), or one whose details are open in the panel (`markerDetails: panel`). Defaults to the marker colour. A `selected: true` marker can also set `selectedLabel`, e.g. `{{ data.gazetteer.addressLabel }}`, shown next to the pin and cut to the first part of the address."
+        },
+        "markerOutlineColor": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Hex colour of the pin outline and centre, and the halo around the selected label.",
+          "default": "#ffffff"
+        },
+        "popupActionColor": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Hex colour of the button in a marker popup.",
+          "default": "#00703c"
+        },
+        "popupActionTextColor": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Hex colour of the text on the button in a marker popup.",
+          "default": "#ffffff"
+        },
+        "popupSecondaryTextColor": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Hex colour of the lines after the first in a marker popup.",
+          "default": "#505a5f"
         }
       },
       "required": [
