@@ -1271,7 +1271,7 @@
         },
         "map": {
           "type": "object",
-          "description": "Settings for the picker's maps: `mapStyles`, `zoom`, `flyToZoom`, `geolocationZoom`, `height`, `panelWidth`, `focusColor`, `fitMaxZoom`, `recentre`, `text`."
+          "description": "Settings for the picker's maps: `mapStyles`, `zoom`, `flyToZoom`, `geolocationZoom`, `height`, `panelWidth`, `focusColor`, `fitMaxZoom`, `recentre`, `text`, `scale`, `fullscreen`, `geolocate`, `hidePoi`."
         },
         "defaultCentre": {
           "type": "object",
@@ -2331,6 +2331,26 @@
           "type": "boolean",
           "description": "Recentre button under the zoom buttons: back to the selected marker, else the starting view. Not shown on locked maps.",
           "default": true
+        },
+        "scale": {
+          "type": "boolean",
+          "description": "Distance bar (metric) in the bottom left of the map.",
+          "default": false
+        },
+        "fullscreen": {
+          "type": "boolean",
+          "description": "Full screen button. Not offered where the browser can't, e.g. iPhone Safari.",
+          "default": false
+        },
+        "geolocate": {
+          "type": "boolean",
+          "description": "\"My location\" button: shows the user's position and accuracy, and follows them. Not shown on locked maps.",
+          "default": false
+        },
+        "hidePoi": {
+          "type": "boolean",
+          "description": "Hides the map style's points of interest (shop, restaurant and other place icons), so they don't compete with the markers.",
+          "default": false
         },
         "panelWidth": {
           "type": "number",
