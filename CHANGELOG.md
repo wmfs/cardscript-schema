@@ -1,3 +1,14 @@
+## [1.40.0](https://github.com/wmfs/cardscript-schema/compare/v1.39.0...v1.40.0) (2026-12-08)
+
+### New Feature(s) :rocket:
+
+* [sc-34700] Address picker (Input.Address) and consistent map pins and popups ([#343](https://github.com/wmfs/cardscript-schema/issues/343)) ([fe67403](https://github.com/wmfs/cardscript-schema/commit/fe674031643f1443e46e4a51c0aa8d8ea502ef4d))
+
+### CICD Configuration Changes :construction_worker:
+
+* add tymly-ci commit check [sc-34622] ([627b584](https://github.com/wmfs/cardscript-schema/commit/627b584a071bf2c2ee838691e2dc1e66ff7ce5ce))
+* use wmfs/tymly-ci@1 [sc-34622] ([#342](https://github.com/wmfs/cardscript-schema/issues/342)) ([0a9ae28](https://github.com/wmfs/cardscript-schema/commit/0a9ae2817daeada8e8bbee2f856b35733f218eba))
+
 ## [1.39.0](https://github.com/wmfs/cardscript-schema/compare/v1.38.1...v1.39.0) (2026-10-30)
 
 ### Build system dependencies :hammer:
