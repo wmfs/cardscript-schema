@@ -16,10 +16,11 @@ toSkip.forEach(element => {
 describe('Run some manifestation tests', () => {
   it('should check all required elements are present', () => {
     const result = manifestor()
-    Object.values(result.elements).forEach(element => {
-      expect(requiredElements.includes(element.type)).to.equal(true)
-      requiredElements.splice(requiredElements.indexOf(element.type), 1)
-    })
-    expect(requiredElements.length).to.equal(33)
+    const listed = [...result.elements, ...result.containers, ...result.inputs, ...result.actions].map(e => e.type)
+    for (const type of listed) expect(requiredElements, type).to.include(type)
+    // every element and action type a card can use is in the manifest
+    const D = schema.definitions
+    const usable = [...D.CardElements.allOf[0].items[0].anyOf, ...D.Action.anyOf].map(r => r.$ref.split('/').pop()).filter(t => t !== 'Action')
+    for (const type of usable) expect(listed, type).to.include(type)
   })
 })

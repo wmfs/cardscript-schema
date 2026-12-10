@@ -157,6 +157,21 @@
         },
         {
           "$ref": "#/definitions/Action.RefreshWatching"
+        },
+        {
+          "$ref": "#/definitions/Action.CopyToClipboard"
+        },
+        {
+          "$ref": "#/definitions/Action.ApiLookup"
+        },
+        {
+          "$ref": "#/definitions/Action.PrintCard"
+        },
+        {
+          "$ref": "#/definitions/Action.NextTab"
+        },
+        {
+          "$ref": "#/definitions/Action.PreviousTab"
         }
       ]
     },
@@ -172,12 +187,6 @@
         "title": {
           "$ref": "#/definitions/attribute.title"
         },
-        "iconUrl": {
-          "type": "string",
-          "format": "uri",
-          "description": "Optional icon to be shown on the action in conjunction with the title",
-          "version": "1.1"
-        },
         "id": {
           "$ref": "#/definitions/attribute.id"
         },
@@ -186,6 +195,29 @@
         },
         "disableWhen": {
           "$ref": "#/definitions/attribute.disableWhen"
+        },
+        "color": {
+          "type": "string",
+          "enum": [
+            "accent",
+            "good",
+            "warning",
+            "attention",
+            "light",
+            "dark",
+            "standard",
+            "black"
+          ],
+          "description": "Colour name, mapped to a Quasar colour."
+        },
+        "style": {
+          "type": "string",
+          "enum": [
+            "positive",
+            "primary",
+            "standard"
+          ],
+          "description": "Visual style."
         }
       },
       "required": [
@@ -203,12 +235,6 @@
         "title": {
           "$ref": "#/definitions/attribute.title"
         },
-        "iconUrl": {
-          "type": "string",
-          "format": "uri",
-          "description": "Optional icon to be shown on the action in conjunction with the title",
-          "version": "1.1"
-        },
         "url": {
           "type": "string",
           "format": "uri",
@@ -222,6 +248,29 @@
         },
         "disableWhen": {
           "$ref": "#/definitions/attribute.disableWhen"
+        },
+        "color": {
+          "type": "string",
+          "enum": [
+            "accent",
+            "good",
+            "warning",
+            "attention",
+            "light",
+            "dark",
+            "standard",
+            "black"
+          ],
+          "description": "Colour name, mapped to a Quasar colour."
+        },
+        "style": {
+          "type": "string",
+          "enum": [
+            "positive",
+            "primary",
+            "standard"
+          ],
+          "description": "Visual style."
         }
       },
       "required": [
@@ -257,6 +306,29 @@
         },
         "disableWhen": {
           "$ref": "#/definitions/attribute.disableWhen"
+        },
+        "color": {
+          "type": "string",
+          "enum": [
+            "accent",
+            "good",
+            "warning",
+            "attention",
+            "light",
+            "dark",
+            "standard",
+            "black"
+          ],
+          "description": "Colour name, mapped to a Quasar colour."
+        },
+        "style": {
+          "type": "string",
+          "enum": [
+            "positive",
+            "primary",
+            "standard"
+          ],
+          "description": "Visual style."
         }
       },
       "required": [
@@ -334,6 +406,29 @@
         },
         "disableWhen": {
           "$ref": "#/definitions/attribute.disableWhen"
+        },
+        "color": {
+          "type": "string",
+          "enum": [
+            "accent",
+            "good",
+            "warning",
+            "attention",
+            "light",
+            "dark",
+            "standard",
+            "black"
+          ],
+          "description": "Colour name, mapped to a Quasar colour."
+        },
+        "style": {
+          "type": "string",
+          "enum": [
+            "positive",
+            "primary",
+            "standard"
+          ],
+          "description": "Visual style."
         }
       },
       "required": [
@@ -354,12 +449,6 @@
         "title": {
           "$ref": "#/definitions/attribute.title"
         },
-        "iconUrl": {
-          "type": "string",
-          "format": "uri",
-          "description": "Optional icon to be shown on the action in conjunction with the title",
-          "version": "1.1"
-        },
         "data": {
           "type": [
             "string",
@@ -375,6 +464,34 @@
         },
         "disableWhen": {
           "$ref": "#/definitions/attribute.disableWhen"
+        },
+        "color": {
+          "type": "string",
+          "enum": [
+            "accent",
+            "good",
+            "warning",
+            "attention",
+            "light",
+            "dark",
+            "standard",
+            "black"
+          ],
+          "description": "Colour name, mapped to a Quasar colour."
+        },
+        "ignoreValidation": {
+          "type": "boolean",
+          "default": false,
+          "description": "Submit without checking validation."
+        },
+        "style": {
+          "type": "string",
+          "enum": [
+            "positive",
+            "primary",
+            "standard"
+          ],
+          "description": "Visual style."
         }
       },
       "required": [
@@ -413,10 +530,6 @@
             "dropdown"
           ],
           "default": "list"
-        },
-        "label": {
-          "type": "string",
-          "description": "Text displayed as label if ActionSet is in dropdown style."
         },
         "title": {
           "$ref": "#/definitions/attribute.title"
@@ -468,23 +581,39 @@
           "description": "The card elements to show in the primary card region.",
           "$ref": "#/definitions/CardElements"
         },
-        "selectAction": {
-          "description": "An Action that will be invoked when the card is tapped or selected. `Action.ShowCard` is not supported.",
-          "type": "object",
-          "oneOf": [
-            {
-              "$ref": "#/definitions/Action.Submit"
-            },
-            {
-              "$ref": "#/definitions/Action.OpenUrl"
-            }
-          ]
-        },
         "id": {
           "$ref": "#/definitions/attribute.id"
         },
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
+        },
+        "arrayPath": {
+          "type": "string",
+          "description": "Path to the array in card data, for example data.items."
+        },
+        "selectionPosition": {
+          "type": "string",
+          "enum": [
+            "left"
+          ],
+          "default": "right",
+          "description": "Where the selection checkbox sits."
+        },
+        "selectionType": {
+          "type": "string",
+          "enum": [
+            "multi",
+            "single"
+          ],
+          "description": "single or multi."
+        },
+        "separator": {
+          "type": "boolean",
+          "description": "Draw a line above."
+        },
+        "showLaunches": {
+          "type": "boolean",
+          "description": "Show each item's launches as a menu or buttons."
         }
       },
       "required": [
@@ -629,6 +758,33 @@
                 },
                 {
                   "$ref": "#/definitions/Graph"
+                },
+                {
+                  "$ref": "#/definitions/Icon"
+                },
+                {
+                  "$ref": "#/definitions/Stepper"
+                },
+                {
+                  "$ref": "#/definitions/Step"
+                },
+                {
+                  "$ref": "#/definitions/Timeline"
+                },
+                {
+                  "$ref": "#/definitions/TimelineEntry"
+                },
+                {
+                  "$ref": "#/definitions/Pagination"
+                },
+                {
+                  "$ref": "#/definitions/LinearProgressBar"
+                },
+                {
+                  "$ref": "#/definitions/Input.Map"
+                },
+                {
+                  "$ref": "#/definitions/Input.Chat"
                 }
               ]
             }
@@ -686,6 +842,56 @@
         },
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
+        },
+        "instanceIconTemplate": {
+          "type": "string",
+          "description": "Template for each record's icon."
+        },
+        "instanceTemplate": {
+          "type": "object",
+          "description": "Template for how each record is shown: title, subtitle, icon, avatar and badge.",
+          "properties": {
+            "avatar": {
+              "type": "string",
+              "description": "Avatar on each row: letter, icon or image."
+            },
+            "badge": {
+              "type": "object",
+              "description": "Badge or badges shown on the item."
+            },
+            "disableDelete": {
+              "type": "boolean",
+              "description": "Stop rows being removed."
+            },
+            "disableEdit": {
+              "type": "boolean",
+              "description": "Stop rows being edited."
+            },
+            "icon": {
+              "type": "string",
+              "description": "Material icon name."
+            },
+            "rowKey": {
+              "type": "string",
+              "description": "Property that uniquely identifies each row."
+            },
+            "selectionType": {
+              "type": "string",
+              "enum": [
+                "multi",
+                "single"
+              ],
+              "description": "single or multi."
+            },
+            "subtitle": {
+              "type": "string",
+              "description": "Hint text under the title."
+            },
+            "title": {
+              "type": "string",
+              "description": "Label shown above or on the element."
+            }
+          }
         }
       },
       "required": [
@@ -726,13 +932,39 @@
         },
         "color": {
           "type": "string",
-          "description": "Color of the chip"
+          "description": "Color of the chip",
+          "enum": [
+            "accent",
+            "good",
+            "warning",
+            "attention",
+            "light",
+            "dark",
+            "standard",
+            "black"
+          ]
         },
         "icon": {
           "$ref": "#/definitions/attribute.icon"
         },
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
+        },
+        "style": {
+          "type": "string",
+          "enum": [
+            "badge"
+          ],
+          "description": "Visual style."
+        },
+        "topSpacing": {
+          "type": "string",
+          "enum": [
+            "medium",
+            "none",
+            "small"
+          ],
+          "description": "Space above: none, small or medium."
         }
       },
       "required": [
@@ -772,6 +1004,24 @@
         },
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
+        },
+        "badge": {
+          "type": "string",
+          "description": "Text shown in a badge next to the title."
+        },
+        "badgeColor": {
+          "type": "string",
+          "enum": [
+            "accent",
+            "good",
+            "warning",
+            "attention",
+            "light",
+            "dark",
+            "standard",
+            "black"
+          ],
+          "description": "Colour of the badge."
         }
       },
       "required": [
@@ -793,18 +1043,6 @@
         "items": {
           "description": "The card elements to include in the `Column`.",
           "$ref": "#/definitions/CardElements"
-        },
-        "selectAction": {
-          "description": "An Action that will be invoked when the `Column` is tapped or selected. `Action.ShowCard` is not supported.",
-          "type": "object",
-          "oneOf": [
-            {
-              "$ref": "#/definitions/Action.Submit"
-            },
-            {
-              "$ref": "#/definitions/Action.OpenUrl"
-            }
-          ]
         },
         "style": {
           "type": "string",
@@ -852,18 +1090,6 @@
           "items": {
             "$ref": "#/definitions/Column"
           }
-        },
-        "selectAction": {
-          "description": "An Action that will be invoked when the `ColumnSet` is tapped or selected. `Action.ShowCard` is not supported.",
-          "type": "object",
-          "oneOf": [
-            {
-              "$ref": "#/definitions/Action.Submit"
-            },
-            {
-              "$ref": "#/definitions/Action.OpenUrl"
-            }
-          ]
         },
         "type": {
           "type": "string",
@@ -914,18 +1140,6 @@
           "description": "The card elements to render inside the `Container`.",
           "$ref": "#/definitions/CardElements"
         },
-        "selectAction": {
-          "description": "An Action that will be invoked when the `Container` is tapped or selected. `Action.ShowCard` is not supported.",
-          "type": "object",
-          "oneOf": [
-            {
-              "$ref": "#/definitions/Action.Submit"
-            },
-            {
-              "$ref": "#/definitions/Action.OpenUrl"
-            }
-          ]
-        },
         "style": {
           "type": "string",
           "description": "Style hint for `Container`.",
@@ -934,19 +1148,47 @@
             "emphasis"
           ]
         },
-        "verticalContentAlignment": {
-          "type": "string",
-          "description": "Defines how the content should be aligned vertically within the container.",
-          "default": "top",
-          "enum:": [
-            "top",
-            "center",
-            "bottom"
-          ],
-          "version": "1.1"
-        },
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
+        },
+        "background": {
+          "type": "string",
+          "enum": [
+            "none"
+          ],
+          "description": "Background colour name, or none for transparent."
+        },
+        "backgroundImage": {
+          "type": "string",
+          "description": "Image shown behind the content."
+        },
+        "bordered": {
+          "type": "boolean",
+          "description": "Draw a border."
+        },
+        "justifyContent": {
+          "type": "boolean",
+          "description": "If true, spread the items out with space between them."
+        },
+        "padding": {
+          "type": "string",
+          "enum": [
+            "none"
+          ],
+          "description": "Inner spacing; none removes it."
+        },
+        "shadowed": {
+          "type": "boolean",
+          "default": false,
+          "description": "Add a shadow."
+        },
+        "wash": {
+          "type": "string",
+          "enum": [
+            "black",
+            "white"
+          ],
+          "description": "Darken (black) or lighten (white) the background image so text stays readable."
         }
       },
       "required": [
@@ -975,6 +1217,31 @@
         },
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
+        },
+        "badge": {
+          "type": [
+            "object",
+            "array"
+          ],
+          "description": "One badge or a list of badges, each with color and showWhen."
+        },
+        "choices": {
+          "type": "array",
+          "description": "Options, each with title and value."
+        },
+        "choicesPath": {
+          "type": "string",
+          "description": "Path to options in card data (each needs title and value)."
+        },
+        "icon": {
+          "$ref": "#/definitions/attribute.icon"
+        },
+        "inset": {
+          "type": "boolean",
+          "description": "Indent the item."
+        },
+        "tooltip": {
+          "$ref": "#/definitions/attribute.tooltip"
         }
       },
       "required": [
@@ -1013,6 +1280,10 @@
         },
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
+        },
+        "showIcons": {
+          "type": "boolean",
+          "description": "Show each fact's icon."
         }
       },
       "required": [
@@ -1077,18 +1348,6 @@
         "horizontalAlignment": {
           "$ref": "#/definitions/HorizontalAlignment"
         },
-        "selectAction": {
-          "description": "An Action that will be invoked when the `Image` is tapped or selected. `Action.ShowCard` is not supported.",
-          "type": "object",
-          "oneOf": [
-            {
-              "$ref": "#/definitions/Action.Submit"
-            },
-            {
-              "$ref": "#/definitions/Action.OpenUrl"
-            }
-          ]
-        },
         "size": {
           "$ref": "#/definitions/ImageSize"
         },
@@ -1109,6 +1368,14 @@
         },
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
+        },
+        "imagePath": {
+          "type": "string",
+          "description": "Path to an uploaded image."
+        },
+        "urlBind": {
+          "type": "string",
+          "description": "Data path holding the image URL, for example data.photoUrl."
         }
       },
       "required": [
@@ -1133,15 +1400,15 @@
             "$ref": "#/definitions/Image"
           }
         },
-        "imageSize": {
-          "$ref": "#/definitions/ImageSize"
-        },
         "type": {
           "type": "string",
           "description": "Must be `\"ImageSet\"`.",
           "enum": [
             "ImageSet"
           ]
+        },
+        "showWhen": {
+          "$ref": "#/definitions/attribute.showWhen"
         }
       },
       "required": [
@@ -1580,6 +1847,26 @@
         },
         "onSelectionEndpoint": {
           "$ref": "#/definitions/attribute.onSelectionEndpoint"
+        },
+        "choicesPath": {
+          "type": "string",
+          "description": "Path to options in card data (each needs title and value)."
+        },
+        "clearable": {
+          "type": "boolean",
+          "description": "Show a button to clear the value."
+        },
+        "filter": {
+          "type": "boolean",
+          "description": "Let users type to filter the options."
+        },
+        "hideSelectAllPrompt": {
+          "type": "boolean",
+          "description": "Hide the 'Select all' option."
+        },
+        "keepSelectedColor": {
+          "type": "boolean",
+          "description": "Keep the choice colour when selected."
         }
       },
       "required": [
@@ -1608,10 +1895,6 @@
         "min": {
           "type": "string",
           "description": "Hint of minimum value expressed in ISO-8601 format (may be ignored by some clients)."
-        },
-        "placeholder": {
-          "type": "string",
-          "description": "Description of the input desired. Displayed when no selection has been made."
         },
         "type": {
           "type": "string",
@@ -1651,6 +1934,13 @@
         },
         "onSelectionEndpoint": {
           "$ref": "#/definitions/attribute.onSelectionEndpoint"
+        },
+        "theme": {
+          "type": "string",
+          "enum": [
+            "GDS"
+          ],
+          "description": "Picker colour theme."
         }
       },
       "required": [
@@ -1677,14 +1967,6 @@
           "enum": [
             "Input.DateTime"
           ]
-        },
-        "placeholder": {
-          "type": "string",
-          "description": "Description of the input desired. Displayed when no text has been input."
-        },
-        "clearable": {
-          "type": "boolean",
-          "description": "Whether the user can clear the data."
         },
         "withSeconds": {
           "type": "boolean",
@@ -1714,6 +1996,20 @@
         },
         "onSelectionEndpoint": {
           "$ref": "#/definitions/attribute.onSelectionEndpoint"
+        },
+        "max": {
+          "type": [
+            "number",
+            "string"
+          ],
+          "description": "Highest value allowed. For dates, a date or $TODAY."
+        },
+        "min": {
+          "type": [
+            "number",
+            "string"
+          ],
+          "description": "Lowest value allowed. For dates, a date or $TODAY."
         }
       },
       "required": [
@@ -1764,6 +2060,26 @@
         },
         "onChangeResetDataPaths": {
           "$ref": "#/definitions/attribute.onChangeResetDataPaths"
+        },
+        "editor": {
+          "type": "boolean",
+          "description": "Use a rich text editor."
+        },
+        "fillMask": {
+          "type": "boolean",
+          "description": "Show the mask characters before typing."
+        },
+        "isMultiline": {
+          "type": "boolean",
+          "description": "Multi-line text area."
+        },
+        "mask": {
+          "type": "string",
+          "description": "Input mask, for example ##-##-##."
+        },
+        "placeholder": {
+          "type": "string",
+          "description": "Hint shown in the empty field."
         }
       },
       "required": [
@@ -1808,6 +2124,38 @@
         },
         "validation": {
           "$ref": "#/definitions/attribute.validation"
+        },
+        "accept": {
+          "type": "array",
+          "description": "File types allowed, for example [\".jpg\", \".pdf\"]."
+        },
+        "additionalFields": {
+          "type": "object",
+          "description": "Extra form fields sent with each upload, as name: value, for example {\"uprn\": \"${data.uprn}\"}."
+        },
+        "autoUpload": {
+          "type": "boolean",
+          "description": "Upload as soon as a file is chosen."
+        },
+        "isMultiUpload": {
+          "type": "boolean",
+          "description": "Allow more than one file."
+        },
+        "maxFiles": {
+          "type": "number",
+          "description": "Most files allowed."
+        },
+        "maxFileSizeBytes": {
+          "type": "number",
+          "description": "Largest file allowed, in bytes."
+        },
+        "maxTotalSize": {
+          "type": "number",
+          "description": "Largest total size of all files, in bytes."
+        },
+        "onUploadEndpoint": {
+          "type": "object",
+          "description": "State machine called after an upload."
         }
       },
       "required": [
@@ -1855,6 +2203,26 @@
         },
         "onChangeResetDataPaths": {
           "$ref": "#/definitions/attribute.onChangeResetDataPaths"
+        },
+        "editor": {
+          "type": "boolean",
+          "description": "Use a rich text editor."
+        },
+        "fillMask": {
+          "type": "boolean",
+          "description": "Show the mask characters before typing."
+        },
+        "isMultiline": {
+          "type": "boolean",
+          "description": "Multi-line text area."
+        },
+        "mask": {
+          "type": "string",
+          "description": "Input mask, for example ##-##-##."
+        },
+        "placeholder": {
+          "type": "string",
+          "description": "Hint shown in the empty field."
         }
       },
       "required": [
@@ -1915,6 +2283,14 @@
         },
         "validation": {
           "$ref": "#/definitions/attribute.validation"
+        },
+        "disableArrows": {
+          "type": "boolean",
+          "description": "Hide the up and down arrows."
+        },
+        "prefix": {
+          "type": "string",
+          "description": "Text shown before the value."
         }
       },
       "required": [
@@ -1971,6 +2347,10 @@
         },
         "validation": {
           "$ref": "#/definitions/attribute.validation"
+        },
+        "allowNameInput": {
+          "type": "boolean",
+          "description": "Also ask the signer to type their name."
         }
       },
       "required": [
@@ -2088,6 +2468,26 @@
         },
         "onChangeResetDataPaths": {
           "$ref": "#/definitions/attribute.onChangeResetDataPaths"
+        },
+        "editor": {
+          "type": "boolean",
+          "description": "Use a rich text editor."
+        },
+        "fillMask": {
+          "type": "boolean",
+          "description": "Show the mask characters before typing."
+        },
+        "isMultiline": {
+          "type": "boolean",
+          "description": "Multi-line text area."
+        },
+        "mask": {
+          "type": "string",
+          "description": "Input mask, for example ##-##-##."
+        },
+        "placeholder": {
+          "type": "string",
+          "description": "Hint shown in the empty field."
         }
       },
       "required": [
@@ -2120,9 +2520,6 @@
         "placeholder": {
           "type": "string",
           "description": "Description of the input desired. Displayed when no text has been input."
-        },
-        "style": {
-          "$ref": "#/definitions/TextInputStyle"
         },
         "type": {
           "type": "string",
@@ -2160,6 +2557,14 @@
         },
         "onChangeResetDataPaths": {
           "$ref": "#/definitions/attribute.onChangeResetDataPaths"
+        },
+        "fillMask": {
+          "type": "boolean",
+          "description": "Show the mask characters before typing."
+        },
+        "mask": {
+          "type": "string",
+          "description": "Input mask, for example ##-##-##."
         }
       },
       "required": [
@@ -2179,18 +2584,6 @@
       "properties": {
         "id": {
           "$ref": "#/definitions/attribute.id"
-        },
-        "max": {
-          "type": "string",
-          "description": "Hint of maximum value (may be ignored by some clients)."
-        },
-        "min": {
-          "type": "string",
-          "description": "Hint of minimum value (may be ignored by some clients)."
-        },
-        "placeholder": {
-          "type": "string",
-          "description": "Description of the input desired. Displayed when no time has been selected."
         },
         "type": {
           "type": "string",
@@ -2255,16 +2648,6 @@
           "description": "The current selected value. If the item is selected that \"valueOn\" will be used, otherwise \"valueOff\"",
           "default": "false"
         },
-        "valueOff": {
-          "type": "string",
-          "description": "The value when toggle is off",
-          "default": "false"
-        },
-        "valueOn": {
-          "type": "string",
-          "description": "The value when toggle is on",
-          "default": "true"
-        },
         "tooltip": {
           "$ref": "#/definitions/attribute.tooltip"
         },
@@ -2273,6 +2656,14 @@
         },
         "validation": {
           "$ref": "#/definitions/attribute.validation"
+        },
+        "style": {
+          "type": "string",
+          "enum": [
+            "button",
+            "checkbox"
+          ],
+          "description": "Visual style."
         }
       },
       "required": [
@@ -2340,9 +2731,6 @@
             "List"
           ]
         },
-        "title": {
-          "$ref": "#/definitions/attribute.title"
-        },
         "arrayPath": {
           "type": "string",
           "description": "Points to the array of data to be displayed."
@@ -2375,6 +2763,62 @@
             "stamp": {
               "type": "string",
               "description": "Template to render for the stamp of the list item"
+            },
+            "badge": {
+              "type": [
+                "string",
+                "object",
+                "array"
+              ],
+              "description": "Badge text, or one badge or a list of badges with text, color, icon, outline and showWhen.",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "color": {
+                    "type": "string",
+                    "enum": [
+                      "accent",
+                      "good",
+                      "warning",
+                      "attention",
+                      "light",
+                      "dark",
+                      "standard",
+                      "black"
+                    ],
+                    "description": "Colour name, mapped to a Quasar colour."
+                  },
+                  "icon": {
+                    "type": "string",
+                    "description": "Material icon name."
+                  },
+                  "outline": {
+                    "type": "boolean",
+                    "description": "Outlined rather than filled."
+                  },
+                  "showWhen": {
+                    "$ref": "#/definitions/attribute.showWhen"
+                  },
+                  "text": {
+                    "type": "string",
+                    "description": "Text to show or copy."
+                  }
+                }
+              }
+            },
+            "badgeColor": {
+              "type": "string",
+              "enum": [
+                "accent",
+                "good",
+                "warning",
+                "attention",
+                "light",
+                "dark",
+                "standard",
+                "black"
+              ],
+              "description": "Colour of the badge."
             }
           }
         },
@@ -2406,6 +2850,52 @@
         },
         "onSelectionEndpoint": {
           "$ref": "#/definitions/attribute.onSelectionEndpoint"
+        },
+        "avatar": {
+          "type": "string",
+          "description": "Avatar on each row: letter, icon or image."
+        },
+        "imgSrcPath": {
+          "type": "string",
+          "description": "Path to each item's image URL."
+        },
+        "listStyle": {
+          "type": "string",
+          "enum": [
+            "list",
+            "card"
+          ],
+          "default": "list",
+          "description": "list, or card for one card per item."
+        },
+        "removableRows": {
+          "type": "boolean",
+          "description": "Show a button to remove each row."
+        },
+        "removeInLaunches": {
+          "type": "boolean",
+          "description": "Put Remove in the launches menu."
+        },
+        "removeText": {
+          "type": "string",
+          "description": "Label for the remove button."
+        },
+        "selectionClearable": {
+          "type": "boolean",
+          "description": "Let users clear the selection."
+        },
+        "selectionMax": {
+          "type": "number",
+          "default": 0,
+          "description": "Most rows that can be selected."
+        },
+        "selectionShowWhen": {
+          "type": "string",
+          "description": "Expression; show the selection control for an item when true."
+        },
+        "showSingleLaunchAsButton": {
+          "type": "boolean",
+          "description": "Show a single launch as a button, not a menu."
         }
       },
       "required": [
@@ -2583,6 +3073,101 @@
         },
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
+        },
+        "centre": {
+          "type": "object",
+          "description": "Map centre: latitude and longitude paths, and whether to show a centre marker.",
+          "properties": {
+            "latitude": {
+              "type": "string",
+              "description": "Path to latitude in data."
+            },
+            "longitude": {
+              "type": "string",
+              "description": "Path to longitude in data."
+            },
+            "show": {
+              "type": "boolean",
+              "description": "Show the centre marker."
+            }
+          }
+        },
+        "defaultCentreToGeolocation": {
+          "type": "boolean",
+          "description": "Centre the map on the user's location."
+        },
+        "draggable": {
+          "type": "boolean",
+          "description": "Let users drag markers."
+        },
+        "markers": {
+          "type": "array",
+          "description": "Markers defined in the card.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "color": {
+                "type": "string",
+                "description": "Marker colour: a colour name (accent, good, warning, attention) or a hex code like #4c2c92.",
+                "anyOf": [
+                  {
+                    "enum": [
+                      "accent",
+                      "good",
+                      "warning",
+                      "attention",
+                      "light",
+                      "dark",
+                      "standard",
+                      "black"
+                    ]
+                  },
+                  {
+                    "pattern": "^#[0-9a-fA-F]{3,8}$"
+                  }
+                ]
+              },
+              "format": {
+                "type": "string",
+                "description": "Expression to format the value, using item."
+              },
+              "id": {
+                "type": "string",
+                "description": "Unique id. For inputs it's the data property the value is saved to."
+              },
+              "label": {
+                "type": "string",
+                "description": "Main text for each item (template)."
+              },
+              "locked": {
+                "type": "boolean",
+                "description": "Marker can't be moved."
+              },
+              "showWhen": {
+                "$ref": "#/definitions/attribute.showWhen"
+              },
+              "x": {
+                "type": "string",
+                "description": "Path to the OS grid easting."
+              },
+              "y": {
+                "type": "string",
+                "description": "Path to the OS grid northing."
+              },
+              "selected": {
+                "type": "boolean",
+                "description": "Show this marker as selected: a bigger pin in selectedMarkerColor, like the chosen address in the address picker."
+              }
+            }
+          }
+        },
+        "markersArrayPath": {
+          "type": "string",
+          "description": "Path to an array of markers in data."
+        },
+        "showMarkerLabels": {
+          "type": "boolean",
+          "description": "List marker labels below the map."
         }
       },
       "required": [
@@ -2628,6 +3213,45 @@
               "value": {
                 "type": "string",
                 "description": "Points to the data to be displayed in the column."
+              },
+              "badge": {
+                "type": [
+                  "object",
+                  "array"
+                ],
+                "description": "One badge or a list of badges, each with color and showWhen."
+              },
+              "choices": {
+                "type": "array",
+                "description": "Options, each with title and value."
+              },
+              "color": {
+                "type": "string",
+                "enum": [
+                  "accent",
+                  "good",
+                  "warning",
+                  "attention",
+                  "light",
+                  "dark",
+                  "standard",
+                  "black"
+                ],
+                "description": "Colour name, mapped to a Quasar colour."
+              },
+              "showLaunches": {
+                "type": "boolean",
+                "description": "Show each item's launches as a menu or buttons."
+              },
+              "showWhen": {
+                "$ref": "#/definitions/attribute.showWhen"
+              },
+              "titleTooltip": {
+                "type": "string",
+                "description": "Tooltip on the title."
+              },
+              "tooltip": {
+                "$ref": "#/definitions/attribute.tooltip"
               }
             },
             "required": [
@@ -2687,6 +3311,87 @@
         },
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
+        },
+        "bordered": {
+          "type": "boolean",
+          "description": "Draw a border."
+        },
+        "clickToLaunch": {
+          "type": "boolean",
+          "description": "Clicking the row runs its first launch."
+        },
+        "color": {
+          "type": "string",
+          "enum": [
+            "accent",
+            "good",
+            "warning",
+            "attention",
+            "light",
+            "dark",
+            "standard",
+            "black"
+          ],
+          "description": "Colour name, mapped to a Quasar colour."
+        },
+        "disableRowHover": {
+          "type": "boolean",
+          "description": "Turn off the row hover highlight."
+        },
+        "headerColor": {
+          "type": "string",
+          "enum": [
+            "accent",
+            "good",
+            "warning",
+            "attention",
+            "light",
+            "dark",
+            "standard",
+            "black"
+          ],
+          "description": "Colour of the header row."
+        },
+        "hideHeader": {
+          "type": "boolean",
+          "description": "Hide the header row."
+        },
+        "notFoundText": {
+          "type": "string",
+          "description": "Text shown when there are no items."
+        },
+        "removableRows": {
+          "type": "boolean",
+          "description": "Show a button to remove each row."
+        },
+        "removeInLaunches": {
+          "type": "boolean",
+          "description": "Put Remove in the launches menu."
+        },
+        "removeText": {
+          "type": "string",
+          "description": "Label for the remove button."
+        },
+        "selectionMax": {
+          "type": "number",
+          "default": 0,
+          "description": "Most rows that can be selected."
+        },
+        "showLaunchesTitle": {
+          "type": "string",
+          "description": "Heading of the launches column."
+        },
+        "showSingleLaunchAsButton": {
+          "type": "boolean",
+          "description": "Show a single launch as a button, not a menu."
+        },
+        "square": {
+          "type": "boolean",
+          "description": "Square corners."
+        },
+        "wrapCells": {
+          "type": "boolean",
+          "description": "Wrap long text in cells."
         }
       },
       "required": [
@@ -2726,12 +3431,12 @@
           "format": "uri",
           "description": "URL of an image to display before playing."
         },
-        "altText": {
-          "type": "string",
-          "description": "Alternate text describing the audio or video."
-        },
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
+        },
+        "sourceType": {
+          "type": "string",
+          "description": "How media sources are given."
         }
       },
       "required": [
@@ -2891,6 +3596,37 @@
         },
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
+        },
+        "alignment": {
+          "type": "string",
+          "default": "justify",
+          "description": "Where tabs sit: justify, left, center or right."
+        },
+        "color": {
+          "type": "string",
+          "enum": [
+            "accent",
+            "good",
+            "warning",
+            "attention",
+            "light",
+            "dark",
+            "standard",
+            "black"
+          ],
+          "default": "accent",
+          "description": "Colour name, mapped to a Quasar colour."
+        },
+        "orientation": {
+          "type": "string",
+          "enum": [
+            "vertical"
+          ],
+          "description": "horizontal or vertical."
+        },
+        "shadowed": {
+          "type": "boolean",
+          "description": "Add a shadow."
         }
       },
       "required": [
@@ -2940,6 +3676,18 @@
               "field": {
                 "type": "string",
                 "description": "Points to the data to be displayed in the column."
+              },
+              "choices": {
+                "type": "array",
+                "description": "Options, each with title and value."
+              },
+              "flag": {
+                "type": "string",
+                "description": "Show a flag on the item."
+              },
+              "format": {
+                "type": "string",
+                "description": "Expression to format the value, using item."
               }
             },
             "required": [
@@ -2947,11 +3695,6 @@
               "field"
             ]
           }
-        },
-        "resultLimit": {
-          "type": "integer",
-          "description": "Limit the results per page.",
-          "default": 10
         },
         "showLaunches": {
           "type": "boolean",
@@ -2979,6 +3722,26 @@
         },
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
+        },
+        "clickToLaunch": {
+          "type": "boolean",
+          "description": "Clicking the row runs its first launch."
+        },
+        "hideBottom": {
+          "type": "boolean",
+          "description": "Hide the table footer (paging)."
+        },
+        "hideHeader": {
+          "type": "boolean",
+          "description": "Hide the header row."
+        },
+        "notFoundText": {
+          "type": "string",
+          "description": "Text shown when there are no items."
+        },
+        "removableRows": {
+          "type": "boolean",
+          "description": "Show a button to remove each row."
         }
       },
       "required": [
@@ -3064,6 +3827,14 @@
         },
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
+        },
+        "markdown": {
+          "type": "boolean",
+          "description": "Treat text as markdown."
+        },
+        "preformat": {
+          "type": "boolean",
+          "description": "Show text in monospace with spacing kept."
         }
       },
       "required": [
@@ -3110,6 +3881,14 @@
         },
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
+        },
+        "selectionType": {
+          "type": "string",
+          "enum": [
+            "multi",
+            "single"
+          ],
+          "description": "single or multi."
         }
       },
       "required": [
@@ -3354,6 +4133,818 @@
           "$ref": "#/definitions/attributes"
         }
       }
+    },
+    "Icon": {
+      "additionalProperties": true,
+      "type": "object",
+      "description": "Shows a Material icon.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Must be `\"Icon\"`.",
+          "enum": [
+            "Icon"
+          ]
+        },
+        "color": {
+          "type": "string",
+          "enum": [
+            "accent",
+            "good",
+            "warning",
+            "attention",
+            "light",
+            "dark",
+            "standard",
+            "black"
+          ],
+          "description": "Colour name, mapped to a Quasar colour."
+        },
+        "icon": {
+          "$ref": "#/definitions/attribute.icon"
+        },
+        "showWhen": {
+          "$ref": "#/definitions/attribute.showWhen"
+        },
+        "spacing": {
+          "$ref": "#/definitions/SpacingStyle"
+        }
+      },
+      "required": [
+        "type"
+      ]
+    },
+    "Stepper": {
+      "additionalProperties": true,
+      "type": "object",
+      "description": "A series of steps, shown one at a time.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Must be `\"Stepper\"`.",
+          "enum": [
+            "Stepper"
+          ]
+        },
+        "id": {
+          "$ref": "#/definitions/attribute.id"
+        },
+        "orientation": {
+          "type": "string",
+          "enum": [
+            "vertical"
+          ],
+          "default": "horizontal",
+          "description": "horizontal or vertical."
+        },
+        "showWhen": {
+          "$ref": "#/definitions/attribute.showWhen"
+        }
+      },
+      "required": [
+        "type"
+      ]
+    },
+    "Step": {
+      "additionalProperties": true,
+      "type": "object",
+      "description": "One step in a Stepper, holding its own elements.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Must be `\"Step\"`.",
+          "enum": [
+            "Step"
+          ]
+        },
+        "icon": {
+          "$ref": "#/definitions/attribute.icon"
+        },
+        "title": {
+          "$ref": "#/definitions/attribute.title"
+        }
+      },
+      "required": [
+        "type"
+      ]
+    },
+    "Timeline": {
+      "additionalProperties": true,
+      "type": "object",
+      "description": "Shows TimelineEntry items in date order.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Must be `\"Timeline\"`.",
+          "enum": [
+            "Timeline"
+          ]
+        },
+        "layout": {
+          "type": "string",
+          "default": "dense",
+          "description": "dense, comfortable or loose."
+        },
+        "showWhen": {
+          "$ref": "#/definitions/attribute.showWhen"
+        },
+        "side": {
+          "type": "string",
+          "description": "Which side of the line entries sit: left or right."
+        },
+        "spacing": {
+          "$ref": "#/definitions/SpacingStyle"
+        }
+      },
+      "required": [
+        "type"
+      ]
+    },
+    "TimelineEntry": {
+      "additionalProperties": true,
+      "type": "object",
+      "description": "One entry in a Timeline, with a title, subtitle, icon and its own elements.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Must be `\"TimelineEntry\"`.",
+          "enum": [
+            "TimelineEntry"
+          ]
+        },
+        "clickToLaunch": {
+          "type": "boolean",
+          "description": "Clicking the row runs its first launch."
+        },
+        "color": {
+          "type": "string",
+          "enum": [
+            "accent",
+            "good",
+            "warning",
+            "attention",
+            "light",
+            "dark",
+            "standard",
+            "black"
+          ],
+          "description": "Colour name, mapped to a Quasar colour."
+        },
+        "icon": {
+          "$ref": "#/definitions/attribute.icon"
+        },
+        "showLaunches": {
+          "type": "boolean",
+          "description": "Show each item's launches as a menu or buttons."
+        },
+        "showWhen": {
+          "$ref": "#/definitions/attribute.showWhen"
+        },
+        "subtitle": {
+          "$ref": "#/definitions/attribute.subtitle"
+        },
+        "title": {
+          "$ref": "#/definitions/attribute.title"
+        }
+      },
+      "required": [
+        "type"
+      ]
+    },
+    "Pagination": {
+      "additionalProperties": true,
+      "type": "object",
+      "description": "Page numbers for a paged list or table. Changing page calls a state machine (endpoint).",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Must be `\"Pagination\"`.",
+          "enum": [
+            "Pagination"
+          ]
+        },
+        "color": {
+          "type": "string",
+          "enum": [
+            "accent",
+            "good",
+            "warning",
+            "attention",
+            "light",
+            "dark",
+            "standard",
+            "black"
+          ],
+          "description": "Colour name, mapped to a Quasar colour."
+        },
+        "endpoint": {
+          "type": "object",
+          "description": "State machine to call, with its input."
+        },
+        "maxPages": {
+          "type": "number",
+          "default": 4,
+          "description": "Most page buttons shown."
+        },
+        "min": {
+          "type": [
+            "number",
+            "string"
+          ],
+          "default": 1,
+          "description": "Lowest value allowed. For dates, a date or $TODAY."
+        },
+        "page": {
+          "type": "string",
+          "description": "Path to the current page number."
+        },
+        "showWhen": {
+          "$ref": "#/definitions/attribute.showWhen"
+        },
+        "totalPages": {
+          "type": "string",
+          "description": "Path to the total number of pages."
+        }
+      },
+      "required": [
+        "type"
+      ]
+    },
+    "LinearProgressBar": {
+      "additionalProperties": true,
+      "type": "object",
+      "description": "A progress bar, filled from a value between 0 and 1 in card data.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Must be `\"LinearProgressBar\"`.",
+          "enum": [
+            "LinearProgressBar"
+          ]
+        },
+        "progressPath": {
+          "type": "string",
+          "description": "Path to a 0 to 1 progress value."
+        },
+        "showWhen": {
+          "$ref": "#/definitions/attribute.showWhen"
+        }
+      },
+      "required": [
+        "type"
+      ]
+    },
+    "Input.Map": {
+      "additionalProperties": true,
+      "type": "object",
+      "description": "A map to pick or move a location. Saves the marker position.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Must be `\"Input.Map\"`.",
+          "enum": [
+            "Input.Map"
+          ]
+        },
+        "centre": {
+          "type": "object",
+          "description": "Map centre: latitude and longitude paths, and whether to show a centre marker."
+        },
+        "defaultCentreToGeolocation": {
+          "type": "boolean",
+          "description": "Centre the map on the user's location."
+        },
+        "draggable": {
+          "type": "boolean",
+          "description": "Let users drag markers."
+        },
+        "id": {
+          "$ref": "#/definitions/attribute.id"
+        },
+        "markers": {
+          "type": "array",
+          "description": "Markers defined in the card.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "color": {
+                "type": "string",
+                "description": "Marker colour: a colour name (accent, good, warning, attention) or a hex code like #4c2c92.",
+                "anyOf": [
+                  {
+                    "enum": [
+                      "accent",
+                      "good",
+                      "warning",
+                      "attention",
+                      "light",
+                      "dark",
+                      "standard",
+                      "black"
+                    ]
+                  },
+                  {
+                    "pattern": "^#[0-9a-fA-F]{3,8}$"
+                  }
+                ]
+              },
+              "format": {
+                "type": "string",
+                "description": "Expression to format the value, using item."
+              },
+              "id": {
+                "type": "string",
+                "description": "Unique id. For inputs it's the data property the value is saved to."
+              },
+              "label": {
+                "type": "string",
+                "description": "Main text for each item (template)."
+              },
+              "latitude": {
+                "type": "string",
+                "description": "Path to latitude in data."
+              },
+              "locked": {
+                "type": "boolean",
+                "description": "Marker can't be moved."
+              },
+              "longitude": {
+                "type": "string",
+                "description": "Path to longitude in data."
+              },
+              "showWhen": {
+                "$ref": "#/definitions/attribute.showWhen"
+              },
+              "selected": {
+                "type": "boolean",
+                "description": "Show this marker as selected: a bigger pin in selectedMarkerColor, like the chosen address in the address picker."
+              }
+            }
+          }
+        },
+        "markersArrayPath": {
+          "type": "string",
+          "description": "Path to an array of markers in data."
+        },
+        "separator": {
+          "type": "boolean",
+          "description": "Draw a line above."
+        },
+        "showMarkerLabels": {
+          "type": "boolean",
+          "description": "List marker labels below the map."
+        },
+        "showWhen": {
+          "$ref": "#/definitions/attribute.showWhen"
+        },
+        "spacing": {
+          "$ref": "#/definitions/SpacingStyle"
+        },
+        "validation": {
+          "$ref": "#/definitions/attribute.validation"
+        },
+        "fitMaxZoom": {
+          "type": "number",
+          "description": "Closest zoom when fitting several markers into view.",
+          "default": 17
+        },
+        "flyToZoom": {
+          "type": "number",
+          "description": "Zoom when the map flies to a point.",
+          "default": 15
+        },
+        "focusColor": {
+          "type": "string",
+          "description": "Keyboard focus outline colour in the details panel.",
+          "default": "#ffdd00"
+        },
+        "geolocationZoom": {
+          "type": "number",
+          "description": "Zoom when centred on the user's location.",
+          "default": 9
+        },
+        "labelFont": {
+          "type": [
+            "array",
+            "string"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "Font stack for text drawn on the map (labels, counts), from the map style's fonts.",
+          "default": [
+            "Open Sans Semibold",
+            "Arial Unicode MS Bold"
+          ]
+        },
+        "mapHeight": {
+          "type": "string",
+          "description": "Map height (CSS). Default 50vh, or 300px on small screens."
+        },
+        "mapStyles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "style": {
+                "type": "string"
+              },
+              "pitch": {
+                "type": "number"
+              },
+              "bearing": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "value",
+              "style"
+            ]
+          },
+          "description": "Map styles to switch between (one hides the switch). Default: Streets, Satellite, 3D Buildings."
+        },
+        "mapText": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Map wording: `close`, `scrollForMore`, `details`, `recentreSelected`, `recentreStart`."
+        },
+        "markerColor": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Hex colour of markers that don't set their own `color`."
+        },
+        "markerDetails": {
+          "type": "string",
+          "enum": [
+            "popup",
+            "panel"
+          ],
+          "description": "Where a clicked marker's details show: `popup` next to the marker, or `panel` over the left of the map (the map moves so the marker stays in view, and hovering a marker shows a tooltip).",
+          "default": "popup"
+        },
+        "markerOutlineColor": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Hex colour of the pin outline and centre, and the halo around the selected label.",
+          "default": "#ffffff"
+        },
+        "markerShape": {
+          "type": "string",
+          "enum": [
+            "dot",
+            "pin"
+          ],
+          "description": "Shape of the markers.",
+          "default": "dot"
+        },
+        "panelWidth": {
+          "type": "number",
+          "description": "Width in px of the details panel (`markerDetails: panel`).",
+          "default": 320
+        },
+        "popupActionColor": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Hex colour of the button in a marker popup.",
+          "default": "#00703c"
+        },
+        "popupActionTextColor": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Hex colour of the text on the button in a marker popup.",
+          "default": "#ffffff"
+        },
+        "popupSecondaryTextColor": {
+          "type": "string",
+          "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$",
+          "description": "Hex colour of the lines after the first in a marker popup.",
+          "default": "#505a5f"
+        },
+        "recentre": {
+          "type": "boolean",
+          "description": "Recentre button under the zoom buttons: back to the selected marker, else the starting view. Not shown on locked maps.",
+          "default": true
+        },
+        "tooltipMaxWidth": {
+          "type": "string",
+          "description": "Max width of the hover tooltip, e.g. `260px`.",
+          "default": "260px"
+        },
+        "zoom": {
+          "type": "number",
+          "description": "Starting zoom.",
+          "default": 16
+        }
+      },
+      "required": [
+        "type"
+      ]
+    },
+    "Input.Chat": {
+      "additionalProperties": true,
+      "type": "object",
+      "description": "A chat-style thread of messages, with a box to add one.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Must be `\"Input.Chat\"`.",
+          "enum": [
+            "Input.Chat"
+          ]
+        },
+        "id": {
+          "$ref": "#/definitions/attribute.id"
+        },
+        "showWhen": {
+          "$ref": "#/definitions/attribute.showWhen"
+        },
+        "validation": {
+          "$ref": "#/definitions/attribute.validation"
+        }
+      },
+      "required": [
+        "type"
+      ]
+    },
+    "Action.CopyToClipboard": {
+      "additionalProperties": true,
+      "type": "object",
+      "description": "Copies text to the clipboard.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Must be `\"Action.CopyToClipboard\"`.",
+          "enum": [
+            "Action.CopyToClipboard"
+          ]
+        },
+        "color": {
+          "type": "string",
+          "enum": [
+            "accent",
+            "good",
+            "warning",
+            "attention",
+            "light",
+            "dark",
+            "standard",
+            "black"
+          ],
+          "description": "Colour name, mapped to a Quasar colour."
+        },
+        "disableWhen": {
+          "$ref": "#/definitions/attribute.disableWhen"
+        },
+        "id": {
+          "$ref": "#/definitions/attribute.id"
+        },
+        "showWhen": {
+          "$ref": "#/definitions/attribute.showWhen"
+        },
+        "style": {
+          "type": "string",
+          "enum": [
+            "positive",
+            "primary",
+            "standard"
+          ],
+          "description": "Visual style."
+        },
+        "text": {
+          "type": "string",
+          "description": "Text to show or copy."
+        },
+        "title": {
+          "$ref": "#/definitions/attribute.title"
+        }
+      },
+      "required": [
+        "type"
+      ]
+    },
+    "Action.ApiLookup": {
+      "additionalProperties": true,
+      "type": "object",
+      "description": "Runs a state machine and puts its result in the card data, without leaving the card.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Must be `\"Action.ApiLookup\"`.",
+          "enum": [
+            "Action.ApiLookup"
+          ]
+        },
+        "color": {
+          "type": "string",
+          "enum": [
+            "accent",
+            "good",
+            "warning",
+            "attention",
+            "light",
+            "dark",
+            "standard",
+            "black"
+          ],
+          "description": "Colour name, mapped to a Quasar colour."
+        },
+        "disableWhen": {
+          "$ref": "#/definitions/attribute.disableWhen"
+        },
+        "id": {
+          "$ref": "#/definitions/attribute.id"
+        },
+        "input": {
+          "type": "object",
+          "description": "Input passed to the state machine. Values starting $. read card data."
+        },
+        "showWhen": {
+          "$ref": "#/definitions/attribute.showWhen"
+        },
+        "stateMachineName": {
+          "type": "string",
+          "description": "State machine to start."
+        },
+        "style": {
+          "type": "string",
+          "enum": [
+            "positive",
+            "primary",
+            "standard"
+          ],
+          "description": "Visual style."
+        },
+        "title": {
+          "$ref": "#/definitions/attribute.title"
+        }
+      },
+      "required": [
+        "type"
+      ]
+    },
+    "Action.PrintCard": {
+      "additionalProperties": true,
+      "type": "object",
+      "description": "Prints the card.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Must be `\"Action.PrintCard\"`.",
+          "enum": [
+            "Action.PrintCard"
+          ]
+        },
+        "color": {
+          "type": "string",
+          "enum": [
+            "accent",
+            "good",
+            "warning",
+            "attention",
+            "light",
+            "dark",
+            "standard",
+            "black"
+          ],
+          "description": "Colour name, mapped to a Quasar colour."
+        },
+        "disableWhen": {
+          "$ref": "#/definitions/attribute.disableWhen"
+        },
+        "id": {
+          "$ref": "#/definitions/attribute.id"
+        },
+        "showWhen": {
+          "$ref": "#/definitions/attribute.showWhen"
+        },
+        "style": {
+          "type": "string",
+          "enum": [
+            "positive",
+            "primary",
+            "standard"
+          ],
+          "description": "Visual style."
+        },
+        "title": {
+          "$ref": "#/definitions/attribute.title"
+        }
+      },
+      "required": [
+        "type"
+      ]
+    },
+    "Action.NextTab": {
+      "additionalProperties": true,
+      "type": "object",
+      "description": "Moves to the next tab in the TabSet.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Must be `\"Action.NextTab\"`.",
+          "enum": [
+            "Action.NextTab"
+          ]
+        },
+        "color": {
+          "type": "string",
+          "enum": [
+            "accent",
+            "good",
+            "warning",
+            "attention",
+            "light",
+            "dark",
+            "standard",
+            "black"
+          ],
+          "description": "Colour name, mapped to a Quasar colour."
+        },
+        "disableWhen": {
+          "$ref": "#/definitions/attribute.disableWhen"
+        },
+        "id": {
+          "$ref": "#/definitions/attribute.id"
+        },
+        "showWhen": {
+          "$ref": "#/definitions/attribute.showWhen"
+        },
+        "style": {
+          "type": "string",
+          "enum": [
+            "positive",
+            "primary",
+            "standard"
+          ],
+          "description": "Visual style."
+        },
+        "title": {
+          "$ref": "#/definitions/attribute.title"
+        }
+      },
+      "required": [
+        "type"
+      ]
+    },
+    "Action.PreviousTab": {
+      "additionalProperties": true,
+      "type": "object",
+      "description": "Moves to the previous tab in the TabSet.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Must be `\"Action.PreviousTab\"`.",
+          "enum": [
+            "Action.PreviousTab"
+          ]
+        },
+        "color": {
+          "type": "string",
+          "enum": [
+            "accent",
+            "good",
+            "warning",
+            "attention",
+            "light",
+            "dark",
+            "standard",
+            "black"
+          ],
+          "description": "Colour name, mapped to a Quasar colour."
+        },
+        "disableWhen": {
+          "$ref": "#/definitions/attribute.disableWhen"
+        },
+        "id": {
+          "$ref": "#/definitions/attribute.id"
+        },
+        "showWhen": {
+          "$ref": "#/definitions/attribute.showWhen"
+        },
+        "style": {
+          "type": "string",
+          "enum": [
+            "positive",
+            "primary",
+            "standard"
+          ],
+          "description": "Visual style."
+        },
+        "title": {
+          "$ref": "#/definitions/attribute.title"
+        }
+      },
+      "required": [
+        "type"
+      ]
     }
   }
 }
