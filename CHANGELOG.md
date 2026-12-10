@@ -1,3 +1,18 @@
+## [1.41.0](https://github.com/wmfs/cardscript-schema/compare/v1.40.0...v1.41.0) (2026-12-10)
+
+### New Feature(s) :rocket:
+
+* [sc-34967] remove unused Cardscript elements; List badges read color ([f4d933b](https://github.com/wmfs/cardscript-schema/commit/f4d933b1aa98d81b719611e3f6ed972b3bc733c7))
+
+### Build system dependencies :hammer:
+
+* **deps-dev:** update dependency cz-conventional-changelog to v6 ([#347](https://github.com/wmfs/cardscript-schema/issues/347)) ([1d5a5a5](https://github.com/wmfs/cardscript-schema/commit/1d5a5a510049c089e44dc72d294c134021b83c5a))
+* **deps-dev:** update dependency semantic-release to v26 ([#348](https://github.com/wmfs/cardscript-schema/issues/348)) ([b48be1e](https://github.com/wmfs/cardscript-schema/commit/b48be1e63834ae12d1115383e2996c76a9b6ffb3))
+
+### Chores :pencil2:
+
+* [sc-34967] Usage scan and removal review: merge or remove unused, redundant and risky Cardscript elements ([#345](https://github.com/wmfs/cardscript-schema/issues/345)) ([7814315](https://github.com/wmfs/cardscript-schema/commit/7814315bb4d0c6fea983da30ea38f9183a1dcc5d))
+
 ## [1.40.0](https://github.com/wmfs/cardscript-schema/compare/v1.39.0...v1.40.0) (2026-12-08)
 
 ### New Feature(s) :rocket:
