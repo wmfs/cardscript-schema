@@ -64,6 +64,8 @@ describe('Cardscript plugins', () => {
     expect(() => registerPlugin({ name: 'x', elements: { 'X.Y': { builder: () => '' } } })).to.throw('needs a schema')
     expect(() => registerPlugin({ name: 'x', elements: { 'X.Y': { schema: {} } } })).to.throw('needs a builder function')
     expect(() => registerPlugin({ name: 'x', elements: { 'X.Y': { schema: {}, builder: () => '', defaults: {} } } })).to.throw('defaults must be a function')
+    expect(() => registerPlugin({ name: 'x', elements: { 'Input.Text': { schema: {}, builder: () => '' } } })).to.throw('Input.Text is a core cardscript type')
+    expect(() => registerPlugin({ name: 'x', elements: { 'Action.Submit': { schema: {}, builder: () => '' } } })).to.throw('Action.Submit is a core cardscript type')
     registerPlugin(widget)
     expect(() => registerPlugin({ ...widget, name: 'other' })).to.throw('already registered by test-widget-plugin')
   })
