@@ -46,6 +46,18 @@ if (result.elementsValid) {
 
 ```
 
+## <a name="shared-attributes"></a>Shared attributes
+
+These attributes are defined once and used by every component that supports them, so they have the same name, type, description and behaviour everywhere:
+
+- `id`, `title`, `subtitle`, `icon`, `tooltip`
+- `showWhen`, `disableWhen` (expressions)
+- `validation`, `onChangeResetDataPaths`, `onSelectionEndpoint`
+
+- Each one is `definitions["attribute.<name>"]`; components reference it with `{ "$ref": "#/definitions/attribute.<name>" }`
+- `definitions.attributes` checks them on every element and action, nested ones included, whatever the element type
+- To add one: add `attribute.<name>`, add it to `definitions.attributes.properties`, and reference it from each component that supports it
+
 ## <a name="test"></a>Testing
 
 ```bash
