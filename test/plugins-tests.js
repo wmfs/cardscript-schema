@@ -1,7 +1,7 @@
 /* eslint-env mocha */
 
 'use strict'
-const { validateForm, getSchema, schema, registerPlugin, unregisterPlugin, pluginElement, pluginElements } = require('./../lib')
+const { validateForm, getSchema, schema, registerPlugin, unregisterPlugin, pluginElement, pluginElements, getSimpleManifest } = require('./../lib')
 const chai = require('chai')
 const expect = chai.expect
 
@@ -62,12 +62,39 @@ describe('Cardscript plugins', () => {
   it('rejects plugins that are missing parts or clash', () => {
     expect(() => registerPlugin({})).to.throw('needs a name and elements')
     expect(() => registerPlugin({ name: 'x', elements: { 'X.Y': { builder: () => '' } } })).to.throw('needs a schema')
-    expect(() => registerPlugin({ name: 'x', elements: { 'X.Y': { schema: {} } } })).to.throw('needs a builder function')
-    expect(() => registerPlugin({ name: 'x', elements: { 'X.Y': { schema: {}, builder: () => '', defaults: {} } } })).to.throw('defaults must be a function')
+    const xy = { type: 'object', properties: { type: { enum: ['X.Y'] } }, required: ['type'] }
+    expect(() => registerPlugin({ name: 'x', elements: { 'X.Y': { schema: xy } } })).to.throw('needs a builder function')
+    expect(() => registerPlugin({ name: 'x', elements: { 'X.Y': { schema: xy, builder: () => '', defaults: {} } } })).to.throw('defaults must be a function')
     expect(() => registerPlugin({ name: 'x', elements: { 'Input.Text': { schema: {}, builder: () => '' } } })).to.throw('Input.Text is a core cardscript type')
     expect(() => registerPlugin({ name: 'x', elements: { 'Action.Submit': { schema: {}, builder: () => '' } } })).to.throw('Action.Submit is a core cardscript type')
     registerPlugin(widget)
     expect(() => registerPlugin({ ...widget, name: 'other' })).to.throw('already registered by test-widget-plugin')
+  })
+
+  it('rejects reserved names, unknown keys and schemas that do not pin the type', () => {
+    const element = widget.elements['Test.Widget']
+    expect(() => registerPlugin({ name: 'x', elements: { EndCardList: element } })).to.throw('starting with End are reserved')
+    expect(() => registerPlugin({ name: 'x', elements: { 'Test.Widget': { ...element, validate: () => ({}) } } })).to.throw('unknown validate')
+    expect(() => registerPlugin({ name: 'x', elements: { 'Test.Widget': { ...element, component: true } } })).to.throw('component must be a string')
+    const loose = { ...element, schema: { type: 'object', properties: { type: { type: 'string' } }, required: ['type'] } }
+    expect(() => registerPlugin({ name: 'x', elements: { 'Test.Widget': loose } })).to.throw('limit it to "Test.Widget"')
+    const notRequired = { ...element, schema: { ...element.schema, required: ['id'] } }
+    expect(() => registerPlugin({ name: 'x', elements: { 'Test.Widget': notRequired } })).to.throw('must require type')
+    const withConst = { ...element, schema: { ...element.schema, properties: { ...element.schema.properties, type: { const: 'Test.Widget' } } } }
+    registerPlugin({ name: 'x', elements: { 'Test.Widget': withConst } })
+    unregisterPlugin('x')
+  })
+
+  it('registers nothing when one element is wrong', () => {
+    const element = widget.elements['Test.Widget']
+    expect(() => registerPlugin({ name: 'x', elements: { 'Test.Widget': element, 'Test.Broken': { schema: {} } } })).to.throw()
+    expect(pluginElement('Test.Widget')).to.equal(undefined)
+  })
+
+  it('lists plugin elements in the simple manifest', () => {
+    registerPlugin(widget)
+    const { inputs, elements, containers, actions } = getSimpleManifest()
+    expect([...inputs, ...elements, ...containers, ...actions].map(e => e.type)).to.include('Test.Widget')
   })
 
   it('shares one registry between copies of the package', () => {
