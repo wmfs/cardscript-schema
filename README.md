@@ -58,6 +58,32 @@ These attributes are defined once and used by every component that supports them
 - `definitions.attributes` checks them on every element and action, nested ones included, whatever the element type
 - To add one: add `attribute.<name>`, add it to `definitions.attributes.properties`, and reference it from each component that supports it
 
+## <a name="plugins"></a>Plugins
+
+Elements that aren't part of core cardscript, such as Tymly's `Input.Address` (`@wmfs/tymly-address-picker`), live in plugin packages. A plugin owns its element's schema, builder, validation and default values.
+
+```js
+module.exports = {
+  name: '@wmfs/tymly-address-picker',
+  elements: {
+    'Input.Address': {
+      schema,      // JSON Schema for the element; can $ref core definitions such as #/definitions/attribute.id
+      builder,     // (definition, options, helpers) => Quasar template (cardscript-to-quasar)
+      defaults,    // optional: element => ({ dataKey: value }) (cardscript-extract-defaults)
+      validation,  // optional: element => ({ rules: { dataKey: { rule: value } }, messages: { dataKey: text } }) (cardscript-to-vuelidate)
+      component    // optional: name of the Vue component the builder renders; the app registers it
+    }
+  }
+}
+```
+
+- Register each plugin once at start-up: `registerPlugin(plugin)`
+- `getSchema()` returns the schema with plugin elements added; `validateForm` uses it
+- `helpers` passed to a builder: `ComponentBuilder` (use this one: its data paths work in card lists and API lookups), `applyElementLayout`, `applyComponentId`, `applySpacing`, `applySeparator`, `inspect`
+- The registry is shared through `globalThis[Symbol.for('wmfs.cardscript.plugins')]`, so packages that don't depend on cardscript-schema (cardscript-to-quasar, cardscript-extract-defaults) see the same plugins
+- The component gallery and `cardscript-check --plugin ./lib/plugin` (`@wmfs/cardscript-attributes`) pick plugin elements up
+- A plugin element can't contain other cardscript elements (it can use any Vue components it likes). This is deliberate: lookups use independent inputs and `Action.ApiLookup`, not a container like `Input.ApiLookup`
+
 ## <a name="test"></a>Testing
 
 ```bash
