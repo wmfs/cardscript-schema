@@ -1,3 +1,13 @@
+## [1.44.0](https://github.com/wmfs/cardscript-schema/compare/v1.43.0...v1.44.0) (2026-12-11)
+
+### New Feature(s) :rocket:
+
+* [sc-34960] Plugin contract for cardscript, and move Tymly-specific elements into plugin packages ([#351](https://github.com/wmfs/cardscript-schema/issues/351)) ([84c21a0](https://github.com/wmfs/cardscript-schema/commit/84c21a06981d7da721774acd56be22ca83e2224c))
+
+### CICD Configuration Changes :construction_worker:
+
+* [sc-34960] schema check reports only until cardscript-attributes understands plugins ([#354](https://github.com/wmfs/cardscript-schema/issues/354)) ([a3a578c](https://github.com/wmfs/cardscript-schema/commit/a3a578c5f9d3ef03c05ef2ea4520f7a9d409d177))
+
 ## [1.43.0](https://github.com/wmfs/cardscript-schema/compare/v1.42.0...v1.43.0) (2026-12-11)
 
 ### New Feature(s) :rocket:
