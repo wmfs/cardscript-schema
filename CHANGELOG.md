@@ -1,3 +1,13 @@
+## [1.43.0](https://github.com/wmfs/cardscript-schema/compare/v1.42.0...v1.43.0) (2026-12-11)
+
+### New Feature(s) :rocket:
+
+* [sc-34750] CI check that cardscript builders and schema match ([#350](https://github.com/wmfs/cardscript-schema/issues/350)) ([8a25c59](https://github.com/wmfs/cardscript-schema/commit/8a25c59ba0457262015f4d6911142dc892de71e0))
+
+### Build system dependencies :hammer:
+
+* **deps-dev:** update dependency @wmfs/cardscript-examples to v1.24.0 ([#352](https://github.com/wmfs/cardscript-schema/issues/352)) ([74de395](https://github.com/wmfs/cardscript-schema/commit/74de395dd40d9ce791c2feb60e3ff8ec6a6408f0))
+
 ## [1.42.0](https://github.com/wmfs/cardscript-schema/compare/v1.41.0...v1.42.0) (2026-12-10)
 
 ### New Feature(s) :rocket:
