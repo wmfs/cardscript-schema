@@ -3761,10 +3761,9 @@
         }
       ],
       "properties": {
-        "ciTestFake": { "type": "string", "description": "test" },
         "color": {
           "type": "string",
-          "description": "Controls the color of `TextBlock` elements.",
+          "description": "TODO description",
           "enum": [
             "default",
             "dark",
