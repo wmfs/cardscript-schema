@@ -84,6 +84,30 @@ module.exports = {
 - The component gallery and `cardscript-check --plugin ./lib/plugin` (`@wmfs/cardscript-attributes`) pick plugin elements up
 - A plugin element can't contain other cardscript elements (it can use any Vue components it likes). This is deliberate: lookups use independent inputs and `Action.ApiLookup`, not a container like `Input.ApiLookup`
 
+## <a name="host"></a>Host
+
+Cards never call a backend themselves. When a card needs to open something, fetch data or upload a file, the template calls `host(request)` and the host app answers it.
+
+- The host app passes its handler to the card component: `host(request, vm)`. `vm` is the rendered card
+- No handler: requests do nothing
+- Requests carry the card's attributes as written (`stateMachineName`, `endpoint`, `onSelectionEndpoint`, `onUploadEndpoint`, launches). The host decides what they mean
+- `from` says which element, action or attribute asked
+- Builders make requests with `hostRequest` from cardscript-to-quasar (`lib/utils/host-request.js`)
+
+| `type` | `from` | Other fields | Host should |
+|---|---|---|---|
+| `launch` | `Action.PushCard`, `Action.ReplaceCard` | `mode` (`push` or `replace`), `launch` (`{ stateMachineName, input, title }`; `input` can use `$.` paths) | Open it |
+| `launch` | `launchesPath` | `mode`, `launch` (an item from the launches array) | Open it, as `Action.PushCard` |
+| `launch` | `showLaunches` | `launch` (a launch from the data; its `type` can be `Action.ReplaceCard` or `Action.OpenUrl`) | Open it |
+| `launch` | `clickToLaunch` (also a Map's `markerActionLabel`) | `mode`, `launch` (the item's first launch, or `null`) | Open it, without ending the current card |
+| `fetch` | `Action.ApiLookup`, `Pagination` | `endpoint` (`{ stateMachineName, input }`) | Run it and merge the result into the card data |
+| `fetch` | `Input.ChoiceSet`, `Input.Date`, `Input.DateTime` | `endpoint` (`onSelectionEndpoint`: `{ name, params }`; `params` use `{{ }}` templates) | As above. Sent after the new value is in the card data |
+| `fetch` | `List` | `endpoint` (`onSelectionEndpoint`) | As above, with the whole card data as input |
+| `fetch` | `Input.ApiLookup` | `id`, `endpoint`, `ctxPaths`, `next` (`true` for the next page) | Run the lookup and put the results in `data[id]` |
+| `upload` | `Input.FileUpload` | `id`, `endpoint` (`onUploadEndpoint` or `null`), `fields` (extra fields, `[{ name, value }]`) | Return the form fields to send with the upload |
+
+To add a request: use `hostRequest` in the builder, add a row here, and handle it in each host app.
+
 ## <a name="test"></a>Testing
 
 ```bash
