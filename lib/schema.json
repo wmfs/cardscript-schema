@@ -1002,6 +1002,10 @@
           ],
           "description": "Visual style."
         },
+        "spacing": {
+          "$ref": "#/definitions/SpacingStyle",
+          "description": "Space above and below the tag. When not set, the tag has even space all round."
+        },
         "topSpacing": {
           "type": "string",
           "enum": [
@@ -1009,7 +1013,7 @@
             "none",
             "small"
           ],
-          "description": "Space above: none, small or medium."
+          "description": "Retired: use spacing."
         }
       },
       "required": [
