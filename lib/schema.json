@@ -199,16 +199,24 @@
         "color": {
           "type": "string",
           "enum": [
+            "brand",
+            "ok",
+            "warn",
+            "danger",
+            "info",
+            "grey",
+            "live",
+            "link",
             "accent",
             "good",
             "warning",
             "attention",
             "light",
-            "dark",
             "standard",
+            "dark",
             "black"
           ],
-          "description": "Colour name, mapped to a Quasar colour."
+          "description": "Colour name: a design token (brand, ok, warn, danger, info, grey, live, link). The Adaptive Cards names (accent, good, warning, attention, light, standard, dark, black) still work."
         },
         "style": {
           "type": "string",
@@ -252,16 +260,24 @@
         "color": {
           "type": "string",
           "enum": [
+            "brand",
+            "ok",
+            "warn",
+            "danger",
+            "info",
+            "grey",
+            "live",
+            "link",
             "accent",
             "good",
             "warning",
             "attention",
             "light",
-            "dark",
             "standard",
+            "dark",
             "black"
           ],
-          "description": "Colour name, mapped to a Quasar colour."
+          "description": "Colour name: a design token (brand, ok, warn, danger, info, grey, live, link). The Adaptive Cards names (accent, good, warning, attention, light, standard, dark, black) still work."
         },
         "style": {
           "type": "string",
@@ -310,16 +326,24 @@
         "color": {
           "type": "string",
           "enum": [
+            "brand",
+            "ok",
+            "warn",
+            "danger",
+            "info",
+            "grey",
+            "live",
+            "link",
             "accent",
             "good",
             "warning",
             "attention",
             "light",
-            "dark",
             "standard",
+            "dark",
             "black"
           ],
-          "description": "Colour name, mapped to a Quasar colour."
+          "description": "Colour name: a design token (brand, ok, warn, danger, info, grey, live, link). The Adaptive Cards names (accent, good, warning, attention, light, standard, dark, black) still work."
         },
         "style": {
           "type": "string",
@@ -410,16 +434,24 @@
         "color": {
           "type": "string",
           "enum": [
+            "brand",
+            "ok",
+            "warn",
+            "danger",
+            "info",
+            "grey",
+            "live",
+            "link",
             "accent",
             "good",
             "warning",
             "attention",
             "light",
-            "dark",
             "standard",
+            "dark",
             "black"
           ],
-          "description": "Colour name, mapped to a Quasar colour."
+          "description": "Colour name: a design token (brand, ok, warn, danger, info, grey, live, link). The Adaptive Cards names (accent, good, warning, attention, light, standard, dark, black) still work."
         },
         "style": {
           "type": "string",
@@ -468,16 +500,24 @@
         "color": {
           "type": "string",
           "enum": [
+            "brand",
+            "ok",
+            "warn",
+            "danger",
+            "info",
+            "grey",
+            "live",
+            "link",
             "accent",
             "good",
             "warning",
             "attention",
             "light",
-            "dark",
             "standard",
+            "dark",
             "black"
           ],
-          "description": "Colour name, mapped to a Quasar colour."
+          "description": "Colour name: a design token (brand, ok, warn, danger, info, grey, live, link). The Adaptive Cards names (accent, good, warning, attention, light, standard, dark, black) still work."
         },
         "ignoreValidation": {
           "type": "boolean",
@@ -929,15 +969,23 @@
         },
         "color": {
           "type": "string",
-          "description": "Color of the chip",
+          "description": "Colour name: a design token (brand, ok, warn, danger, info, grey, live, link). The Adaptive Cards names (accent, good, warning, attention, light, standard, dark, black) still work.",
           "enum": [
+            "brand",
+            "ok",
+            "warn",
+            "danger",
+            "info",
+            "grey",
+            "live",
+            "link",
             "accent",
             "good",
             "warning",
             "attention",
             "light",
-            "dark",
             "standard",
+            "dark",
             "black"
           ]
         },
@@ -1009,16 +1057,24 @@
         "badgeColor": {
           "type": "string",
           "enum": [
+            "brand",
+            "ok",
+            "warn",
+            "danger",
+            "info",
+            "grey",
+            "live",
+            "link",
             "accent",
             "good",
             "warning",
             "attention",
             "light",
-            "dark",
             "standard",
+            "dark",
             "black"
           ],
-          "description": "Colour of the badge."
+          "description": "Colour name: a design token (brand, ok, warn, danger, info, grey, live, link). The Adaptive Cards names (accent, good, warning, attention, light, standard, dark, black) still work."
         }
       },
       "required": [
@@ -1122,15 +1178,25 @@
         },
         "color": {
           "type": "string",
-          "description": "Controls the color of the Container.",
+          "description": "Colour name: a design token (brand, ok, warn, danger, info, grey, live, link). The Adaptive Cards names (accent, good, warning, attention, light, standard, dark, black) still work.",
           "enum": [
             "default",
-            "dark",
-            "light",
+            "brand",
+            "ok",
+            "warn",
+            "danger",
+            "info",
+            "grey",
+            "live",
+            "link",
             "accent",
             "good",
             "warning",
-            "attention"
+            "attention",
+            "light",
+            "standard",
+            "dark",
+            "black"
           ]
         },
         "items": {
@@ -1220,7 +1286,7 @@
             "object",
             "array"
           ],
-          "description": "One badge or a list of badges, each with color and showWhen."
+          "description": "One badge or a list of badges, each with colour (or color) and showWhen."
         },
         "choices": {
           "type": "array",
@@ -2540,19 +2606,49 @@
               "items": {
                 "type": "object",
                 "properties": {
-                  "color": {
+                  "colour": {
                     "type": "string",
                     "enum": [
+                      "brand",
+                      "ok",
+                      "warn",
+                      "danger",
+                      "info",
+                      "grey",
+                      "live",
+                      "link",
                       "accent",
                       "good",
                       "warning",
                       "attention",
                       "light",
-                      "dark",
                       "standard",
+                      "dark",
                       "black"
                     ],
-                    "description": "Colour name, mapped to a Quasar colour."
+                    "description": "Colour name: a design token (brand, ok, warn, danger, info, grey, live, link). The Adaptive Cards names (accent, good, warning, attention, light, standard, dark, black) still work. Same as color."
+                  },
+                  "color": {
+                    "type": "string",
+                    "enum": [
+                      "brand",
+                      "ok",
+                      "warn",
+                      "danger",
+                      "info",
+                      "grey",
+                      "live",
+                      "link",
+                      "accent",
+                      "good",
+                      "warning",
+                      "attention",
+                      "light",
+                      "standard",
+                      "dark",
+                      "black"
+                    ],
+                    "description": "Colour name: a design token (brand, ok, warn, danger, info, grey, live, link). The Adaptive Cards names (accent, good, warning, attention, light, standard, dark, black) still work."
                   },
                   "icon": {
                     "type": "string",
@@ -2575,16 +2671,24 @@
             "badgeColor": {
               "type": "string",
               "enum": [
+                "brand",
+                "ok",
+                "warn",
+                "danger",
+                "info",
+                "grey",
+                "live",
+                "link",
                 "accent",
                 "good",
                 "warning",
                 "attention",
                 "light",
-                "dark",
                 "standard",
+                "dark",
                 "black"
               ],
-              "description": "Colour of the badge."
+              "description": "Colour name: a design token (brand, ok, warn, danger, info, grey, live, link). The Adaptive Cards names (accent, good, warning, attention, light, standard, dark, black) still work."
             }
           }
         },
@@ -2985,7 +3089,7 @@
                   "object",
                   "array"
                 ],
-                "description": "One badge or a list of badges, each with color and showWhen."
+                "description": "One badge or a list of badges, each with colour (or color) and showWhen."
               },
               "choices": {
                 "type": "array",
@@ -2994,16 +3098,24 @@
               "color": {
                 "type": "string",
                 "enum": [
+                  "brand",
+                  "ok",
+                  "warn",
+                  "danger",
+                  "info",
+                  "grey",
+                  "live",
+                  "link",
                   "accent",
                   "good",
                   "warning",
                   "attention",
                   "light",
-                  "dark",
                   "standard",
+                  "dark",
                   "black"
                 ],
-                "description": "Colour name, mapped to a Quasar colour."
+                "description": "Colour name: a design token (brand, ok, warn, danger, info, grey, live, link). The Adaptive Cards names (accent, good, warning, attention, light, standard, dark, black) still work."
               },
               "showLaunches": {
                 "type": "boolean",
@@ -3089,16 +3201,24 @@
         "color": {
           "type": "string",
           "enum": [
+            "brand",
+            "ok",
+            "warn",
+            "danger",
+            "info",
+            "grey",
+            "live",
+            "link",
             "accent",
             "good",
             "warning",
             "attention",
             "light",
-            "dark",
             "standard",
+            "dark",
             "black"
           ],
-          "description": "Colour name, mapped to a Quasar colour."
+          "description": "Colour name: a design token (brand, ok, warn, danger, info, grey, live, link). The Adaptive Cards names (accent, good, warning, attention, light, standard, dark, black) still work."
         },
         "disableRowHover": {
           "type": "boolean",
@@ -3107,16 +3227,24 @@
         "headerColor": {
           "type": "string",
           "enum": [
+            "brand",
+            "ok",
+            "warn",
+            "danger",
+            "info",
+            "grey",
+            "live",
+            "link",
             "accent",
             "good",
             "warning",
             "attention",
             "light",
-            "dark",
             "standard",
+            "dark",
             "black"
           ],
-          "description": "Colour of the header row."
+          "description": "Colour name: a design token (brand, ok, warn, danger, info, grey, live, link). The Adaptive Cards names (accent, good, warning, attention, light, standard, dark, black) still work."
         },
         "hideHeader": {
           "type": "boolean",
@@ -3371,17 +3499,25 @@
         "color": {
           "type": "string",
           "enum": [
+            "brand",
+            "ok",
+            "warn",
+            "danger",
+            "info",
+            "grey",
+            "live",
+            "link",
             "accent",
             "good",
             "warning",
             "attention",
             "light",
-            "dark",
             "standard",
+            "dark",
             "black"
           ],
           "default": "accent",
-          "description": "Colour name, mapped to a Quasar colour."
+          "description": "Colour name: a design token (brand, ok, warn, danger, info, grey, live, link). The Adaptive Cards names (accent, good, warning, attention, light, standard, dark, black) still work."
         },
         "orientation": {
           "type": "string",
@@ -3529,15 +3665,25 @@
       "properties": {
         "color": {
           "type": "string",
-          "description": "Controls the color of `TextBlock` elements.",
+          "description": "Colour name: a design token (brand, ok, warn, danger, info, grey, live, link). The Adaptive Cards names (accent, good, warning, attention, light, standard, dark, black) still work.",
           "enum": [
             "default",
-            "dark",
-            "light",
+            "brand",
+            "ok",
+            "warn",
+            "danger",
+            "info",
+            "grey",
+            "live",
+            "link",
             "accent",
             "good",
             "warning",
-            "attention"
+            "attention",
+            "light",
+            "standard",
+            "dark",
+            "black"
           ]
         },
         "horizontalAlignment": {
@@ -3915,16 +4061,24 @@
         "color": {
           "type": "string",
           "enum": [
+            "brand",
+            "ok",
+            "warn",
+            "danger",
+            "info",
+            "grey",
+            "live",
+            "link",
             "accent",
             "good",
             "warning",
             "attention",
             "light",
-            "dark",
             "standard",
+            "dark",
             "black"
           ],
-          "description": "Colour name, mapped to a Quasar colour."
+          "description": "Colour name: a design token (brand, ok, warn, danger, info, grey, live, link). The Adaptive Cards names (accent, good, warning, attention, light, standard, dark, black) still work."
         },
         "icon": {
           "$ref": "#/definitions/attribute.icon"
@@ -4045,16 +4199,24 @@
         "color": {
           "type": "string",
           "enum": [
+            "brand",
+            "ok",
+            "warn",
+            "danger",
+            "info",
+            "grey",
+            "live",
+            "link",
             "accent",
             "good",
             "warning",
             "attention",
             "light",
-            "dark",
             "standard",
+            "dark",
             "black"
           ],
-          "description": "Colour name, mapped to a Quasar colour."
+          "description": "Colour name: a design token (brand, ok, warn, danger, info, grey, live, link). The Adaptive Cards names (accent, good, warning, attention, light, standard, dark, black) still work."
         },
         "icon": {
           "$ref": "#/definitions/attribute.icon"
@@ -4092,16 +4254,24 @@
         "color": {
           "type": "string",
           "enum": [
+            "brand",
+            "ok",
+            "warn",
+            "danger",
+            "info",
+            "grey",
+            "live",
+            "link",
             "accent",
             "good",
             "warning",
             "attention",
             "light",
-            "dark",
             "standard",
+            "dark",
             "black"
           ],
-          "description": "Colour name, mapped to a Quasar colour."
+          "description": "Colour name: a design token (brand, ok, warn, danger, info, grey, live, link). The Adaptive Cards names (accent, good, warning, attention, light, standard, dark, black) still work."
         },
         "endpoint": {
           "type": "object",
@@ -4455,16 +4625,24 @@
         "color": {
           "type": "string",
           "enum": [
+            "brand",
+            "ok",
+            "warn",
+            "danger",
+            "info",
+            "grey",
+            "live",
+            "link",
             "accent",
             "good",
             "warning",
             "attention",
             "light",
-            "dark",
             "standard",
+            "dark",
             "black"
           ],
-          "description": "Colour name, mapped to a Quasar colour."
+          "description": "Colour name: a design token (brand, ok, warn, danger, info, grey, live, link). The Adaptive Cards names (accent, good, warning, attention, light, standard, dark, black) still work."
         },
         "disableWhen": {
           "$ref": "#/definitions/attribute.disableWhen"
@@ -4511,16 +4689,24 @@
         "color": {
           "type": "string",
           "enum": [
+            "brand",
+            "ok",
+            "warn",
+            "danger",
+            "info",
+            "grey",
+            "live",
+            "link",
             "accent",
             "good",
             "warning",
             "attention",
             "light",
-            "dark",
             "standard",
+            "dark",
             "black"
           ],
-          "description": "Colour name, mapped to a Quasar colour."
+          "description": "Colour name: a design token (brand, ok, warn, danger, info, grey, live, link). The Adaptive Cards names (accent, good, warning, attention, light, standard, dark, black) still work."
         },
         "disableWhen": {
           "$ref": "#/definitions/attribute.disableWhen"
@@ -4571,16 +4757,24 @@
         "color": {
           "type": "string",
           "enum": [
+            "brand",
+            "ok",
+            "warn",
+            "danger",
+            "info",
+            "grey",
+            "live",
+            "link",
             "accent",
             "good",
             "warning",
             "attention",
             "light",
-            "dark",
             "standard",
+            "dark",
             "black"
           ],
-          "description": "Colour name, mapped to a Quasar colour."
+          "description": "Colour name: a design token (brand, ok, warn, danger, info, grey, live, link). The Adaptive Cards names (accent, good, warning, attention, light, standard, dark, black) still work."
         },
         "disableWhen": {
           "$ref": "#/definitions/attribute.disableWhen"
@@ -4623,16 +4817,24 @@
         "color": {
           "type": "string",
           "enum": [
+            "brand",
+            "ok",
+            "warn",
+            "danger",
+            "info",
+            "grey",
+            "live",
+            "link",
             "accent",
             "good",
             "warning",
             "attention",
             "light",
-            "dark",
             "standard",
+            "dark",
             "black"
           ],
-          "description": "Colour name, mapped to a Quasar colour."
+          "description": "Colour name: a design token (brand, ok, warn, danger, info, grey, live, link). The Adaptive Cards names (accent, good, warning, attention, light, standard, dark, black) still work."
         },
         "disableWhen": {
           "$ref": "#/definitions/attribute.disableWhen"
@@ -4675,16 +4877,24 @@
         "color": {
           "type": "string",
           "enum": [
+            "brand",
+            "ok",
+            "warn",
+            "danger",
+            "info",
+            "grey",
+            "live",
+            "link",
             "accent",
             "good",
             "warning",
             "attention",
             "light",
-            "dark",
             "standard",
+            "dark",
             "black"
           ],
-          "description": "Colour name, mapped to a Quasar colour."
+          "description": "Colour name: a design token (brand, ok, warn, danger, info, grey, live, link). The Adaptive Cards names (accent, good, warning, attention, light, standard, dark, black) still work."
         },
         "disableWhen": {
           "$ref": "#/definitions/attribute.disableWhen"
