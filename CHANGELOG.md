@@ -1,3 +1,9 @@
+## [1.46.0](https://github.com/wmfs/cardscript-schema/compare/v1.45.0...v1.46.0) (2026-12-14)
+
+### New Feature(s) :rocket:
+
+* [sc-34748] Chip spacing, retire topSpacing ([#358](https://github.com/wmfs/cardscript-schema/issues/358)) ([7b0d0e2](https://github.com/wmfs/cardscript-schema/commit/7b0d0e29e1ab7a363228cb5bf734205c01297585))
+
 ## [1.45.0](https://github.com/wmfs/cardscript-schema/compare/v1.44.0...v1.45.0) (2026-12-14)
 
 ### New Feature(s) :rocket:
