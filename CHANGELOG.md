@@ -1,3 +1,13 @@
+## [1.45.0](https://github.com/wmfs/cardscript-schema/compare/v1.44.0...v1.45.0) (2026-12-14)
+
+### New Feature(s) :rocket:
+
+* [sc-34749] Add design token colour names ([#357](https://github.com/wmfs/cardscript-schema/issues/357)) ([8b899d9](https://github.com/wmfs/cardscript-schema/commit/8b899d90b887b5525fe948ae5c67f04d554fdc36))
+
+### CICD Configuration Changes :construction_worker:
+
+* [sc-34960] schema check gates again ([#355](https://github.com/wmfs/cardscript-schema/issues/355)) ([79e1bfe](https://github.com/wmfs/cardscript-schema/commit/79e1bfebb880e9125fdd40b51aa897394028198b))
+
 ## [1.44.0](https://github.com/wmfs/cardscript-schema/compare/v1.43.0...v1.44.0) (2026-12-11)
 
 ### New Feature(s) :rocket:
