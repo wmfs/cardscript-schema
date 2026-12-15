@@ -78,6 +78,15 @@ describe('Shared attribute definitions', () => {
     ])
   })
 
+  it('text inputs take a width (sc-34877)', () => {
+    for (const type of ['Input.Text', 'Input.Email', 'Input.Name', 'Input.TelephoneNumber', 'Input.Number']) {
+      expect(schema.definitions[type].properties.width, type).to.eql({ $ref: '#/definitions/attribute.width' })
+    }
+    const ok = validator(card([{ type: 'Input.Text', id: 'postcode', width: 'postcode' }]))
+    expect(errorsOf(ok)).to.eql([])
+    expect(schema.definitions['attribute.width'].enum).to.eql(['postcode', '10', '20', 'full'])
+  })
+
   it('rejects unknown validation rules', () => {
     const result = validator(card([{ type: 'Input.Text', id: 'a', validation: { requird: true } }]))
     expect(errorsOf(result)).to.eql(['instance.body[0].validation is not allowed to have the additional property "requird"'])
