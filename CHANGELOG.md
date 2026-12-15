@@ -1,3 +1,9 @@
+## [1.48.0](https://github.com/wmfs/cardscript-schema/compare/v1.47.0...v1.48.0) (2026-12-15)
+
+### New Feature(s) :rocket:
+
+* [sc-34877] width attribute for text inputs; placeholder points to subtitle ([#360](https://github.com/wmfs/cardscript-schema/issues/360)) ([1b46c78](https://github.com/wmfs/cardscript-schema/commit/1b46c78aebb6c30a259c2d74ee83baf74f0d2eba))
+
 ## [1.47.0](https://github.com/wmfs/cardscript-schema/compare/v1.46.0...v1.47.0) (2026-12-15)
 
 ### New Feature(s) :rocket:
