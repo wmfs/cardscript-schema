@@ -1,3 +1,9 @@
+## [1.47.0](https://github.com/wmfs/cardscript-schema/compare/v1.46.0...v1.47.0) (2026-12-15)
+
+### New Feature(s) :rocket:
+
+* [sc-35260] document the cardscript host handler ([#359](https://github.com/wmfs/cardscript-schema/issues/359)) ([35fe107](https://github.com/wmfs/cardscript-schema/commit/35fe107f6e53f67f1af88114b5579e96c8bae602))
+
 ## [1.46.0](https://github.com/wmfs/cardscript-schema/compare/v1.45.0...v1.46.0) (2026-12-14)
 
 ### New Feature(s) :rocket:
