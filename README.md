@@ -71,6 +71,7 @@ module.exports = {
       builder,     // (definition, options, helpers) => Quasar template (cardscript-to-quasar)
       defaults,    // optional: element => ({ dataKey: value }) (cardscript-extract-defaults)
       validation,  // optional: element => ({ rules: { dataKey: { rule: value } }, messages: { dataKey: text } }) (cardscript-to-vuelidate)
+      summaryFields, // optional: element => [{ id, title, ask }], the inputs it validates, in order, for the error summary (cardscript-to-quasar)
       component    // optional: name of the Vue component the builder renders; the app registers it
     }
   }
