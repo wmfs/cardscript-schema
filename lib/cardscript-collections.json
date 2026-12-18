@@ -6,6 +6,7 @@
   "Step": "items",
   "ColumnSet": "columns",
   "Column": "items",
+  "TaskListItem": "items",
   "Collapsible": "card.body",
   "ImageSet": "images",
   "AdaptiveCard": "body",
