@@ -65,6 +65,7 @@ describe('Cardscript plugins', () => {
     const xy = { type: 'object', properties: { type: { enum: ['X.Y'] } }, required: ['type'] }
     expect(() => registerPlugin({ name: 'x', elements: { 'X.Y': { schema: xy } } })).to.throw('needs a builder function')
     expect(() => registerPlugin({ name: 'x', elements: { 'X.Y': { schema: xy, builder: () => '', defaults: {} } } })).to.throw('defaults must be a function')
+    expect(() => registerPlugin({ name: 'x', elements: { 'X.Y': { schema: xy, builder: () => '', summaryFields: [] } } })).to.throw('summaryFields must be a function')
     expect(() => registerPlugin({ name: 'x', elements: { 'Input.Text': { schema: {}, builder: () => '' } } })).to.throw('Input.Text is a core cardscript type')
     expect(() => registerPlugin({ name: 'x', elements: { 'Action.Submit': { schema: {}, builder: () => '' } } })).to.throw('Action.Submit is a core cardscript type')
     registerPlugin(widget)
