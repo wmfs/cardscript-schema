@@ -722,6 +722,9 @@
                   "$ref": "#/definitions/ColumnSet"
                 },
                 {
+                  "$ref": "#/definitions/TaskListItem"
+                },
+                {
                   "$ref": "#/definitions/TabSet"
                 },
                 {
@@ -1161,6 +1164,43 @@
       },
       "required": [
         "type"
+      ]
+    },
+    "TaskListItem": {
+      "additionalProperties": true,
+      "type": "object",
+      "description": "One row of a task list: a link on the left, its status tag on the right, on the same line at every width. Follows the GOV.UK task list pattern.",
+      "allOf": [
+        {
+          "$ref": "#/definitions/CardElement"
+        }
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Must be `\"TaskListItem\"`.",
+          "enum": [
+            "TaskListItem"
+          ]
+        },
+        "items": {
+          "description": "The link (an `ActionSet`), with anything shown in its place before it (e.g. a plain title when the link is hidden). Items after the first `ActionSet` are hint text, shown under the link.",
+          "$ref": "#/definitions/CardElements"
+        },
+        "status": {
+          "type": "array",
+          "description": "`Chip` tags shown on the right of the link. Give each a `showWhen` so only one shows at a time.",
+          "items": {
+            "$ref": "#/definitions/Chip"
+          }
+        },
+        "showWhen": {
+          "$ref": "#/definitions/attribute.showWhen"
+        }
+      },
+      "required": [
+        "type",
+        "items"
       ]
     },
     "Container": {
