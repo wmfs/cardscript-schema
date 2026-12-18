@@ -8,6 +8,20 @@
 
 * **deps-dev:** update devdependencies (non-major) ([#356](https://github.com/wmfs/cardscript-schema/issues/356)) ([589e788](https://github.com/wmfs/cardscript-schema/commit/589e7883e04fa186b53e47723872287b997c8ebb))
 
+### Chores :pencil2:
+
+* **release:** 1.49.0 [skip ci] ([edc195c](https://github.com/wmfs/cardscript-schema/commit/edc195cb4131b15487037ceac4d38d2d5282dbb5))
+
+## [1.49.0](https://github.com/wmfs/cardscript-schema/compare/v1.48.0...v1.49.0) (2026-12-18)
+
+### New Feature(s) :rocket:
+
+* [sc-35359] tag attribute for inputs: a status tag beside the label ([#363](https://github.com/wmfs/cardscript-schema/issues/363)) ([45fcaac](https://github.com/wmfs/cardscript-schema/commit/45fcaac130867dca5a7002b730b73d5014bb91c7))
+
+### Build system dependencies :hammer:
+
+* **deps-dev:** update devdependencies (non-major) ([#356](https://github.com/wmfs/cardscript-schema/issues/356)) ([589e788](https://github.com/wmfs/cardscript-schema/commit/589e7883e04fa186b53e47723872287b997c8ebb))
+
 ## [1.48.0](https://github.com/wmfs/cardscript-schema/compare/v1.47.0...v1.48.0) (2026-12-15)
 
 ### New Feature(s) :rocket:
