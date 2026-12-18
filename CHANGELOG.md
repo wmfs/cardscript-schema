@@ -1,3 +1,9 @@
+## [1.50.0](https://github.com/wmfs/cardscript-schema/compare/v1.49.0...v1.50.0) (2026-12-18)
+
+### New Feature(s) :rocket:
+
+* plugin elements can list their inputs for the error summary (summaryFields) ([#361](https://github.com/wmfs/cardscript-schema/issues/361)) ([abc72bc](https://github.com/wmfs/cardscript-schema/commit/abc72bc49c56d88af5b02cb4c80d5990da880286))
+
 ## [1.49.0](https://github.com/wmfs/cardscript-schema/compare/v1.48.0...v1.49.0) (2026-12-18)
 
 ### New Feature(s) :rocket:
