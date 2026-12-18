@@ -1672,6 +1672,9 @@
         "tooltip": {
           "$ref": "#/definitions/attribute.tooltip"
         },
+        "tag": {
+          "$ref": "#/definitions/attribute.tag"
+        },
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
         },
@@ -1759,6 +1762,9 @@
         "tooltip": {
           "$ref": "#/definitions/attribute.tooltip"
         },
+        "tag": {
+          "$ref": "#/definitions/attribute.tag"
+        },
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
         },
@@ -1820,6 +1826,9 @@
         },
         "tooltip": {
           "$ref": "#/definitions/attribute.tooltip"
+        },
+        "tag": {
+          "$ref": "#/definitions/attribute.tag"
         },
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
@@ -1887,6 +1896,9 @@
         },
         "tooltip": {
           "$ref": "#/definitions/attribute.tooltip"
+        },
+        "tag": {
+          "$ref": "#/definitions/attribute.tag"
         },
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
@@ -2034,6 +2046,9 @@
         "tooltip": {
           "$ref": "#/definitions/attribute.tooltip"
         },
+        "tag": {
+          "$ref": "#/definitions/attribute.tag"
+        },
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
         },
@@ -2119,6 +2134,9 @@
         },
         "tooltip": {
           "$ref": "#/definitions/attribute.tooltip"
+        },
+        "tag": {
+          "$ref": "#/definitions/attribute.tag"
         },
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
@@ -2305,6 +2323,9 @@
         "tooltip": {
           "$ref": "#/definitions/attribute.tooltip"
         },
+        "tag": {
+          "$ref": "#/definitions/attribute.tag"
+        },
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
         },
@@ -2397,6 +2418,9 @@
         "tooltip": {
           "$ref": "#/definitions/attribute.tooltip"
         },
+        "tag": {
+          "$ref": "#/definitions/attribute.tag"
+        },
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
         },
@@ -2458,6 +2482,9 @@
         },
         "tooltip": {
           "$ref": "#/definitions/attribute.tooltip"
+        },
+        "tag": {
+          "$ref": "#/definitions/attribute.tag"
         },
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
@@ -3954,6 +3981,31 @@
       "default": "full",
       "description": "How wide the input box is. Match it to the answer: `postcode` for a postcode, `10` or `20` for about that many characters, `full` for the width of the card."
     },
+    "attribute.tag": {
+      "type": "object",
+      "description": "A status tag beside the input's label, e.g. \"Missing risk factor\". Takes the same attributes as a Chip, apart from `type` and `spacing`.",
+      "additionalProperties": false,
+      "properties": {
+        "text": {
+          "$ref": "#/definitions/Chip/properties/text"
+        },
+        "color": {
+          "$ref": "#/definitions/Chip/properties/color"
+        },
+        "icon": {
+          "$ref": "#/definitions/attribute.icon"
+        },
+        "showWhen": {
+          "$ref": "#/definitions/attribute.showWhen"
+        },
+        "style": {
+          "$ref": "#/definitions/Chip/properties/style"
+        }
+      },
+      "required": [
+        "text"
+      ]
+    },
     "attribute.onChangeResetDataPaths": {
       "type": "array",
       "description": "Data to reset when this value changes, as [path, value] pairs, for example [[\"data.priority\", null]].",
@@ -4003,6 +4055,9 @@
         },
         "tooltip": {
           "$ref": "#/definitions/attribute.tooltip"
+        },
+        "tag": {
+          "$ref": "#/definitions/attribute.tag"
         },
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"

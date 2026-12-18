@@ -87,6 +87,40 @@ describe('Shared attribute definitions', () => {
     expect(schema.definitions['attribute.width'].enum).to.eql(['postcode', '10', '20', 'full'])
   })
 
+  it('inputs take a tag beside their label, made from the Chip attributes (sc-35359)', () => {
+    for (const type of ['Input.Text', 'Input.Email', 'Input.Name', 'Input.TelephoneNumber', 'Input.Number',
+      'Input.Time', 'Input.Date', 'Input.DateTime', 'Input.ChoiceSet']) {
+      expect(schema.definitions[type].properties.tag, type).to.eql({ $ref: '#/definitions/attribute.tag' })
+    }
+
+    // Every Chip attribute except the ones that only make sense for a Chip on its own,
+    // so a new Chip attribute fails here until it's added to the tag too
+    const chipOnly = ['type', 'spacing', 'topSpacing']
+    const tag = schema.definitions['attribute.tag']
+    const expected = Object.keys(schema.definitions.Chip.properties).filter(p => !chipOnly.includes(p))
+    expect(Object.keys(tag.properties)).to.eql(expected)
+    for (const p of expected) {
+      const chip = schema.definitions.Chip.properties[p]
+      expect(tag.properties[p], p).to.eql(chip.$ref ? chip : { $ref: `#/definitions/Chip/properties/${p}` })
+    }
+
+    const ok = validator(card([{
+      type: 'Input.ChoiceSet',
+      id: 'occupants',
+      title: 'Occupants',
+      choices: [],
+      tag: { text: 'Missing risk factor', color: 'warning', icon: 'warning', showWhen: '!data.occupants' }
+    }]))
+    expect(errorsOf(ok)).to.eql([])
+
+    const bad = validator(card([{ type: 'Input.Text', id: 'a', tag: { color: 'pink', spacing: 'small' } }]))
+    expect(errorsOf(bad)).to.have.members([
+      'instance.body[0].tag requires property "text"',
+      'instance.body[0].tag.color is not one of enum values: brand,ok,warn,danger,info,grey,live,link,accent,good,warning,attention,light,standard,dark,black',
+      'instance.body[0].tag is not allowed to have the additional property "spacing"'
+    ])
+  })
+
   it('rejects unknown validation rules', () => {
     const result = validator(card([{ type: 'Input.Text', id: 'a', validation: { requird: true } }]))
     expect(errorsOf(result)).to.eql(['instance.body[0].validation is not allowed to have the additional property "requird"'])
