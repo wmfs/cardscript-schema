@@ -58,6 +58,24 @@ These attributes are defined once and used by every component that supports them
 - `definitions.attributes` checks them on every element and action, nested ones included, whatever the element type
 - To add one: add `attribute.<name>`, add it to `definitions.attributes.properties`, and reference it from each component that supports it
 
+## <a name="action-buttons"></a>Action buttons
+
+Every action that shows a button (`Action.Submit`, `Action.Cancel`, `Action.PushCard` and the rest) takes the same `style`, `icon` and `tooltip` (`definitions.ButtonStyle`).
+
+| `style` | Looks | Use for |
+|---|---|---|
+| `start` | Green | Beginning a form or task |
+| `primary` | Blue | The main action |
+| `secondary` | Outlined | Other actions, e.g. Back or Cancel |
+| `quiet` | Text only | Minor actions |
+| `warning` | Red | Destructive actions. Say what it does, e.g. "Delete audit" |
+
+- Left out: Submit is `start`; Cancel, NextTab and PreviousTab are `secondary`; the rest are `primary`
+- `positive` and `standard` (Adaptive Cards) still work, as `start` and `secondary`
+- Any other `style` on these actions is an error, nested actions included (`definitions.attributes` checks it)
+- `color` changes the colour but keeps the style
+- `icon` shows before the title. With no title it's a round icon button, named by its `tooltip`
+
 ## <a name="plugins"></a>Plugins
 
 Elements that aren't part of core cardscript, such as Tymly's `Input.Address` (`@wmfs/tymly-address-picker`), live in plugin packages. A plugin owns its element's schema, builder, validation and default values.

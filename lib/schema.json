@@ -187,6 +187,12 @@
         "title": {
           "$ref": "#/definitions/attribute.title"
         },
+        "icon": {
+          "$ref": "#/definitions/attribute.icon"
+        },
+        "tooltip": {
+          "$ref": "#/definitions/attribute.tooltip"
+        },
         "id": {
           "$ref": "#/definitions/attribute.id"
         },
@@ -219,13 +225,7 @@
           "description": "Colour name: a design token (brand, ok, warn, danger, info, grey, live, link). The Adaptive Cards names (accent, good, warning, attention, light, standard, dark, black) still work."
         },
         "style": {
-          "type": "string",
-          "enum": [
-            "positive",
-            "primary",
-            "standard"
-          ],
-          "description": "Visual style."
+          "$ref": "#/definitions/ButtonStyle"
         }
       },
       "required": [
@@ -242,6 +242,12 @@
         },
         "title": {
           "$ref": "#/definitions/attribute.title"
+        },
+        "icon": {
+          "$ref": "#/definitions/attribute.icon"
+        },
+        "tooltip": {
+          "$ref": "#/definitions/attribute.tooltip"
         },
         "url": {
           "type": "string",
@@ -280,13 +286,7 @@
           "description": "Colour name: a design token (brand, ok, warn, danger, info, grey, live, link). The Adaptive Cards names (accent, good, warning, attention, light, standard, dark, black) still work."
         },
         "style": {
-          "type": "string",
-          "enum": [
-            "positive",
-            "primary",
-            "standard"
-          ],
-          "description": "Visual style."
+          "$ref": "#/definitions/ButtonStyle"
         }
       },
       "required": [
@@ -305,6 +305,12 @@
         },
         "title": {
           "$ref": "#/definitions/attribute.title"
+        },
+        "icon": {
+          "$ref": "#/definitions/attribute.icon"
+        },
+        "tooltip": {
+          "$ref": "#/definitions/attribute.tooltip"
         },
         "stateMachineName": {
           "type": "string",
@@ -346,13 +352,7 @@
           "description": "Colour name: a design token (brand, ok, warn, danger, info, grey, live, link). The Adaptive Cards names (accent, good, warning, attention, light, standard, dark, black) still work."
         },
         "style": {
-          "type": "string",
-          "enum": [
-            "positive",
-            "primary",
-            "standard"
-          ],
-          "description": "Visual style."
+          "$ref": "#/definitions/ButtonStyle"
         }
       },
       "required": [
@@ -414,6 +414,12 @@
         "title": {
           "$ref": "#/definitions/attribute.title"
         },
+        "icon": {
+          "$ref": "#/definitions/attribute.icon"
+        },
+        "tooltip": {
+          "$ref": "#/definitions/attribute.tooltip"
+        },
         "stateMachineName": {
           "type": "string",
           "description": "The state machine to launch."
@@ -454,13 +460,7 @@
           "description": "Colour name: a design token (brand, ok, warn, danger, info, grey, live, link). The Adaptive Cards names (accent, good, warning, attention, light, standard, dark, black) still work."
         },
         "style": {
-          "type": "string",
-          "enum": [
-            "positive",
-            "primary",
-            "standard"
-          ],
-          "description": "Visual style."
+          "$ref": "#/definitions/ButtonStyle"
         }
       },
       "required": [
@@ -480,6 +480,12 @@
         },
         "title": {
           "$ref": "#/definitions/attribute.title"
+        },
+        "icon": {
+          "$ref": "#/definitions/attribute.icon"
+        },
+        "tooltip": {
+          "$ref": "#/definitions/attribute.tooltip"
         },
         "data": {
           "type": [
@@ -525,13 +531,7 @@
           "description": "Submit without checking validation."
         },
         "style": {
-          "type": "string",
-          "enum": [
-            "positive",
-            "primary",
-            "standard"
-          ],
-          "description": "Visual style."
+          "$ref": "#/definitions/ButtonStyle"
         }
       },
       "required": [
@@ -3474,6 +3474,19 @@
         "padding"
       ]
     },
+    "ButtonStyle": {
+      "type": "string",
+      "enum": [
+        "start",
+        "primary",
+        "secondary",
+        "quiet",
+        "warning",
+        "positive",
+        "standard"
+      ],
+      "description": "Button style: `start` (green, begins a form or task), `primary` (blue, the main action), `secondary` (outlined, e.g. Back or Cancel), `quiet` (text only, for minor actions) or `warning` (red, for destructive actions; say what it does, e.g. Delete audit). `positive` and `standard`, the Adaptive Cards names, still work as `start` and `secondary`. Left out, Submit is `start`, Cancel, NextTab and PreviousTab are `secondary` and other actions are `primary`. `color` changes the colour but keeps the style."
+    },
     "Tab": {
       "additionalProperties": true,
       "type": "object",
@@ -3890,11 +3903,11 @@
     },
     "attribute.icon": {
       "type": "string",
-      "description": "Material icon name, for example home."
+      "description": "Material icon name, for example home. On actions it shows before the title; with no title the action is a round icon button."
     },
     "attribute.tooltip": {
       "type": "string",
-      "description": "Help text shown on an info icon."
+      "description": "Help text. Inputs show it on an info icon. Actions show it when the pointer is over the button, and an icon-only button uses it as its name."
     },
     "attribute.showWhen": {
       "type": "string",
@@ -4040,6 +4053,38 @@
     },
     "attributes": {
       "description": "Shared attributes, checked on every element and action whatever its type, including nested ones.",
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "enum": [
+                  "Action.Submit",
+                  "Action.OpenUrl",
+                  "Action.Cancel",
+                  "Action.PushCard",
+                  "Action.ReplaceCard",
+                  "Action.CopyToClipboard",
+                  "Action.ApiLookup",
+                  "Action.PrintCard",
+                  "Action.NextTab",
+                  "Action.PreviousTab"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "style": {
+                "$ref": "#/definitions/ButtonStyle"
+              }
+            }
+          }
+        }
+      ],
       "properties": {
         "id": {
           "$ref": "#/definitions/attribute.id"
@@ -4739,13 +4784,7 @@
           "$ref": "#/definitions/attribute.showWhen"
         },
         "style": {
-          "type": "string",
-          "enum": [
-            "positive",
-            "primary",
-            "standard"
-          ],
-          "description": "Visual style."
+          "$ref": "#/definitions/ButtonStyle"
         },
         "text": {
           "type": "string",
@@ -4753,6 +4792,12 @@
         },
         "title": {
           "$ref": "#/definitions/attribute.title"
+        },
+        "icon": {
+          "$ref": "#/definitions/attribute.icon"
+        },
+        "tooltip": {
+          "$ref": "#/definitions/attribute.tooltip"
         }
       },
       "required": [
@@ -4811,16 +4856,16 @@
           "description": "State machine to start."
         },
         "style": {
-          "type": "string",
-          "enum": [
-            "positive",
-            "primary",
-            "standard"
-          ],
-          "description": "Visual style."
+          "$ref": "#/definitions/ButtonStyle"
         },
         "title": {
           "$ref": "#/definitions/attribute.title"
+        },
+        "icon": {
+          "$ref": "#/definitions/attribute.icon"
+        },
+        "tooltip": {
+          "$ref": "#/definitions/attribute.tooltip"
         }
       },
       "required": [
@@ -4871,16 +4916,16 @@
           "$ref": "#/definitions/attribute.showWhen"
         },
         "style": {
-          "type": "string",
-          "enum": [
-            "positive",
-            "primary",
-            "standard"
-          ],
-          "description": "Visual style."
+          "$ref": "#/definitions/ButtonStyle"
         },
         "title": {
           "$ref": "#/definitions/attribute.title"
+        },
+        "icon": {
+          "$ref": "#/definitions/attribute.icon"
+        },
+        "tooltip": {
+          "$ref": "#/definitions/attribute.tooltip"
         }
       },
       "required": [
@@ -4931,16 +4976,16 @@
           "$ref": "#/definitions/attribute.showWhen"
         },
         "style": {
-          "type": "string",
-          "enum": [
-            "positive",
-            "primary",
-            "standard"
-          ],
-          "description": "Visual style."
+          "$ref": "#/definitions/ButtonStyle"
         },
         "title": {
           "$ref": "#/definitions/attribute.title"
+        },
+        "icon": {
+          "$ref": "#/definitions/attribute.icon"
+        },
+        "tooltip": {
+          "$ref": "#/definitions/attribute.tooltip"
         }
       },
       "required": [
@@ -4991,16 +5036,16 @@
           "$ref": "#/definitions/attribute.showWhen"
         },
         "style": {
-          "type": "string",
-          "enum": [
-            "positive",
-            "primary",
-            "standard"
-          ],
-          "description": "Visual style."
+          "$ref": "#/definitions/ButtonStyle"
         },
         "title": {
           "$ref": "#/definitions/attribute.title"
+        },
+        "icon": {
+          "$ref": "#/definitions/attribute.icon"
+        },
+        "tooltip": {
+          "$ref": "#/definitions/attribute.tooltip"
         }
       },
       "required": [
