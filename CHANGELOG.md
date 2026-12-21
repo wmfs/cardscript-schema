@@ -1,3 +1,9 @@
+## [1.55.0](https://github.com/wmfs/cardscript-schema/compare/v1.54.0...v1.55.0) (2026-12-21)
+
+### New Feature(s) :rocket:
+
+* [sc-35436] Tag: Table flag and Collapsible badge use the Tag builder ([#372](https://github.com/wmfs/cardscript-schema/issues/372)) ([21c72a9](https://github.com/wmfs/cardscript-schema/commit/21c72a9b4a255a9205b9fd49aa2153456f16a90a))
+
 ## [1.54.0](https://github.com/wmfs/cardscript-schema/compare/v1.53.0...v1.54.0) (2026-12-21)
 
 ### New Feature(s) :rocket:
