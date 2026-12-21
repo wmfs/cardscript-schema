@@ -1,3 +1,9 @@
+## [1.51.0](https://github.com/wmfs/cardscript-schema/compare/v1.50.0...v1.51.0) (2026-12-21)
+
+### New Feature(s) :rocket:
+
+* [sc-34933] Shared button styles, icons and tooltips for all actions ([#365](https://github.com/wmfs/cardscript-schema/issues/365)) ([4a78f03](https://github.com/wmfs/cardscript-schema/commit/4a78f03a9cb5e9f2e7344fbe526d32749d09f7ea))
+
 ## [1.50.0](https://github.com/wmfs/cardscript-schema/compare/v1.49.0...v1.50.0) (2026-12-18)
 
 ### New Feature(s) :rocket:
