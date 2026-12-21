@@ -87,21 +87,21 @@ describe('Shared attribute definitions', () => {
     expect(schema.definitions['attribute.width'].enum).to.eql(['postcode', '10', '20', 'full'])
   })
 
-  it('inputs take a tag beside their label, made from the Chip attributes (sc-35359)', () => {
+  it('inputs take a tag beside their label, made from the Tag attributes (sc-35359)', () => {
     for (const type of ['Input.Text', 'Input.Email', 'Input.Name', 'Input.TelephoneNumber', 'Input.Number',
       'Input.Time', 'Input.Date', 'Input.DateTime', 'Input.ChoiceSet']) {
       expect(schema.definitions[type].properties.tag, type).to.eql({ $ref: '#/definitions/attribute.tag' })
     }
 
-    // Every Chip attribute except the ones that only make sense for a Chip on its own,
-    // so a new Chip attribute fails here until it's added to the tag too
-    const chipOnly = ['type', 'spacing', 'topSpacing']
+    // Every Tag attribute except the ones that only make sense for a Tag on its own,
+    // so a new Tag attribute fails here until it's added to the tag too
+    const tagOnly = ['type', 'spacing']
     const tag = schema.definitions['attribute.tag']
-    const expected = Object.keys(schema.definitions.Chip.properties).filter(p => !chipOnly.includes(p))
+    const expected = Object.keys(schema.definitions.Tag.properties).filter(p => !tagOnly.includes(p))
     expect(Object.keys(tag.properties)).to.eql(expected)
     for (const p of expected) {
-      const chip = schema.definitions.Chip.properties[p]
-      expect(tag.properties[p], p).to.eql(chip.$ref ? chip : { $ref: `#/definitions/Chip/properties/${p}` })
+      const own = schema.definitions.Tag.properties[p]
+      expect(tag.properties[p], p).to.eql(own.$ref ? own : { $ref: `#/definitions/Tag/properties/${p}` })
     }
 
     const ok = validator(card([{
@@ -119,6 +119,24 @@ describe('Shared attribute definitions', () => {
       'instance.body[0].tag.color is not one of enum values: brand,ok,warn,danger,info,grey,live,link,accent,good,warning,attention,light,standard,dark,black',
       'instance.body[0].tag is not allowed to have the additional property "spacing"'
     ])
+  })
+
+  it('a TagGroup holds several tags with the input tag attributes (sc-34765)', () => {
+    expect(schema.definitions.TagGroup.properties.tags.items).to.eql({ $ref: '#/definitions/attribute.tag' })
+
+    const ok = validator(card([
+      { type: 'Tag', text: 'Open', color: 'ok', icon: 'check', spacing: 'none' },
+      { type: 'TagGroup', spacing: 'small', tags: [{ text: 'Open', color: 'ok' }, { text: 'Overdue', color: 'danger', icon: 'warning' }] }
+    ]))
+    expect(errorsOf(ok)).to.eql([])
+  })
+
+  it('an Icon takes a size and altText (sc-34765)', () => {
+    const { size, altText } = schema.definitions.Icon.properties
+    expect(size.enum).to.eql(['small', 'default', 'large', 'extraLarge'])
+    expect(altText.type).to.equal('string')
+    const ok = validator(card([{ type: 'Icon', icon: 'warning', size: 'small', altText: 'Warning' }]))
+    expect(errorsOf(ok)).to.eql([])
   })
 
   it('rejects unknown validation rules', () => {
