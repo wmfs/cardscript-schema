@@ -1081,8 +1081,14 @@
           "$ref": "#/definitions/attribute.showWhen"
         },
         "badge": {
-          "type": "string",
-          "description": "Text shown in a badge next to the title."
+          "type": [
+            "array",
+            "string"
+          ],
+          "description": "Tags shown beside the title. Each takes the same attributes as a Tag, apart from `type` and `spacing`. Text (with badgeColor) is going: use a list of tags.",
+          "items": {
+            "$ref": "#/definitions/attribute.tag"
+          }
         },
         "badgeColor": {
           "type": "string",
@@ -3582,8 +3588,36 @@
                 "description": "Options, each with title and value."
               },
               "flag": {
-                "type": "string",
-                "description": "Show a flag on the item."
+                "type": "object",
+                "description": "A tag shown in the cell when the row's `field` has `value`. Takes the same attributes as a Tag, apart from `type`, `spacing` and `showWhen`.",
+                "additionalProperties": false,
+                "properties": {
+                  "field": {
+                    "type": "string",
+                    "description": "The row's field to check."
+                  },
+                  "value": {
+                    "type": "string",
+                    "description": "Show the tag when the field has this value."
+                  },
+                  "text": {
+                    "$ref": "#/definitions/Tag/properties/text"
+                  },
+                  "color": {
+                    "$ref": "#/definitions/Tag/properties/color"
+                  },
+                  "icon": {
+                    "$ref": "#/definitions/attribute.icon"
+                  },
+                  "outline": {
+                    "$ref": "#/definitions/Tag/properties/outline"
+                  }
+                },
+                "required": [
+                  "field",
+                  "value",
+                  "text"
+                ]
               },
               "format": {
                 "type": "string",
@@ -3935,7 +3969,7 @@
     },
     "attribute.tag": {
       "type": "object",
-      "description": "A tag: the same attributes as a Tag, apart from `type` and `spacing`. Used for an input's tag beside its label, e.g. \"Missing risk factor\", for the tags in a TagGroup, and for the badge tags of a List, FactSet, MarkupTable and CardList.",
+      "description": "A tag: the same attributes as a Tag, apart from `type` and `spacing`. Used for an input's tag beside its label, e.g. \"Missing risk factor\", for the tags in a TagGroup, and for the badge tags of a List, FactSet, MarkupTable, CardList and Collapsible.",
       "additionalProperties": false,
       "properties": {
         "text": {
