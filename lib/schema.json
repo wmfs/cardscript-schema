@@ -3907,7 +3907,7 @@
     },
     "attribute.tooltip": {
       "type": "string",
-      "description": "Help text. Inputs show it on an info icon. Actions show it when the button is hovered or focused, and an icon-only button uses it as its name."
+      "description": "Help text. Inputs show it on an info icon. Actions show it when the pointer is over the button, and an icon-only button uses it as its name."
     },
     "attribute.showWhen": {
       "type": "string",
@@ -4053,6 +4053,38 @@
     },
     "attributes": {
       "description": "Shared attributes, checked on every element and action whatever its type, including nested ones.",
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "enum": [
+                  "Action.Submit",
+                  "Action.OpenUrl",
+                  "Action.Cancel",
+                  "Action.PushCard",
+                  "Action.ReplaceCard",
+                  "Action.CopyToClipboard",
+                  "Action.ApiLookup",
+                  "Action.PrintCard",
+                  "Action.NextTab",
+                  "Action.PreviousTab"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "style": {
+                "$ref": "#/definitions/ButtonStyle"
+              }
+            }
+          }
+        }
+      ],
       "properties": {
         "id": {
           "$ref": "#/definitions/attribute.id"

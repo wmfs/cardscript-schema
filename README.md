@@ -72,6 +72,7 @@ Every action that shows a button (`Action.Submit`, `Action.Cancel`, `Action.Push
 
 - Left out: Submit is `start`; Cancel, NextTab and PreviousTab are `secondary`; the rest are `primary`
 - `positive` and `standard` (Adaptive Cards) still work, as `start` and `secondary`
+- Any other `style` on these actions is an error, nested actions included (`definitions.attributes` checks it)
 - `color` changes the colour but keeps the style
 - `icon` shows before the title. With no title it's a round icon button, named by its `tooltip`
 
