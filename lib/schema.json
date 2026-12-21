@@ -2742,11 +2742,98 @@
               "description": "Template to render for the stamp of the list item"
             },
             "badge": {
-              "type": "array",
-              "description": "Tags shown on each item. Each takes the same attributes as a Tag, apart from `type` and `spacing`.",
+              "type": [
+                "string",
+                "object",
+                "array"
+              ],
+              "description": "Badge text, or one badge or a list of badges with text, color, icon, outline and showWhen.",
               "items": {
-                "$ref": "#/definitions/attribute.tag"
+                "type": "object",
+                "properties": {
+                  "colour": {
+                    "type": "string",
+                    "enum": [
+                      "brand",
+                      "ok",
+                      "warn",
+                      "danger",
+                      "info",
+                      "grey",
+                      "live",
+                      "link",
+                      "accent",
+                      "good",
+                      "warning",
+                      "attention",
+                      "light",
+                      "standard",
+                      "dark",
+                      "black"
+                    ],
+                    "description": "Colour name: a design token (brand, ok, warn, danger, info, grey, live, link). The Adaptive Cards names (accent, good, warning, attention, light, standard, dark, black) still work. Same as color."
+                  },
+                  "color": {
+                    "type": "string",
+                    "enum": [
+                      "brand",
+                      "ok",
+                      "warn",
+                      "danger",
+                      "info",
+                      "grey",
+                      "live",
+                      "link",
+                      "accent",
+                      "good",
+                      "warning",
+                      "attention",
+                      "light",
+                      "standard",
+                      "dark",
+                      "black"
+                    ],
+                    "description": "Colour name: a design token (brand, ok, warn, danger, info, grey, live, link). The Adaptive Cards names (accent, good, warning, attention, light, standard, dark, black) still work."
+                  },
+                  "icon": {
+                    "type": "string",
+                    "description": "Material icon name."
+                  },
+                  "outline": {
+                    "type": "boolean",
+                    "description": "Outlined rather than filled."
+                  },
+                  "showWhen": {
+                    "$ref": "#/definitions/attribute.showWhen"
+                  },
+                  "text": {
+                    "type": "string",
+                    "description": "Text to show or copy."
+                  }
+                }
               }
+            },
+            "badgeColor": {
+              "type": "string",
+              "enum": [
+                "brand",
+                "ok",
+                "warn",
+                "danger",
+                "info",
+                "grey",
+                "live",
+                "link",
+                "accent",
+                "good",
+                "warning",
+                "attention",
+                "light",
+                "standard",
+                "dark",
+                "black"
+              ],
+              "description": "Colour name: a design token (brand, ok, warn, danger, info, grey, live, link). The Adaptive Cards names (accent, good, warning, attention, light, standard, dark, black) still work."
             }
           }
         },
