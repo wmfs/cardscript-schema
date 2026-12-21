@@ -889,13 +889,20 @@
         },
         "instanceTemplate": {
           "type": "object",
-          "description": "Template for how each record is shown: title, subtitle, icon, avatar and badge.",
+          "description": "Template for how each record is shown: title, subtitle, icon, avatar and tags.",
           "properties": {
             "avatar": {
               "type": "string",
               "description": "Avatar on each row: letter, icon or image."
             },
             "badge": {
+              "type": "array",
+              "description": "Renamed `tags`: use `tags`.",
+              "items": {
+                "$ref": "#/definitions/attribute.tag"
+              }
+            },
+            "tags": {
               "type": "array",
               "description": "Tags shown on each record. Each takes the same attributes as a Tag, apart from `type` and `spacing`.",
               "items": {
@@ -1081,11 +1088,12 @@
           "$ref": "#/definitions/attribute.showWhen"
         },
         "badge": {
-          "type": [
-            "array",
-            "string"
-          ],
-          "description": "Tags shown beside the title. Each takes the same attributes as a Tag, apart from `type` and `spacing`. Text (with badgeColor) is going: use a list of tags.",
+          "type": "string",
+          "description": "Renamed `tags` (with badgeColor): use `tags`."
+        },
+        "tags": {
+          "type": "array",
+          "description": "Tags shown beside the title. Each takes the same attributes as a Tag, apart from `type` and `spacing`.",
           "items": {
             "$ref": "#/definitions/attribute.tag"
           }
@@ -1318,6 +1326,13 @@
           "$ref": "#/definitions/attribute.showWhen"
         },
         "badge": {
+          "type": "array",
+          "description": "Renamed `tags`: use `tags`.",
+          "items": {
+            "$ref": "#/definitions/attribute.tag"
+          }
+        },
+        "tags": {
           "type": "array",
           "description": "Tags shown under the fact. Each takes the same attributes as a Tag, apart from `type` and `spacing`.",
           "items": {
@@ -2676,6 +2691,13 @@
             },
             "badge": {
               "type": "array",
+              "description": "Renamed `tags`: use `tags`.",
+              "items": {
+                "$ref": "#/definitions/attribute.tag"
+              }
+            },
+            "tags": {
+              "type": "array",
               "description": "Tags shown on each item. Each takes the same attributes as a Tag, apart from `type` and `spacing`.",
               "items": {
                 "$ref": "#/definitions/attribute.tag"
@@ -3076,6 +3098,13 @@
                 "description": "Points to the data to be displayed in the column."
               },
               "badge": {
+                "type": "array",
+                "description": "Renamed `tags`: use `tags`.",
+                "items": {
+                  "$ref": "#/definitions/attribute.tag"
+                }
+              },
+              "tags": {
                 "type": "array",
                 "description": "Tags shown in the cell. Each takes the same attributes as a Tag, apart from `type` and `spacing`.",
                 "items": {
@@ -3969,7 +3998,7 @@
     },
     "attribute.tag": {
       "type": "object",
-      "description": "A tag: the same attributes as a Tag, apart from `type` and `spacing`. Used for an input's tag beside its label, e.g. \"Missing risk factor\", for the tags in a TagGroup, and for the badge tags of a List, FactSet, MarkupTable, CardList and Collapsible.",
+      "description": "A tag: the same attributes as a Tag, apart from `type` and `spacing`. Used for an input's tag beside its label, e.g. \"Missing risk factor\", for the tags in a TagGroup, and for the tags of a List, FactSet, MarkupTable, CardList and Collapsible.",
       "additionalProperties": false,
       "properties": {
         "text": {
