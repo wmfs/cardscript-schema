@@ -758,19 +758,10 @@
                   "$ref": "#/definitions/Input.FileUpload"
                 },
                 {
-                  "$ref": "#/definitions/Input.Email"
-                },
-                {
                   "$ref": "#/definitions/Input.ApiLookup"
                 },
                 {
-                  "$ref": "#/definitions/Input.Name"
-                },
-                {
                   "$ref": "#/definitions/Input.Signature"
-                },
-                {
-                  "$ref": "#/definitions/Input.TelephoneNumber"
                 },
                 {
                   "$ref": "#/definitions/Input.DateTime"
@@ -1862,82 +1853,6 @@
         "id"
       ]
     },
-    "Input.Email": {
-      "additionalProperties": true,
-      "type": "object",
-      "description": "Lets a user enter an email.",
-      "allOf": [
-        {
-          "$ref": "#/definitions/CardElement"
-        },
-        {
-          "$ref": "#/definitions/CardscriptField"
-        }
-      ],
-      "properties": {
-        "id": {
-          "$ref": "#/definitions/attribute.id"
-        },
-        "type": {
-          "type": "string",
-          "description": "Must be `\"Input.Email\"`.",
-          "enum": [
-            "Input.Email"
-          ]
-        },
-        "icon": {
-          "$ref": "#/definitions/attribute.icon"
-        },
-        "title": {
-          "$ref": "#/definitions/attribute.title"
-        },
-        "subtitle": {
-          "$ref": "#/definitions/attribute.subtitle"
-        },
-        "tooltip": {
-          "$ref": "#/definitions/attribute.tooltip"
-        },
-        "tag": {
-          "$ref": "#/definitions/attribute.tag"
-        },
-        "showWhen": {
-          "$ref": "#/definitions/attribute.showWhen"
-        },
-        "validation": {
-          "$ref": "#/definitions/attribute.validation"
-        },
-        "onChangeResetDataPaths": {
-          "$ref": "#/definitions/attribute.onChangeResetDataPaths"
-        },
-        "editor": {
-          "type": "boolean",
-          "description": "Use a rich text editor."
-        },
-        "fillMask": {
-          "type": "boolean",
-          "description": "Show the mask characters before typing."
-        },
-        "isMultiline": {
-          "type": "boolean",
-          "description": "Multi-line text area."
-        },
-        "mask": {
-          "type": "string",
-          "description": "Input mask, for example ##-##-##."
-        },
-        "placeholder": {
-          "type": "string",
-          "description": "Avoid: it disappears as soon as the user types, and is hard to read. Put guidance in `subtitle` instead."
-        },
-        "width": {
-          "$ref": "#/definitions/attribute.width"
-        }
-      },
-      "required": [
-        "type",
-        "id"
-      ]
-    },
     "Input.FileUpload": {
       "additionalProperties": true,
       "type": "object",
@@ -2007,79 +1922,6 @@
         "onUploadEndpoint": {
           "type": "object",
           "description": "State machine called after an upload."
-        }
-      },
-      "required": [
-        "type",
-        "id"
-      ]
-    },
-    "Input.Name": {
-      "additionalProperties": true,
-      "type": "object",
-      "description": "Lets a user enter a name.",
-      "allOf": [
-        {
-          "$ref": "#/definitions/CardElement"
-        }
-      ],
-      "properties": {
-        "id": {
-          "$ref": "#/definitions/attribute.id"
-        },
-        "type": {
-          "type": "string",
-          "description": "Must be `\"Input.Name\"`.",
-          "enum": [
-            "Input.Name"
-          ]
-        },
-        "icon": {
-          "$ref": "#/definitions/attribute.icon"
-        },
-        "title": {
-          "$ref": "#/definitions/attribute.title"
-        },
-        "subtitle": {
-          "$ref": "#/definitions/attribute.subtitle"
-        },
-        "tooltip": {
-          "$ref": "#/definitions/attribute.tooltip"
-        },
-        "tag": {
-          "$ref": "#/definitions/attribute.tag"
-        },
-        "showWhen": {
-          "$ref": "#/definitions/attribute.showWhen"
-        },
-        "validation": {
-          "$ref": "#/definitions/attribute.validation"
-        },
-        "onChangeResetDataPaths": {
-          "$ref": "#/definitions/attribute.onChangeResetDataPaths"
-        },
-        "editor": {
-          "type": "boolean",
-          "description": "Use a rich text editor."
-        },
-        "fillMask": {
-          "type": "boolean",
-          "description": "Show the mask characters before typing."
-        },
-        "isMultiline": {
-          "type": "boolean",
-          "description": "Multi-line text area."
-        },
-        "mask": {
-          "type": "string",
-          "description": "Input mask, for example ##-##-##."
-        },
-        "placeholder": {
-          "type": "string",
-          "description": "Avoid: it disappears as soon as the user types, and is hard to read. Put guidance in `subtitle` instead."
-        },
-        "width": {
-          "$ref": "#/definitions/attribute.width"
         }
       },
       "required": [
@@ -2283,91 +2125,10 @@
         "type"
       ]
     },
-    "Input.TelephoneNumber": {
-      "additionalProperties": true,
-      "type": "object",
-      "description": "Lets a user enter a telephone number.",
-      "allOf": [
-        {
-          "$ref": "#/definitions/CardElement"
-        }
-      ],
-      "properties": {
-        "id": {
-          "$ref": "#/definitions/attribute.id"
-        },
-        "type": {
-          "type": "string",
-          "description": "Must be `\"Input.TelephoneNumber\"`.",
-          "enum": [
-            "Input.TelephoneNumber"
-          ]
-        },
-        "connectionType": {
-          "type": "string",
-          "description": "What type of phone is this number related to?.",
-          "enum": [
-            "mobile",
-            "landline"
-          ]
-        },
-        "icon": {
-          "$ref": "#/definitions/attribute.icon"
-        },
-        "title": {
-          "$ref": "#/definitions/attribute.title"
-        },
-        "subtitle": {
-          "$ref": "#/definitions/attribute.subtitle"
-        },
-        "tooltip": {
-          "$ref": "#/definitions/attribute.tooltip"
-        },
-        "tag": {
-          "$ref": "#/definitions/attribute.tag"
-        },
-        "showWhen": {
-          "$ref": "#/definitions/attribute.showWhen"
-        },
-        "validation": {
-          "$ref": "#/definitions/attribute.validation"
-        },
-        "onChangeResetDataPaths": {
-          "$ref": "#/definitions/attribute.onChangeResetDataPaths"
-        },
-        "editor": {
-          "type": "boolean",
-          "description": "Use a rich text editor."
-        },
-        "fillMask": {
-          "type": "boolean",
-          "description": "Show the mask characters before typing."
-        },
-        "isMultiline": {
-          "type": "boolean",
-          "description": "Multi-line text area."
-        },
-        "mask": {
-          "type": "string",
-          "description": "Input mask, for example ##-##-##."
-        },
-        "placeholder": {
-          "type": "string",
-          "description": "Avoid: it disappears as soon as the user types, and is hard to read. Put guidance in `subtitle` instead."
-        },
-        "width": {
-          "$ref": "#/definitions/attribute.width"
-        }
-      },
-      "required": [
-        "type",
-        "id"
-      ]
-    },
     "Input.Text": {
       "additionalProperties": true,
       "type": "object",
-      "description": "Lets a user enter text.",
+      "description": "Lets a user enter text: a single line, several lines (`isMultiline`), a telephone number or an email address (`style`).",
       "allOf": [
         {
           "$ref": "#/definitions/CardElement"
@@ -2379,12 +2140,12 @@
         },
         "isMultiline": {
           "type": "boolean",
-          "description": "If `true`, allow multiple lines of input.",
+          "description": "If `true`, allow multiple lines of input (a textarea that grows as you type). Only for `style` `text`.",
           "default": false
         },
         "maxLength": {
           "type": "number",
-          "description": "Hint of maximum length characters to collect (may be ignored by some clients)."
+          "description": "The most characters the answer can have. Shows a character count under the input (“You have 20 characters remaining”), announced to screen readers, and adds a `maxLength` check, so the answer can’t be saved when it’s too long. The user can still type past it, as GOV.UK does. Not shown with `editor`."
         },
         "placeholder": {
           "type": "string",
@@ -2397,6 +2158,18 @@
             "Input.Text"
           ]
         },
+        "style": {
+          "$ref": "#/definitions/TextInputStyle"
+        },
+        "autocomplete": {
+          "type": "string",
+          "description": "Lets the browser fill in the answer. Only when the question is about the person using the form, never about someone else (a contact, the person being referred): `name`, `email`, `tel`, `given-name`, `family-name`, `postal-code` or another HTML autocomplete value.",
+          "examples": [
+            "name",
+            "email",
+            "tel"
+          ]
+        },
         "value": {
           "type": "string",
           "description": "The initial value for this field."
@@ -2404,7 +2177,7 @@
         "editor": {
           "type": "boolean",
           "default": false,
-          "description": "Whether the field should be a WYSIWYG (“what you see is what you get”) editor, if false then plain text field."
+          "description": "Whether the field should be a WYSIWYG (“what you see is what you get”) editor, if false then plain text field. Only for `style` `text`: `autocomplete`, `mask`, `placeholder`, `width` and `maxLength` don’t apply to the editor."
         },
         "title": {
           "$ref": "#/definitions/attribute.title"
@@ -3803,11 +3576,10 @@
     "TextInputStyle": {
       "type": "string",
       "default": "text",
-      "description": "Style hint for `Input.Text`.",
+      "description": "What the user is entering in an `Input.Text`. `tel` and `email` set the input type, so phones show the right keyboard, and add the matching format check (`telephoneNumber` or `email`). Ignored with `editor` or `isMultiline`.",
       "enum": [
         "text",
         "tel",
-        "url",
         "email"
       ]
     },
