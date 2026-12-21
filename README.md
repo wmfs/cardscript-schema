@@ -101,7 +101,7 @@ module.exports = {
 - `helpers` passed to a builder: `ComponentBuilder` (use this one: its data paths work in card lists and API lookups), `applyElementLayout`, `applyComponentId`, `applySpacing`, `applySeparator`, `inspect`
 - The registry is shared through `globalThis[Symbol.for('wmfs.cardscript.plugins')]`, so packages that don't depend on cardscript-schema (cardscript-to-quasar, cardscript-extract-defaults) see the same plugins
 - The component gallery and `cardscript-check --plugin ./lib/plugin` (`@wmfs/cardscript-attributes`) pick plugin elements up
-- A plugin element can't contain other cardscript elements (it can use any Vue components it likes). This is deliberate: lookups use independent inputs and `Action.ApiLookup`, not a container like `Input.ApiLookup`
+- A plugin element can't contain other cardscript elements (it can use any Vue components it likes). This is deliberate: lookups use independent inputs and `Action.ApiLookup` (see Lookups), not a container (`Input.ApiLookup` was removed in sc-35263)
 
 ## <a name="host"></a>Host
 
@@ -120,12 +120,37 @@ Cards never call a backend themselves. When a card needs to open something, fetc
 | `launch` | `showLaunches` | `launch` (a launch from the data; its `type` can be `Action.ReplaceCard` or `Action.OpenUrl`) | Open it |
 | `launch` | `clickToLaunch` (also a Map's `markerActionLabel`) | `mode`, `launch` (the item's first launch, or `null`) | Open it, without ending the current card |
 | `fetch` | `Action.ApiLookup`, `Pagination` | `endpoint` (`{ stateMachineName, input }`) | Run it and merge the result into the card data |
+| `fetch` | `Action.ApiLookup`, `Pagination` (a lookup: `id` and `ctxPaths`) | `lookup` (`{ id, stateMachineName, input, ctxPaths, resultsPerPage?, sendLocation?, validateInputs? }`) | Run it and put the results in `data[id]` (see Lookups). `Action.ApiLookup` starts at page 1; `Pagination` fetches `data[id].pagination.page` |
 | `fetch` | `Input.ChoiceSet`, `Input.Date`, `Input.DateTime` | `endpoint` (`onSelectionEndpoint`: `{ name, params }`; `params` use `{{ }}` templates) | As above. Sent after the new value is in the card data |
 | `fetch` | `List` | `endpoint` (`onSelectionEndpoint`) | As above, with the whole card data as input |
-| `fetch` | `Input.ApiLookup` | `id`, `endpoint`, `ctxPaths`, `next` (`true` for the next page) | Run the lookup and put the results in `data[id]` |
 | `upload` | `Input.FileUpload` | `id`, `endpoint` (`onUploadEndpoint` or `null`), `fields` (extra fields, `[{ name, value }]`) | Return the form fields to send with the upload |
 
 To add a request: use `hostRequest` in the builder, add a row here, and handle it in each host app.
+
+### Lookups
+
+A search is made of independent elements: inputs for the search fields, an `Action.ApiLookup` with an `id` and `ctxPaths`, and a `List` or `Table` and `Pagination` with `lookup: '<id>'`. Put them in a `Container` with `bordered: true` to group them, with the action in an `ActionSet` with `actionStyle: "buttons"` and `horizontalAlignment: "right"` (an Action.ApiLookup lookup is always a button, so it can show its spinner).
+
+The lookup's state is in `data.<id>`: `results`, `summary.totalHits`, `pagination` (`page`, `offset`, `limit`, `totalPages`), `loading` and `searched`. The search fields are ordinary card data. For a lookup request the host should:
+
+- Check only the `validateInputs` fields before a new search (`vm.v$.data[id]`), and focus the first that is wrong
+- Resolve `input` (`$.` paths) from the card data. With `resultsPerPage`, add `page`, `offset` and `limit`. With `sendLocation`, add `$GEOLOCATION`
+- Set `loading` while it runs, then put `ctxPaths.results` in `results` and `ctxPaths.totalHits` (or the number of results) in `summary.totalHits`, work out `totalPages`, and set `searched`
+- After a search or a page change, scroll to and focus `#lookupResults<id>` (the List or Table) if it is there
+- With `searchAsYouType`, run the lookup `debounce` ms after the search fields stop changing, without moving focus
+
+```json
+[
+  { "type": "Input.Text", "id": "name", "title": "Name" },
+  {
+    "type": "Action.ApiLookup", "id": "people", "title": "Search", "showClear": true,
+    "stateMachineName": "test_searchPeople_1_0", "input": { "name": "$.name" },
+    "ctxPaths": { "results": "rows", "totalHits": "count" }, "resultsPerPage": 10
+  },
+  { "type": "List", "lookup": "people", "templates": { "label": "{{ item.name }}" } },
+  { "type": "Pagination", "lookup": "people" }
+]
+```
 
 ## <a name="test"></a>Testing
 
