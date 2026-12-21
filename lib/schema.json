@@ -889,13 +889,20 @@
         },
         "instanceTemplate": {
           "type": "object",
-          "description": "Template for how each record is shown: title, subtitle, icon, avatar and badge.",
+          "description": "Template for how each record is shown: title, subtitle, icon, avatar and tags.",
           "properties": {
             "avatar": {
               "type": "string",
               "description": "Avatar on each row: letter, icon or image."
             },
             "badge": {
+              "type": "array",
+              "description": "Renamed `tags`: use `tags`.",
+              "items": {
+                "$ref": "#/definitions/attribute.tag"
+              }
+            },
+            "tags": {
               "type": "array",
               "description": "Tags shown on each record. Each takes the same attributes as a Tag, apart from `type` and `spacing`.",
               "items": {
@@ -1082,7 +1089,14 @@
         },
         "badge": {
           "type": "string",
-          "description": "Text shown in a badge next to the title."
+          "description": "Renamed `tags` (with badgeColor): use `tags`."
+        },
+        "tags": {
+          "type": "array",
+          "description": "Tags shown beside the title. Each takes the same attributes as a Tag, apart from `type` and `spacing`.",
+          "items": {
+            "$ref": "#/definitions/attribute.tag"
+          }
         },
         "badgeColor": {
           "type": "string",
@@ -1312,6 +1326,13 @@
           "$ref": "#/definitions/attribute.showWhen"
         },
         "badge": {
+          "type": "array",
+          "description": "Renamed `tags`: use `tags`.",
+          "items": {
+            "$ref": "#/definitions/attribute.tag"
+          }
+        },
+        "tags": {
           "type": "array",
           "description": "Tags shown under the fact. Each takes the same attributes as a Tag, apart from `type` and `spacing`.",
           "items": {
@@ -2670,6 +2691,13 @@
             },
             "badge": {
               "type": "array",
+              "description": "Renamed `tags`: use `tags`.",
+              "items": {
+                "$ref": "#/definitions/attribute.tag"
+              }
+            },
+            "tags": {
+              "type": "array",
               "description": "Tags shown on each item. Each takes the same attributes as a Tag, apart from `type` and `spacing`.",
               "items": {
                 "$ref": "#/definitions/attribute.tag"
@@ -3070,6 +3098,13 @@
                 "description": "Points to the data to be displayed in the column."
               },
               "badge": {
+                "type": "array",
+                "description": "Renamed `tags`: use `tags`.",
+                "items": {
+                  "$ref": "#/definitions/attribute.tag"
+                }
+              },
+              "tags": {
                 "type": "array",
                 "description": "Tags shown in the cell. Each takes the same attributes as a Tag, apart from `type` and `spacing`.",
                 "items": {
@@ -3582,8 +3617,36 @@
                 "description": "Options, each with title and value."
               },
               "flag": {
-                "type": "string",
-                "description": "Show a flag on the item."
+                "type": "object",
+                "description": "A tag shown in the cell when the row's `field` has `value`. Takes the same attributes as a Tag, apart from `type`, `spacing` and `showWhen`.",
+                "additionalProperties": false,
+                "properties": {
+                  "field": {
+                    "type": "string",
+                    "description": "The row's field to check."
+                  },
+                  "value": {
+                    "type": "string",
+                    "description": "Show the tag when the field has this value."
+                  },
+                  "text": {
+                    "$ref": "#/definitions/Tag/properties/text"
+                  },
+                  "color": {
+                    "$ref": "#/definitions/Tag/properties/color"
+                  },
+                  "icon": {
+                    "$ref": "#/definitions/attribute.icon"
+                  },
+                  "outline": {
+                    "$ref": "#/definitions/Tag/properties/outline"
+                  }
+                },
+                "required": [
+                  "field",
+                  "value",
+                  "text"
+                ]
               },
               "format": {
                 "type": "string",
@@ -3935,7 +3998,7 @@
     },
     "attribute.tag": {
       "type": "object",
-      "description": "A tag: the same attributes as a Tag, apart from `type` and `spacing`. Used for an input's tag beside its label, e.g. \"Missing risk factor\", for the tags in a TagGroup, and for the badge tags of a List, FactSet, MarkupTable and CardList.",
+      "description": "A tag: the same attributes as a Tag, apart from `type` and `spacing`. Used for an input's tag beside its label, e.g. \"Missing risk factor\", for the tags in a TagGroup, and for the tags of a List, FactSet, MarkupTable, CardList and Collapsible.",
       "additionalProperties": false,
       "properties": {
         "text": {
