@@ -899,8 +899,11 @@
               "description": "Avatar on each row: letter, icon or image."
             },
             "badge": {
-              "type": "object",
-              "description": "Badge or badges shown on the item."
+              "type": "array",
+              "description": "Tags shown on each record. Each takes the same attributes as a Tag, apart from `type` and `spacing`.",
+              "items": {
+                "$ref": "#/definitions/attribute.tag"
+              }
             },
             "disableDelete": {
               "type": "boolean",
@@ -1067,6 +1070,10 @@
         },
         "icon": {
           "$ref": "#/definitions/attribute.icon"
+        },
+        "outline": {
+          "type": "boolean",
+          "description": "A border and text in the colour, with no fill, e.g. for a tag on a tinted row. Filled when not set."
         },
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
@@ -1378,11 +1385,11 @@
           "$ref": "#/definitions/attribute.showWhen"
         },
         "badge": {
-          "type": [
-            "object",
-            "array"
-          ],
-          "description": "One badge or a list of badges, each with colour (or color) and showWhen."
+          "type": "array",
+          "description": "Tags shown under the fact. Each takes the same attributes as a Tag, apart from `type` and `spacing`.",
+          "items": {
+            "$ref": "#/definitions/attribute.tag"
+          }
         },
         "choices": {
           "type": "array",
@@ -2735,98 +2742,11 @@
               "description": "Template to render for the stamp of the list item"
             },
             "badge": {
-              "type": [
-                "string",
-                "object",
-                "array"
-              ],
-              "description": "Badge text, or one badge or a list of badges with text, color, icon, outline and showWhen.",
+              "type": "array",
+              "description": "Tags shown on each item. Each takes the same attributes as a Tag, apart from `type` and `spacing`.",
               "items": {
-                "type": "object",
-                "properties": {
-                  "colour": {
-                    "type": "string",
-                    "enum": [
-                      "brand",
-                      "ok",
-                      "warn",
-                      "danger",
-                      "info",
-                      "grey",
-                      "live",
-                      "link",
-                      "accent",
-                      "good",
-                      "warning",
-                      "attention",
-                      "light",
-                      "standard",
-                      "dark",
-                      "black"
-                    ],
-                    "description": "Colour name: a design token (brand, ok, warn, danger, info, grey, live, link). The Adaptive Cards names (accent, good, warning, attention, light, standard, dark, black) still work. Same as color."
-                  },
-                  "color": {
-                    "type": "string",
-                    "enum": [
-                      "brand",
-                      "ok",
-                      "warn",
-                      "danger",
-                      "info",
-                      "grey",
-                      "live",
-                      "link",
-                      "accent",
-                      "good",
-                      "warning",
-                      "attention",
-                      "light",
-                      "standard",
-                      "dark",
-                      "black"
-                    ],
-                    "description": "Colour name: a design token (brand, ok, warn, danger, info, grey, live, link). The Adaptive Cards names (accent, good, warning, attention, light, standard, dark, black) still work."
-                  },
-                  "icon": {
-                    "type": "string",
-                    "description": "Material icon name."
-                  },
-                  "outline": {
-                    "type": "boolean",
-                    "description": "Outlined rather than filled."
-                  },
-                  "showWhen": {
-                    "$ref": "#/definitions/attribute.showWhen"
-                  },
-                  "text": {
-                    "type": "string",
-                    "description": "Text to show or copy."
-                  }
-                }
+                "$ref": "#/definitions/attribute.tag"
               }
-            },
-            "badgeColor": {
-              "type": "string",
-              "enum": [
-                "brand",
-                "ok",
-                "warn",
-                "danger",
-                "info",
-                "grey",
-                "live",
-                "link",
-                "accent",
-                "good",
-                "warning",
-                "attention",
-                "light",
-                "standard",
-                "dark",
-                "black"
-              ],
-              "description": "Colour name: a design token (brand, ok, warn, danger, info, grey, live, link). The Adaptive Cards names (accent, good, warning, attention, light, standard, dark, black) still work."
             }
           }
         },
@@ -3223,11 +3143,11 @@
                 "description": "Points to the data to be displayed in the column."
               },
               "badge": {
-                "type": [
-                  "object",
-                  "array"
-                ],
-                "description": "One badge or a list of badges, each with colour (or color) and showWhen."
+                "type": "array",
+                "description": "Tags shown in the cell. Each takes the same attributes as a Tag, apart from `type` and `spacing`.",
+                "items": {
+                  "$ref": "#/definitions/attribute.tag"
+                }
               },
               "choices": {
                 "type": "array",
@@ -4088,7 +4008,7 @@
     },
     "attribute.tag": {
       "type": "object",
-      "description": "A tag: the same attributes as a Tag, apart from `type` and `spacing`. Used for an input's tag beside its label, e.g. \"Missing risk factor\", and for the tags in a TagGroup.",
+      "description": "A tag: the same attributes as a Tag, apart from `type` and `spacing`. Used for an input's tag beside its label, e.g. \"Missing risk factor\", for the tags in a TagGroup, and for the badge tags of a List, FactSet, MarkupTable and CardList.",
       "additionalProperties": false,
       "properties": {
         "text": {
@@ -4099,6 +4019,9 @@
         },
         "icon": {
           "$ref": "#/definitions/attribute.icon"
+        },
+        "outline": {
+          "$ref": "#/definitions/Tag/properties/outline"
         },
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
