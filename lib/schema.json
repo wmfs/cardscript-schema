@@ -788,7 +788,10 @@
                   "$ref": "#/definitions/Collapsible"
                 },
                 {
-                  "$ref": "#/definitions/Chip"
+                  "$ref": "#/definitions/Tag"
+                },
+                {
+                  "$ref": "#/definitions/TagGroup"
                 },
                 {
                   "$ref": "#/definitions/CardList"
@@ -951,25 +954,25 @@
       },
       "type": "object"
     },
-    "Chip": {
+    "Tag": {
       "additionalProperties": true,
       "type": "object",
-      "description": "A chip to display some text.",
+      "description": "A status tag: short text, with an optional icon, on a tint of its colour.",
       "properties": {
         "type": {
           "type": "string",
-          "description": "Must be `\"Chip\"`.",
+          "description": "Must be `\"Tag\"`.",
           "enum": [
-            "Chip"
+            "Tag"
           ]
         },
         "text": {
           "type": "string",
-          "description": "Text to be displayed in chip."
+          "description": "Text to show in the tag."
         },
-        "color": {
+        "colour": {
           "type": "string",
-          "description": "Colour name: a design token (brand, ok, warn, danger, info, grey, live, link). The Adaptive Cards names (accent, good, warning, attention, light, standard, dark, black) still work.",
+          "description": "Colour name: a design token (brand, ok, warn, danger, info, grey, live, link). The Adaptive Cards names (accent, good, warning, attention, light, standard, dark, black) still work. Grey when not set.",
           "enum": [
             "brand",
             "ok",
@@ -995,30 +998,46 @@
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
         },
-        "style": {
-          "type": "string",
-          "enum": [
-            "badge"
-          ],
-          "description": "Visual style."
-        },
         "spacing": {
           "$ref": "#/definitions/SpacingStyle",
           "description": "Space above and below the tag. When not set, the tag has even space all round."
-        },
-        "topSpacing": {
-          "type": "string",
-          "enum": [
-            "medium",
-            "none",
-            "small"
-          ],
-          "description": "Retired: use spacing."
         }
       },
       "required": [
         "type",
         "text"
+      ]
+    },
+    "TagGroup": {
+      "additionalProperties": true,
+      "type": "object",
+      "description": "Several tags in one row, wrapping onto the next line when there is no room.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Must be `\"TagGroup\"`.",
+          "enum": [
+            "TagGroup"
+          ]
+        },
+        "tags": {
+          "type": "array",
+          "description": "The tags, in order. Each takes the same attributes as a Tag, apart from `type` and `spacing`.",
+          "items": {
+            "$ref": "#/definitions/attribute.tag"
+          }
+        },
+        "showWhen": {
+          "$ref": "#/definitions/attribute.showWhen"
+        },
+        "spacing": {
+          "$ref": "#/definitions/SpacingStyle",
+          "description": "Space above and below the group."
+        }
+      },
+      "required": [
+        "type",
+        "tags"
       ]
     },
     "ChoiceInputStyle": {
@@ -3983,23 +4002,20 @@
     },
     "attribute.tag": {
       "type": "object",
-      "description": "A status tag beside the input's label, e.g. \"Missing risk factor\". Takes the same attributes as a Chip, apart from `type` and `spacing`.",
+      "description": "A tag: the same attributes as a Tag, apart from `type` and `spacing`. Used for an input's tag beside its label, e.g. \"Missing risk factor\", and for the tags in a TagGroup.",
       "additionalProperties": false,
       "properties": {
         "text": {
-          "$ref": "#/definitions/Chip/properties/text"
+          "$ref": "#/definitions/Tag/properties/text"
         },
-        "color": {
-          "$ref": "#/definitions/Chip/properties/color"
+        "colour": {
+          "$ref": "#/definitions/Tag/properties/colour"
         },
         "icon": {
           "$ref": "#/definitions/attribute.icon"
         },
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
-        },
-        "style": {
-          "$ref": "#/definitions/Chip/properties/style"
         }
       },
       "required": [
@@ -4173,6 +4189,20 @@
         },
         "spacing": {
           "$ref": "#/definitions/SpacingStyle"
+        },
+        "size": {
+          "type": "string",
+          "description": "Icon size: small (20px), default (32px), large (48px) or extraLarge (64px).",
+          "enum": [
+            "small",
+            "default",
+            "large",
+            "extraLarge"
+          ]
+        },
+        "altText": {
+          "type": "string",
+          "description": "What the icon means, read by screen readers. Leave out when the icon is decorative (its meaning is in the text beside it): screen readers then skip it."
         }
       },
       "required": [
