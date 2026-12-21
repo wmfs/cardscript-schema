@@ -970,7 +970,7 @@
           "type": "string",
           "description": "Text to show in the tag."
         },
-        "colour": {
+        "color": {
           "type": "string",
           "description": "Colour name: a design token (brand, ok, warn, danger, info, grey, live, link). The Adaptive Cards names (accent, good, warning, attention, light, standard, dark, black) still work. Grey when not set.",
           "enum": [
@@ -4008,8 +4008,8 @@
         "text": {
           "$ref": "#/definitions/Tag/properties/text"
         },
-        "colour": {
-          "$ref": "#/definitions/Tag/properties/colour"
+        "color": {
+          "$ref": "#/definitions/Tag/properties/color"
         },
         "icon": {
           "$ref": "#/definitions/attribute.icon"

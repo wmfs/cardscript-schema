@@ -109,14 +109,14 @@ describe('Shared attribute definitions', () => {
       id: 'occupants',
       title: 'Occupants',
       choices: [],
-      tag: { text: 'Missing risk factor', colour: 'warning', icon: 'warning', showWhen: '!data.occupants' }
+      tag: { text: 'Missing risk factor', color: 'warning', icon: 'warning', showWhen: '!data.occupants' }
     }]))
     expect(errorsOf(ok)).to.eql([])
 
-    const bad = validator(card([{ type: 'Input.Text', id: 'a', tag: { colour: 'pink', spacing: 'small' } }]))
+    const bad = validator(card([{ type: 'Input.Text', id: 'a', tag: { color: 'pink', spacing: 'small' } }]))
     expect(errorsOf(bad)).to.have.members([
       'instance.body[0].tag requires property "text"',
-      'instance.body[0].tag.colour is not one of enum values: brand,ok,warn,danger,info,grey,live,link,accent,good,warning,attention,light,standard,dark,black',
+      'instance.body[0].tag.color is not one of enum values: brand,ok,warn,danger,info,grey,live,link,accent,good,warning,attention,light,standard,dark,black',
       'instance.body[0].tag is not allowed to have the additional property "spacing"'
     ])
   })
@@ -125,8 +125,8 @@ describe('Shared attribute definitions', () => {
     expect(schema.definitions.TagGroup.properties.tags.items).to.eql({ $ref: '#/definitions/attribute.tag' })
 
     const ok = validator(card([
-      { type: 'Tag', text: 'Open', colour: 'ok', icon: 'check', spacing: 'none' },
-      { type: 'TagGroup', spacing: 'small', tags: [{ text: 'Open', colour: 'ok' }, { text: 'Overdue', colour: 'danger', icon: 'warning' }] }
+      { type: 'Tag', text: 'Open', color: 'ok', icon: 'check', spacing: 'none' },
+      { type: 'TagGroup', spacing: 'small', tags: [{ text: 'Open', color: 'ok' }, { text: 'Overdue', color: 'danger', icon: 'warning' }] }
     ]))
     expect(errorsOf(ok)).to.eql([])
   })
