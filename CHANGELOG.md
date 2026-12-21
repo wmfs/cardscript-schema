@@ -1,3 +1,9 @@
+## [1.54.0](https://github.com/wmfs/cardscript-schema/compare/v1.53.0...v1.54.0) (2026-12-21)
+
+### New Feature(s) :rocket:
+
+* [sc-35116] List badge is a list of tags; remove Chip ([#371](https://github.com/wmfs/cardscript-schema/issues/371)) ([5bf0b09](https://github.com/wmfs/cardscript-schema/commit/5bf0b09bd8b0f95c5baf540b15eddad9e3f0058f))
+
 ## [1.53.0](https://github.com/wmfs/cardscript-schema/compare/v1.52.0...v1.53.0) (2026-12-21)
 
 ### New Feature(s) :rocket:
