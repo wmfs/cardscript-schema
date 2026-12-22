@@ -2629,15 +2629,16 @@
         },
         "showOnMap": {
           "type": "object",
-          "description": "media list: a \"Show on map\" link on each item that selects its marker (by id) on a Map in the same card. The map draws the marker as selected, moves to it and shows its details.",
+          "description": "media list: clicking an item (anywhere but its label link) selects its marker (by id) on a Map in the same card. The map draws the marker as selected, moves to it and shows its details. Hovering an item highlights it like the selected one. Items without a marker get a \"No location\" tag.",
           "properties": {
             "mapId": {
               "type": "string",
               "description": "Id of the Map."
             },
-            "title": {
+            "noLocationText": {
               "type": "string",
-              "default": "Show on map"
+              "default": "No location",
+              "description": "Tag on an item that has no marker."
             },
             "markerIdPath": {
               "type": "string",
@@ -2646,7 +2647,7 @@
             },
             "showWhen": {
               "type": "string",
-              "description": "Expression; show the link when true. Default: when the item has a marker id."
+              "description": "Expression; the item can be selected on the map when true. Default: when the item has a marker id."
             },
             "tabSetId": {
               "type": "string",
