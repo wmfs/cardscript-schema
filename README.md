@@ -101,7 +101,7 @@ module.exports = {
 - `helpers` passed to a builder: `ComponentBuilder` (use this one: its data paths work in card lists and API lookups), `applyElementLayout`, `applyComponentId`, `applySpacing`, `applySeparator`, `inspect`
 - The registry is shared through `globalThis[Symbol.for('wmfs.cardscript.plugins')]`, so packages that don't depend on cardscript-schema (cardscript-to-quasar, cardscript-extract-defaults) see the same plugins
 - The component gallery and `cardscript-check --plugin ./lib/plugin` (`@wmfs/cardscript-attributes`) pick plugin elements up
-- A plugin element can't contain other cardscript elements (it can use any Vue components it likes). This is deliberate: lookups use independent inputs and `Action.ApiLookup` (see Lookups), not a container (`Input.ApiLookup` was removed in sc-35263)
+- A plugin element can't contain other cardscript elements (it can use any Vue components it likes). This is deliberate: lookups use independent inputs and `Action.Execute` (see Lookups), not a container (`Input.ApiLookup` was removed in sc-35263)
 
 ## <a name="host"></a>Host
 
@@ -119,8 +119,8 @@ Cards never call a backend themselves. When a card needs to open something, fetc
 | `launch` | `launchesPath` | `mode`, `launch` (an item from the launches array) | Open it, as `Action.PushCard` |
 | `launch` | `showLaunches` | `launch` (a launch from the data; its `type` can be `Action.ReplaceCard` or `Action.OpenUrl`) | Open it |
 | `launch` | `clickToLaunch` (also a Map's `markerActionLabel`) | `mode`, `launch` (the item's first launch, or `null`) | Open it, without ending the current card |
-| `fetch` | `Action.ApiLookup`, `Pagination` | `endpoint` (`{ stateMachineName, input }`) | Run it and merge the result into the card data |
-| `fetch` | `Action.ApiLookup`, `Pagination` (a lookup: `id` and `ctxPaths`) | `lookup` (`{ id, stateMachineName, input, ctxPaths, resultsPerPage?, sendLocation?, validateInputs? }`) | Run it and put the results in `data[id]` (see Lookups). `Action.ApiLookup` starts at page 1; `Pagination` fetches `data[id].pagination.page` |
+| `fetch` | `Action.Execute`, `Pagination` | `endpoint` (`{ stateMachineName, input }`), `validateInputs?` | Check only the `validateInputs` fields (`vm.v$.data[id]`), then run it and merge the result into the card data |
+| `fetch` | `Action.Execute`, `Pagination` (a lookup: `id` and `ctxPaths`) | `lookup` (`{ id, stateMachineName, input, ctxPaths, resultsPerPage?, sendLocation?, validateInputs? }`) | Run it and put the results in `data[id]` (see Lookups). `Action.Execute` starts at page 1; `Pagination` fetches `data[id].pagination.page` |
 | `fetch` | `Input.ChoiceSet`, `Input.Date`, `Input.DateTime` | `endpoint` (`onSelectionEndpoint`: `{ name, params }`; `params` use `{{ }}` templates) | As above. Sent after the new value is in the card data |
 | `fetch` | `List` | `endpoint` (`onSelectionEndpoint`) | As above, with the whole card data as input |
 | `upload` | `Input.FileUpload` | `id`, `endpoint` (`onUploadEndpoint` or `null`), `fields` (extra fields, `[{ name, value }]`) | Return the form fields to send with the upload |
@@ -129,7 +129,7 @@ To add a request: use `hostRequest` in the builder, add a row here, and handle i
 
 ### Lookups
 
-A search is made of independent elements: inputs for the search fields, an `Action.ApiLookup` with an `id` and `ctxPaths`, and a `List` or `Table` and `Pagination` with `lookup: '<id>'`. Put them in a `Container` with `bordered: true` to group them, with the action in an `ActionSet` with `actionStyle: "buttons"` and `horizontalAlignment: "right"` (an Action.ApiLookup lookup is always a button, so it can show its spinner).
+A search is made of independent elements: inputs for the search fields, an `Action.Execute` with an `id` and `ctxPaths`, and a `List` or `Table` and `Pagination` with `lookup: '<id>'`. Put them in a `Container` with `bordered: true` to group them, with the action in an `ActionSet` with `actionStyle: "buttons"` and `horizontalAlignment: "right"` (an Action.Execute lookup is always a button, so it can show its spinner).
 
 The lookup's state is in `data.<id>`: `results`, `summary.totalHits`, `pagination` (`page`, `offset`, `limit`, `totalPages`), `loading` and `searched`. The search fields are ordinary card data. For a lookup request the host should:
 
@@ -143,7 +143,7 @@ The lookup's state is in `data.<id>`: `results`, `summary.totalHits`, `paginatio
 [
   { "type": "Input.Text", "id": "name", "title": "Name" },
   {
-    "type": "Action.ApiLookup", "id": "people", "title": "Search", "showClear": true,
+    "type": "Action.Execute", "id": "people", "title": "Search", "showClear": true,
     "stateMachineName": "test_searchPeople_1_0", "input": { "name": "$.name" },
     "ctxPaths": { "results": "rows", "totalHits": "count" }, "resultsPerPage": 10
   },

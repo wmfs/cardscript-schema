@@ -7,7 +7,7 @@ const chai = require('chai')
 const expect = chai.expect
 
 const ACTIONS = ['Action.Submit', 'Action.OpenUrl', 'Action.Cancel', 'Action.PushCard', 'Action.ReplaceCard',
-  'Action.CopyToClipboard', 'Action.ApiLookup', 'Action.PrintCard', 'Action.NextTab', 'Action.PreviousTab']
+  'Action.CopyToClipboard', 'Action.Execute', 'Action.PrintCard', 'Action.NextTab', 'Action.PreviousTab']
 
 const STYLES = 'start,primary,secondary,quiet,warning,positive,standard'
 

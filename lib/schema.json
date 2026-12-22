@@ -162,7 +162,7 @@
           "$ref": "#/definitions/Action.CopyToClipboard"
         },
         {
-          "$ref": "#/definitions/Action.ApiLookup"
+          "$ref": "#/definitions/Action.Execute"
         },
         {
           "$ref": "#/definitions/Action.PrintCard"
@@ -2537,7 +2537,7 @@
         },
         "lookup": {
           "type": "string",
-          "description": "Id of the Action.ApiLookup (with ctxPaths) whose results to show. Reads `data.<id>.results` unless arrayPath is given, and shows the number of results or \"No results\" (notFoundText) after a search."
+          "description": "Id of the Action.Execute (with ctxPaths) whose results to show. Reads `data.<id>.results` unless arrayPath is given, and shows the number of results or \"No results\" (notFoundText) after a search."
         },
         "selectionType": {
           "type": "string",
@@ -3462,7 +3462,7 @@
         },
         "lookup": {
           "type": "string",
-          "description": "Id of the Action.ApiLookup (with ctxPaths) whose results to show. Reads `data.<id>.results` unless arrayPath is given, and shows the number of results or \"No results\" (notFoundText) after a search."
+          "description": "Id of the Action.Execute (with ctxPaths) whose results to show. Reads `data.<id>.results` unless arrayPath is given, and shows the number of results or \"No results\" (notFoundText) after a search."
         },
         "rowKey": {
           "type": "string",
@@ -3939,7 +3939,7 @@
                   "Action.PushCard",
                   "Action.ReplaceCard",
                   "Action.CopyToClipboard",
-                  "Action.ApiLookup",
+                  "Action.Execute",
                   "Action.PrintCard",
                   "Action.NextTab",
                   "Action.PreviousTab"
@@ -4290,7 +4290,7 @@
         },
         "lookup": {
           "type": "string",
-          "description": "Id of the Action.ApiLookup (with ctxPaths) to page through. Sets page, totalPages and endpoint, and disables the pages while searching."
+          "description": "Id of the Action.Execute (with ctxPaths) to page through. Sets page, totalPages and endpoint, and disables the pages while searching."
         },
         "endpoint": {
           "type": "object",
@@ -4693,16 +4693,16 @@
         "type"
       ]
     },
-    "Action.ApiLookup": {
+    "Action.Execute": {
       "additionalProperties": true,
       "type": "object",
-      "description": "Runs a state machine and puts its result in the card data, without leaving the card. With an `id` and `ctxPaths` it is a lookup: its search fields are ordinary inputs, its state is kept in `data.<id>` (`results`, `summary.totalHits`, `pagination`, `loading`, `searched`), and `List`, `Table` and `Pagination` show it with `lookup`.",
+      "description": "Asks the host to run something (in Tymly, a state machine) and puts the result in the card data, without leaving the card: refresh, calculate, suggest, validate or search. Unlike the Adaptive Cards Action.Execute (verb and data, the host replies with a card), it takes stateMachineName and input. With an `id` and `ctxPaths` it is a lookup: its search fields are ordinary inputs, its state is kept in `data.<id>` (`results`, `summary.totalHits`, `pagination`, `loading`, `searched`), and `List`, `Table` and `Pagination` show it with `lookup`.",
       "properties": {
         "type": {
           "type": "string",
-          "description": "Must be `\"Action.ApiLookup\"`.",
+          "description": "Must be `\"Action.Execute\"`.",
           "enum": [
-            "Action.ApiLookup"
+            "Action.Execute"
           ]
         },
         "color": {
@@ -4768,7 +4768,7 @@
           "items": {
             "type": "string"
           },
-          "description": "Lookups: ids of the search fields to check before searching. Only these are checked, not the whole card."
+          "description": "Ids of the inputs to check before running. Only these are checked, not the whole card."
         },
         "searchAsYouType": {
           "type": "boolean",
