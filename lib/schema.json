@@ -165,6 +165,9 @@
           "$ref": "#/definitions/Action.Execute"
         },
         {
+          "$ref": "#/definitions/Action.ApiLookup"
+        },
+        {
           "$ref": "#/definitions/Action.PrintCard"
         },
         {
@@ -763,6 +766,9 @@
                 },
                 {
                   "$ref": "#/definitions/Input.Email"
+                },
+                {
+                  "$ref": "#/definitions/Input.ApiLookup"
                 },
                 {
                   "$ref": "#/definitions/Input.Name"
@@ -1858,6 +1864,92 @@
       "required": [
         "type",
         "id"
+      ]
+    },
+    "Input.ApiLookup": {
+      "additionalProperties": true,
+      "type": "object",
+      "description": "Lets a user look up a value via an API. Use inputs and Action.Execute (lookups) instead. Removed in sc-35263: kept only until a cardscript-to-quasar without it is released, then deleted.",
+      "allOf": [
+        {
+          "$ref": "#/definitions/CardElement"
+        }
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/attribute.id"
+        },
+        "type": {
+          "type": "string",
+          "description": "Must be `\"Input.ApiLookup\"`.",
+          "enum": [
+            "Input.ApiLookup"
+          ]
+        },
+        "showPagination": {
+          "type": "boolean",
+          "description": "Whether or not to show pagination for the results",
+          "default": false
+        },
+        "resultsPerPage": {
+          "type": "integer",
+          "description": "Amount of results to show per page",
+          "default": 15
+        },
+        "buttonText": {
+          "type": "string",
+          "description": "Text to display for the button to launch the api lookup",
+          "default": "Go"
+        },
+        "endpoint": {
+          "type": "object",
+          "description": "The endpoint to gather results from.",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "Name of the endpoint"
+            }
+          },
+          "required": [
+            "name"
+          ]
+        },
+        "ctxPaths": {
+          "type": "object",
+          "description": "Specify paths to data",
+          "properties": {
+            "results": {
+              "type": "string",
+              "description": "Path to the results of the api lookup"
+            },
+            "totalHits": {
+              "type": "string",
+              "description": "Path to the value of the total hits from the results of the api lookup"
+            }
+          },
+          "required": [
+            "results",
+            "totalHits"
+          ]
+        },
+        "parametersCard": {
+          "$ref": "#/definitions/AdaptiveCard"
+        },
+        "resultsCard": {
+          "$ref": "#/definitions/AdaptiveCard"
+        },
+        "showWhen": {
+          "$ref": "#/definitions/attribute.showWhen"
+        },
+        "validation": {
+          "$ref": "#/definitions/attribute.validation"
+        }
+      },
+      "required": [
+        "type",
+        "id",
+        "endpoint",
+        "ctxPaths"
       ]
     },
     "Input.FileUpload": {
@@ -3962,6 +4054,7 @@
                   "Action.ReplaceCard",
                   "Action.CopyToClipboard",
                   "Action.Execute",
+                  "Action.ApiLookup",
                   "Action.PrintCard",
                   "Action.NextTab",
                   "Action.PreviousTab"
@@ -4850,6 +4943,74 @@
           "ctxPaths"
         ]
       }
+    },
+    "Action.ApiLookup": {
+      "additionalProperties": true,
+      "type": "object",
+      "description": "Runs a state machine and puts its result in the card data, without leaving the card. Renamed Action.Execute. Removed in sc-35263: kept only until a cardscript-to-quasar without it is released, then deleted.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Must be `\"Action.ApiLookup\"`.",
+          "enum": [
+            "Action.ApiLookup"
+          ]
+        },
+        "color": {
+          "type": "string",
+          "enum": [
+            "brand",
+            "ok",
+            "warn",
+            "danger",
+            "info",
+            "grey",
+            "live",
+            "link",
+            "accent",
+            "good",
+            "warning",
+            "attention",
+            "light",
+            "standard",
+            "dark",
+            "black"
+          ],
+          "description": "Colour name: a design token (brand, ok, warn, danger, info, grey, live, link). The Adaptive Cards names (accent, good, warning, attention, light, standard, dark, black) still work."
+        },
+        "disableWhen": {
+          "$ref": "#/definitions/attribute.disableWhen"
+        },
+        "id": {
+          "$ref": "#/definitions/attribute.id"
+        },
+        "input": {
+          "type": "object",
+          "description": "Input passed to the state machine. Values starting $. read card data."
+        },
+        "showWhen": {
+          "$ref": "#/definitions/attribute.showWhen"
+        },
+        "stateMachineName": {
+          "type": "string",
+          "description": "State machine to start."
+        },
+        "style": {
+          "$ref": "#/definitions/ButtonStyle"
+        },
+        "title": {
+          "$ref": "#/definitions/attribute.title"
+        },
+        "icon": {
+          "$ref": "#/definitions/attribute.icon"
+        },
+        "tooltip": {
+          "$ref": "#/definitions/attribute.tooltip"
+        }
+      },
+      "required": [
+        "type"
+      ]
     },
     "Action.PrintCard": {
       "additionalProperties": true,
