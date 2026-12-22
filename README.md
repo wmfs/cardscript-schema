@@ -137,15 +137,21 @@ The lookup's state is in `data.<id>`: `results`, `summary.totalHits`, `paginatio
 - Resolve `input` (`$.` paths) from the card data. With `resultsPerPage`, add `page`, `offset` and `limit`. With `sendLocation`, add `$GEOLOCATION`
 - Set `loading` while it runs (after a short delay, so quick searches don't flash), then put `ctxPaths.results` in `results` and `ctxPaths.totalHits` (or the number of results) in `summary.totalHits`, work out `totalPages`, and set `searched`
 - After a search or a page change, scroll to and focus `#lookupResults<id>` (the List or Table) if it is there
+- For other pages, ask again with the input of the last search, not what the fields say now
+- Check `validateInputs` only for fields that are shown
+- With `searchAsYouType`, when every field is empty or back as it started, clear the results instead of searching
 - With `searchAsYouType`, run the lookup `debounce` ms after the search fields stop changing, without moving focus
 
 ```json
 [
   { "type": "Input.Text", "id": "name", "title": "Name" },
   {
-    "type": "Action.Execute", "id": "people", "title": "Search", "showClear": true,
-    "stateMachineName": "test_searchPeople_1_0", "input": { "name": "$.name" },
-    "ctxPaths": { "results": "rows", "totalHits": "count" }, "resultsPerPage": 10
+    "type": "ActionSet", "actionStyle": "buttons", "horizontalAlignment": "right",
+    "actions": [{
+      "type": "Action.Execute", "id": "people", "title": "Search", "showClear": true,
+      "stateMachineName": "test_searchPeople_1_0", "input": { "name": "$.name" },
+      "ctxPaths": { "results": "rows", "totalHits": "count" }, "resultsPerPage": 10
+    }]
   },
   { "type": "List", "lookup": "people", "templates": { "label": "{{ item.name }}" } },
   { "type": "Pagination", "lookup": "people" }

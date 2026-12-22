@@ -4811,8 +4811,23 @@
         }
       },
       "required": [
-        "type"
-      ]
+        "type",
+        "stateMachineName"
+      ],
+      "dependencies": {
+        "ctxPaths": [
+          "id"
+        ],
+        "resultsPerPage": [
+          "ctxPaths"
+        ],
+        "searchAsYouType": [
+          "ctxPaths"
+        ],
+        "showClear": [
+          "ctxPaths"
+        ]
+      }
     },
     "Action.PrintCard": {
       "additionalProperties": true,
