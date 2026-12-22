@@ -119,7 +119,7 @@ Cards never call a backend themselves. When a card needs to open something, fetc
 | `launch` | `launchesPath` | `mode`, `launch` (an item from the launches array) | Open it, as `Action.PushCard` |
 | `launch` | `showLaunches` | `launch` (a launch from the data; its `type` can be `Action.ReplaceCard` or `Action.OpenUrl`) | Open it |
 | `launch` | `clickToLaunch` (also a Map's `markerActionLabel`) | `mode`, `launch` (the item's first launch, or `null`) | Open it, without ending the current card |
-| `fetch` | `Action.Execute`, `Pagination` | `endpoint` (`{ stateMachineName, input }`), `validateInputs?` | Check only the `validateInputs` fields (`vm.v$.data[id]`), then run it and merge the result into the card data |
+| `fetch` | `Action.Execute`, `Pagination` | `endpoint` (`{ stateMachineName, input }`), `key?`, `validateInputs?` | Check only the `validateInputs` fields (`vm.v$.data[id]`), then run it and merge the result into the card data. While it runs, set `internals.executing[key]` (after a short delay) to show the button's spinner |
 | `fetch` | `Action.Execute`, `Pagination` (a lookup: `id` and `ctxPaths`) | `lookup` (`{ id, stateMachineName, input, ctxPaths, resultsPerPage?, sendLocation?, validateInputs? }`) | Run it and put the results in `data[id]` (see Lookups). `Action.Execute` starts at page 1; `Pagination` fetches `data[id].pagination.page` |
 | `fetch` | `Input.ChoiceSet`, `Input.Date`, `Input.DateTime` | `endpoint` (`onSelectionEndpoint`: `{ name, params }`; `params` use `{{ }}` templates) | As above. Sent after the new value is in the card data |
 | `fetch` | `List` | `endpoint` (`onSelectionEndpoint`) | As above, with the whole card data as input |
@@ -135,7 +135,7 @@ The lookup's state is in `data.<id>`: `results`, `summary.totalHits`, `paginatio
 
 - Check only the `validateInputs` fields before a new search (`vm.v$.data[id]`), and focus the first that is wrong
 - Resolve `input` (`$.` paths) from the card data. With `resultsPerPage`, add `page`, `offset` and `limit`. With `sendLocation`, add `$GEOLOCATION`
-- Set `loading` while it runs, then put `ctxPaths.results` in `results` and `ctxPaths.totalHits` (or the number of results) in `summary.totalHits`, work out `totalPages`, and set `searched`
+- Set `loading` while it runs (after a short delay, so quick searches don't flash), then put `ctxPaths.results` in `results` and `ctxPaths.totalHits` (or the number of results) in `summary.totalHits`, work out `totalPages`, and set `searched`
 - After a search or a page change, scroll to and focus `#lookupResults<id>` (the List or Table) if it is there
 - With `searchAsYouType`, run the lookup `debounce` ms after the search fields stop changing, without moving focus
 
