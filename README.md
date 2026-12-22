@@ -123,6 +123,7 @@ Cards never call a backend themselves. When a card needs to open something, fetc
 | `fetch` | `Action.Execute`, `Pagination` (a lookup: `id` and `ctxPaths`) | `lookup` (`{ id, stateMachineName, input, ctxPaths, resultsPerPage?, sendLocation?, validateInputs? }`) | Run it and put the results in `data[id]` (see Lookups). `Action.Execute` starts at page 1; `Pagination` fetches `data[id].pagination.page` |
 | `fetch` | `Input.ChoiceSet`, `Input.Date`, `Input.DateTime` | `endpoint` (`onSelectionEndpoint`: `{ name, params }`; `params` use `{{ }}` templates) | As above. Sent after the new value is in the card data |
 | `fetch` | `List` | `endpoint` (`onSelectionEndpoint`) | As above, with the whole card data as input |
+| `reset` | `Action.Execute` (showClear) | `lookup` (id), `fields` (search field ids) | Put the fields back to the card's starting values (and their `SelectedChoices`, `_$DATE` and `Selected` values), and `data[lookup]` back to its starting state |
 | `upload` | `Input.FileUpload` | `id`, `endpoint` (`onUploadEndpoint` or `null`), `fields` (extra fields, `[{ name, value }]`) | Return the form fields to send with the upload |
 
 To add a request: use `hostRequest` in the builder, add a row here, and handle it in each host app.
@@ -139,8 +140,11 @@ The lookup's state is in `data.<id>`: `results`, `summary.totalHits`, `paginatio
 - After a search or a page change, scroll to and focus `#lookupResults<id>` (the List or Table) if it is there
 - For other pages, ask again with the input of the last search, not what the fields say now
 - Check `validateInputs` only for fields that are shown
-- With `searchAsYouType`, when every field is empty or back as it started, clear the results instead of searching
-- With `searchAsYouType`, run the lookup `debounce` ms after the search fields stop changing, without moving focus
+- With `searchAsYouType`, when every field is empty (or unticked), clear the results instead of searching; a change made by Clear doesn't search
+- With `searchAsYouType`, run the lookup `debounce` ms after the search fields stop changing, without moving focus or checking `validateInputs`
+- While a lookup runs, keep one more request: a new search wins over a page click, and a page click keeps the page it asked for
+- After a new search, focus the results; after a page click, scroll to them and leave focus on the pages
+- A lookup can't be in a CardList (its state is card data)
 
 ```json
 [
@@ -153,7 +157,7 @@ The lookup's state is in `data.<id>`: `results`, `summary.totalHits`, `paginatio
       "ctxPaths": { "results": "rows", "totalHits": "count" }, "resultsPerPage": 10
     }]
   },
-  { "type": "List", "lookup": "people", "templates": { "label": "{{ item.name }}" } },
+  { "type": "List", "id": "peopleList", "lookup": "people", "templates": { "label": "{{ item.name }}" } },
   { "type": "Pagination", "lookup": "people" }
 ]
 ```

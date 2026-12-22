@@ -2655,8 +2655,19 @@
       },
       "required": [
         "id",
-        "type",
-        "arrayPath"
+        "type"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "arrayPath"
+          ]
+        },
+        {
+          "required": [
+            "lookup"
+          ]
+        }
       ]
     },
     "Map": {
@@ -3579,8 +3590,19 @@
       "required": [
         "id",
         "type",
-        "arrayPath",
         "columns"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "arrayPath"
+          ]
+        },
+        {
+          "required": [
+            "lookup"
+          ]
+        }
       ]
     },
     "TextBlock": {

@@ -20,3 +20,14 @@ describe('Action.Execute schema', () => {
     expect(valid({ type: 'Action.Execute', stateMachineName: 'a_1_0', resultsPerPage: 10 })).to.equal(false)
   })
 })
+
+describe('List and Table with lookup', () => {
+  const validAs = type => element => new Validator().validate(element, { definitions: schema.definitions, $ref: `#/definitions/${type}` }).valid
+
+  it('need arrayPath or lookup', () => {
+    expect(validAs('List')({ type: 'List', id: 'a', lookup: 'people' })).to.equal(true)
+    expect(validAs('List')({ type: 'List', id: 'a', arrayPath: 'data.rows' })).to.equal(true)
+    expect(validAs('List')({ type: 'List', id: 'a' })).to.equal(false)
+    expect(validAs('Table')({ type: 'Table', id: 't', lookup: 'people', columns: [] })).to.equal(true)
+  })
+})
