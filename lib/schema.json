@@ -162,6 +162,9 @@
           "$ref": "#/definitions/Action.CopyToClipboard"
         },
         {
+          "$ref": "#/definitions/Action.Execute"
+        },
+        {
           "$ref": "#/definitions/Action.ApiLookup"
         },
         {
@@ -570,6 +573,10 @@
             "dropdown"
           ],
           "default": "list"
+        },
+        "horizontalAlignment": {
+          "$ref": "#/definitions/HorizontalAlignment",
+          "description": "Buttons only: left (default), center or right."
         },
         "title": {
           "$ref": "#/definitions/attribute.title"
@@ -1510,92 +1517,6 @@
         "person"
       ]
     },
-    "Input.ApiLookup": {
-      "additionalProperties": true,
-      "type": "object",
-      "description": "Lets a user look up a value via an API.",
-      "allOf": [
-        {
-          "$ref": "#/definitions/CardElement"
-        }
-      ],
-      "properties": {
-        "id": {
-          "$ref": "#/definitions/attribute.id"
-        },
-        "type": {
-          "type": "string",
-          "description": "Must be `\"Input.ApiLookup\"`.",
-          "enum": [
-            "Input.ApiLookup"
-          ]
-        },
-        "showPagination": {
-          "type": "boolean",
-          "description": "Whether or not to show pagination for the results",
-          "default": false
-        },
-        "resultsPerPage": {
-          "type": "integer",
-          "description": "Amount of results to show per page",
-          "default": 15
-        },
-        "buttonText": {
-          "type": "string",
-          "description": "Text to display for the button to launch the api lookup",
-          "default": "Go"
-        },
-        "endpoint": {
-          "type": "object",
-          "description": "The endpoint to gather results from.",
-          "properties": {
-            "name": {
-              "type": "string",
-              "description": "Name of the endpoint"
-            }
-          },
-          "required": [
-            "name"
-          ]
-        },
-        "ctxPaths": {
-          "type": "object",
-          "description": "Specify paths to data",
-          "properties": {
-            "results": {
-              "type": "string",
-              "description": "Path to the results of the api lookup"
-            },
-            "totalHits": {
-              "type": "string",
-              "description": "Path to the value of the total hits from the results of the api lookup"
-            }
-          },
-          "required": [
-            "results",
-            "totalHits"
-          ]
-        },
-        "parametersCard": {
-          "$ref": "#/definitions/AdaptiveCard"
-        },
-        "resultsCard": {
-          "$ref": "#/definitions/AdaptiveCard"
-        },
-        "showWhen": {
-          "$ref": "#/definitions/attribute.showWhen"
-        },
-        "validation": {
-          "$ref": "#/definitions/attribute.validation"
-        }
-      },
-      "required": [
-        "type",
-        "id",
-        "endpoint",
-        "ctxPaths"
-      ]
-    },
     "Input.Choice": {
       "type": "object",
       "description": "Describes a choice for use in a ChoiceSet.",
@@ -1943,6 +1864,92 @@
       "required": [
         "type",
         "id"
+      ]
+    },
+    "Input.ApiLookup": {
+      "additionalProperties": true,
+      "type": "object",
+      "description": "Lets a user look up a value via an API. Use inputs and Action.Execute (lookups) instead. Removed in sc-35263: kept only until a cardscript-to-quasar without it is released, then deleted.",
+      "allOf": [
+        {
+          "$ref": "#/definitions/CardElement"
+        }
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/attribute.id"
+        },
+        "type": {
+          "type": "string",
+          "description": "Must be `\"Input.ApiLookup\"`.",
+          "enum": [
+            "Input.ApiLookup"
+          ]
+        },
+        "showPagination": {
+          "type": "boolean",
+          "description": "Whether or not to show pagination for the results",
+          "default": false
+        },
+        "resultsPerPage": {
+          "type": "integer",
+          "description": "Amount of results to show per page",
+          "default": 15
+        },
+        "buttonText": {
+          "type": "string",
+          "description": "Text to display for the button to launch the api lookup",
+          "default": "Go"
+        },
+        "endpoint": {
+          "type": "object",
+          "description": "The endpoint to gather results from.",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "Name of the endpoint"
+            }
+          },
+          "required": [
+            "name"
+          ]
+        },
+        "ctxPaths": {
+          "type": "object",
+          "description": "Specify paths to data",
+          "properties": {
+            "results": {
+              "type": "string",
+              "description": "Path to the results of the api lookup"
+            },
+            "totalHits": {
+              "type": "string",
+              "description": "Path to the value of the total hits from the results of the api lookup"
+            }
+          },
+          "required": [
+            "results",
+            "totalHits"
+          ]
+        },
+        "parametersCard": {
+          "$ref": "#/definitions/AdaptiveCard"
+        },
+        "resultsCard": {
+          "$ref": "#/definitions/AdaptiveCard"
+        },
+        "showWhen": {
+          "$ref": "#/definitions/attribute.showWhen"
+        },
+        "validation": {
+          "$ref": "#/definitions/attribute.validation"
+        }
+      },
+      "required": [
+        "type",
+        "id",
+        "endpoint",
+        "ctxPaths"
       ]
     },
     "Input.FileUpload": {
@@ -2620,6 +2627,10 @@
           "type": "string",
           "description": "Points to the array of data to be displayed."
         },
+        "lookup": {
+          "type": "string",
+          "description": "Id of the Action.Execute (with ctxPaths) whose results to show. Reads `data.<id>.results` unless arrayPath is given, and shows the number of results or \"No results\" (notFoundText) after a search."
+        },
         "selectionType": {
           "type": "string",
           "description": "Whether the use can select a value.",
@@ -2736,8 +2747,19 @@
       },
       "required": [
         "id",
-        "type",
-        "arrayPath"
+        "type"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "arrayPath"
+          ]
+        },
+        {
+          "required": [
+            "lookup"
+          ]
+        }
       ]
     },
     "Map": {
@@ -3541,6 +3563,10 @@
           "type": "string",
           "description": "Points to the array of data to be displayed."
         },
+        "lookup": {
+          "type": "string",
+          "description": "Id of the Action.Execute (with ctxPaths) whose results to show. Reads `data.<id>.results` unless arrayPath is given, and shows the number of results or \"No results\" (notFoundText) after a search."
+        },
         "rowKey": {
           "type": "string",
           "description": "The property that uniquely identifies the row."
@@ -3656,8 +3682,19 @@
       "required": [
         "id",
         "type",
-        "arrayPath",
         "columns"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "arrayPath"
+          ]
+        },
+        {
+          "required": [
+            "lookup"
+          ]
+        }
       ]
     },
     "TextBlock": {
@@ -4016,6 +4053,7 @@
                   "Action.PushCard",
                   "Action.ReplaceCard",
                   "Action.CopyToClipboard",
+                  "Action.Execute",
                   "Action.ApiLookup",
                   "Action.PrintCard",
                   "Action.NextTab",
@@ -4334,7 +4372,7 @@
     "Pagination": {
       "additionalProperties": true,
       "type": "object",
-      "description": "Page numbers for a paged list or table. Changing page calls a state machine (endpoint).",
+      "description": "Page numbers for a paged list or table. With `lookup`, pages through that lookup's results; otherwise changing page calls a state machine (endpoint).",
       "properties": {
         "type": {
           "type": "string",
@@ -4364,6 +4402,10 @@
             "black"
           ],
           "description": "Colour name: a design token (brand, ok, warn, danger, info, grey, live, link). The Adaptive Cards names (accent, good, warning, attention, light, standard, dark, black) still work."
+        },
+        "lookup": {
+          "type": "string",
+          "description": "Id of the Action.Execute (with ctxPaths) to page through. Sets page, totalPages and endpoint, and disables the pages while searching."
         },
         "endpoint": {
           "type": "object",
@@ -4766,10 +4808,146 @@
         "type"
       ]
     },
+    "Action.Execute": {
+      "additionalProperties": true,
+      "type": "object",
+      "description": "Asks the host to run something (in Tymly, a state machine) and puts the result in the card data, without leaving the card: refresh, calculate, suggest, validate or search. Unlike the Adaptive Cards Action.Execute (verb and data, the host replies with a card), it takes stateMachineName and input. With an `id` and `ctxPaths` it is a lookup: its search fields are ordinary inputs, its state is kept in `data.<id>` (`results`, `summary.totalHits`, `pagination`, `loading`, `searched`), and `List`, `Table` and `Pagination` show it with `lookup`.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Must be `\"Action.Execute\"`.",
+          "enum": [
+            "Action.Execute"
+          ]
+        },
+        "color": {
+          "type": "string",
+          "enum": [
+            "brand",
+            "ok",
+            "warn",
+            "danger",
+            "info",
+            "grey",
+            "live",
+            "link",
+            "accent",
+            "good",
+            "warning",
+            "attention",
+            "light",
+            "standard",
+            "dark",
+            "black"
+          ],
+          "description": "Colour name: a design token (brand, ok, warn, danger, info, grey, live, link). The Adaptive Cards names (accent, good, warning, attention, light, standard, dark, black) still work."
+        },
+        "disableWhen": {
+          "$ref": "#/definitions/attribute.disableWhen"
+        },
+        "id": {
+          "$ref": "#/definitions/attribute.id"
+        },
+        "input": {
+          "type": "object",
+          "description": "Input passed to the state machine. Values starting $. read card data."
+        },
+        "ctxPaths": {
+          "type": "object",
+          "description": "Makes this a lookup (needs `id`): where the state machine returns the results and the total. Results go to `data.<id>.results`, the total to `data.<id>.summary.totalHits`.",
+          "properties": {
+            "results": {
+              "type": "string",
+              "description": "Path to the results in the state machine output."
+            },
+            "totalHits": {
+              "type": "string",
+              "description": "Path to the total number of results. Without it, the number of results."
+            }
+          },
+          "required": [
+            "results"
+          ]
+        },
+        "resultsPerPage": {
+          "type": "integer",
+          "description": "Lookups: results per page. The state machine gets `page`, `offset` and `limit` in its input."
+        },
+        "sendLocation": {
+          "type": "boolean",
+          "default": false,
+          "description": "Lookups: sends the user's location as `$GEOLOCATION` (`{ lat, lng }`, or null)."
+        },
+        "validateInputs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Ids of the inputs to check before running. Only these are checked, not the whole card."
+        },
+        "searchAsYouType": {
+          "type": "boolean",
+          "default": false,
+          "description": "Lookups: searches a moment after the search fields stop changing, as well as on the button."
+        },
+        "debounce": {
+          "type": "integer",
+          "default": 500,
+          "description": "Lookups with searchAsYouType: milliseconds to wait after the last change."
+        },
+        "showClear": {
+          "type": "boolean",
+          "default": false,
+          "description": "Lookups: shows a Clear button that puts the search fields back to their defaults and clears the results."
+        },
+        "clearTitle": {
+          "type": "string",
+          "default": "Clear",
+          "description": "Lookups: label for the Clear button."
+        },
+        "showWhen": {
+          "$ref": "#/definitions/attribute.showWhen"
+        },
+        "stateMachineName": {
+          "type": "string",
+          "description": "State machine to start."
+        },
+        "style": {
+          "$ref": "#/definitions/ButtonStyle"
+        },
+        "title": {
+          "$ref": "#/definitions/attribute.title"
+        },
+        "icon": {
+          "$ref": "#/definitions/attribute.icon"
+        },
+        "tooltip": {
+          "$ref": "#/definitions/attribute.tooltip"
+        }
+      },
+      "required": [
+        "type",
+        "stateMachineName"
+      ],
+      "dependencies": {
+        "ctxPaths": [
+          "id"
+        ],
+        "resultsPerPage": [
+          "ctxPaths"
+        ],
+        "searchAsYouType": [
+          "ctxPaths"
+        ],
+        "showClear": [
+          "ctxPaths"
+        ]
+      }
+    },
     "Action.ApiLookup": {
       "additionalProperties": true,
       "type": "object",
-      "description": "Runs a state machine and puts its result in the card data, without leaving the card.",
+      "description": "Runs a state machine and puts its result in the card data, without leaving the card. Renamed Action.Execute. Removed in sc-35263: kept only until a cardscript-to-quasar without it is released, then deleted.",
       "properties": {
         "type": {
           "type": "string",
