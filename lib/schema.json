@@ -1586,6 +1586,11 @@
           "description": "Allow multiple choices to be selected.",
           "default": false
         },
+        "selectionCount": {
+          "type": "boolean",
+          "description": "compact multi-select: show how many choices are selected, under the field.",
+          "default": true
+        },
         "style": {
           "$ref": "#/definitions/ChoiceInputStyle"
         },
@@ -2890,6 +2895,11 @@
           ],
           "description": "Where a clicked marker's details show: `popup` next to the marker, or `panel` over the left of the map (the map moves so the marker stays in view, and hovering a marker shows a tooltip).",
           "default": "popup"
+        },
+        "markerPanelLabel": {
+          "type": "boolean",
+          "description": "markerDetails `panel`: show the marker's label beside the selected pin while the panel shows its details.",
+          "default": true
         },
         "selectedMarkerColor": {
           "type": "string",
@@ -4658,6 +4668,11 @@
           ],
           "description": "Where a clicked marker's details show: `popup` next to the marker, or `panel` over the left of the map (the map moves so the marker stays in view, and hovering a marker shows a tooltip).",
           "default": "popup"
+        },
+        "markerPanelLabel": {
+          "type": "boolean",
+          "description": "markerDetails `panel`: show the marker's label beside the selected pin while the panel shows its details.",
+          "default": true
         },
         "markerOutlineColor": {
           "type": "string",
