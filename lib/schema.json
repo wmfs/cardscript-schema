@@ -2640,6 +2640,11 @@
               "default": "No location",
               "description": "Tag on an item that has no marker."
             },
+            "selectHint": {
+              "type": "string",
+              "default": "Select to show on map",
+              "description": "What selecting an item does, read out by screen readers."
+            },
             "markerIdPath": {
               "type": "string",
               "default": "item.markerId",
@@ -2699,7 +2704,7 @@
             "media"
           ],
           "default": "list",
-          "description": "list, card for one card per item, or media for one full-width card per item with the image on the left, the stamp on the right and a row of tags (e.g. incidents)."
+          "description": "list, card for one card per item, or media for one full-width card per item with the image on the left, the stamp on the right and a row of tags (e.g. places or events with a location)."
         },
         "removableRows": {
           "type": "boolean",
