@@ -1,3 +1,9 @@
+## [1.57.0](https://github.com/wmfs/cardscript-schema/compare/v1.56.0...v1.57.0) (2026-12-22)
+
+### New Feature(s) :rocket:
+
+* [sc-35263] Retire Input.ApiLookup: move cards to independent inputs and Action.ApiLookup ([#374](https://github.com/wmfs/cardscript-schema/issues/374)) ([ae81971](https://github.com/wmfs/cardscript-schema/commit/ae81971bdc9fb2b222e49b17fb74b9004970a565))
+
 ## [1.56.0](https://github.com/wmfs/cardscript-schema/compare/v1.55.0...v1.56.0) (2026-12-21)
 
 ### New Feature(s) :rocket:
