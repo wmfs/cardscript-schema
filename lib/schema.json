@@ -2596,7 +2596,7 @@
               "items": {
                 "type": "string"
               },
-              "description": "Template to render for the stamp of the list item. An array for several lines (media: the first line is bold)."
+              "description": "Template to render for the stamp of the list item. An array for several lines (media: one quiet line top right, under the sublabels on a phone)."
             },
             "tags": {
               "type": "array",
@@ -3011,6 +3011,15 @@
         "showMarkerLabels": {
           "type": "boolean",
           "description": "List marker labels below the map."
+        },
+        "mapStyleSwitch": {
+          "type": "string",
+          "enum": [
+            "below",
+            "overlay"
+          ],
+          "default": "below",
+          "description": "Where the Streets / Satellite / 3D switch goes: below the map, or over its top left."
         }
       },
       "required": [
@@ -4696,6 +4705,15 @@
           "type": "number",
           "description": "Starting zoom.",
           "default": 16
+        },
+        "mapStyleSwitch": {
+          "type": "string",
+          "enum": [
+            "below",
+            "overlay"
+          ],
+          "default": "below",
+          "description": "Where the Streets / Satellite / 3D switch goes: below the map, or over its top left."
         }
       },
       "required": [
