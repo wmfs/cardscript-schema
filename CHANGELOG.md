@@ -1,3 +1,9 @@
+## [1.58.0](https://github.com/wmfs/cardscript-schema/compare/v1.57.0...v1.58.0) (2026-12-22)
+
+### New Feature(s) :rocket:
+
+* [sc-35263] Remove the Input.ApiLookup and Action.ApiLookup definitions ([#375](https://github.com/wmfs/cardscript-schema/issues/375)) ([e57687e](https://github.com/wmfs/cardscript-schema/commit/e57687ed0826a1f6c0a1cbc67100311358c3fee8))
+
 ## [1.57.0](https://github.com/wmfs/cardscript-schema/compare/v1.56.0...v1.57.0) (2026-12-22)
 
 ### New Feature(s) :rocket:
