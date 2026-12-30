@@ -84,7 +84,7 @@ describe('Shared attribute definitions', () => {
   })
 
   it('text inputs take a width (sc-34877)', () => {
-    for (const type of ['Input.Text', 'Input.Email', 'Input.Name', 'Input.TelephoneNumber', 'Input.Number']) {
+    for (const type of ['Input.Text', 'Input.Number']) {
       expect(schema.definitions[type].properties.width, type).to.eql({ $ref: '#/definitions/attribute.width' })
     }
     const ok = validator(card([{ type: 'Input.Text', id: 'postcode', width: 'postcode' }]))
@@ -103,8 +103,14 @@ describe('Shared attribute definitions', () => {
     expect(errorsOf(ok)).to.eql([])
   })
 
+  it('Input.Email, Input.Name and Input.TelephoneNumber are gone: use Input.Text (sc-34883)', () => {
+    for (const type of ['Input.Email', 'Input.Name', 'Input.TelephoneNumber']) {
+      expect(schema.definitions[type], type).to.equal(undefined)
+    }
+  })
+
   it('inputs take a tag beside their label, made from the Tag attributes (sc-35359)', () => {
-    for (const type of ['Input.Text', 'Input.Email', 'Input.Name', 'Input.TelephoneNumber', 'Input.Number',
+    for (const type of ['Input.Text', 'Input.Number',
       'Input.Time', 'Input.Date', 'Input.DateTime', 'Input.ChoiceSet']) {
       expect(schema.definitions[type].properties.tag, type).to.eql({ $ref: '#/definitions/attribute.tag' })
     }
