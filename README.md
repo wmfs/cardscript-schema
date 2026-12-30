@@ -52,6 +52,7 @@ These attributes are defined once and used by every component that supports them
 
 - `id`, `title`, `subtitle`, `icon`, `tooltip`
 - `showWhen`, `disableWhen` (expressions)
+- `showUnder` (inputs: the choice of an earlier `Input.ChoiceSet` to show under)
 - `validation`, `onChangeResetDataPaths`, `onSelectionEndpoint`
 
 - Each one is `definitions["attribute.<name>"]`; components reference it with `{ "$ref": "#/definitions/attribute.<name>" }`

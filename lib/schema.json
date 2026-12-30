@@ -1526,13 +1526,56 @@
           "type": "string",
           "description": "Text to display."
         },
-        "icon": {
-          "type": "string",
-          "description": "Name of an icon to display for the choice."
-        },
         "value": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null"
+          ],
+          "description": "The value saved when this choice is selected. Multi-select saves a list of values."
+        },
+        "subtitle": {
+          "type": [
+            "string",
+            "array"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "Hint text under the choice. Takes a list, one line each. Radios and checkboxes only, not dropdowns."
+        },
+        "tooltip": {
+          "$ref": "#/definitions/attribute.tooltip"
+        },
+        "color": {
           "type": "string",
-          "description": "The raw value for the choice. **NOTE:** do not use a `,` in the value, since a `ChoiceSet` with `isMultiSelect` set to `true` returns a comma-delimited string of choice values."
+          "enum": [
+            "brand",
+            "ok",
+            "warn",
+            "danger",
+            "info",
+            "grey",
+            "live",
+            "link",
+            "accent",
+            "good",
+            "warning",
+            "attention",
+            "light",
+            "standard",
+            "dark",
+            "black"
+          ],
+          "description": "Colour of the radio or checkbox when selected. Brand blue when not set."
+        },
+        "showWhen": {
+          "$ref": "#/definitions/attribute.showWhen"
+        },
+        "divider": {
+          "type": "string",
+          "description": "Text on its own line above the choice, for example `or`. Radios and checkboxes only."
         }
       },
       "required": [
@@ -1572,15 +1615,21 @@
           "$ref": "#/definitions/ChoiceInputStyle"
         },
         "type": {
-          "description": "Must be `\"Input.ChoiceInput\"`.",
+          "description": "Must be `\"Input.ChoiceSet\"`.",
           "enum": [
             "Input.ChoiceSet"
           ],
           "type": "string"
         },
         "value": {
-          "type": "string",
-          "description": "The initial choice (or set of choices) that should be selected. For multi-select, specify a comma-separated string of values."
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null",
+            "array"
+          ],
+          "description": "The choice selected at the start. For multi-select, a list of values or a comma-separated string."
         },
         "title": {
           "$ref": "#/definitions/attribute.title"
@@ -1599,6 +1648,9 @@
         },
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
+        },
+        "showUnder": {
+          "$ref": "#/definitions/attribute.showUnder"
         },
         "validation": {
           "$ref": "#/definitions/attribute.validation"
@@ -1623,17 +1675,62 @@
         },
         "hideSelectAllPrompt": {
           "type": "boolean",
-          "description": "Hide the 'Select all' option."
+          "description": "Hide the \"Select all that apply.\" hint on a multi-select."
         },
         "keepSelectedColor": {
           "type": "boolean",
           "description": "Keep the choice colour when selected."
+        },
+        "noneOption": {
+          "description": "Adds a \"None of these\" option to the end of a multi-select. Selecting it clears the other choices, and selecting another choice clears it. `true` for the default text, or an object to change it.",
+          "default": false,
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "description": "Text of the option.",
+                  "default": "None of these"
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "number",
+                    "boolean"
+                  ],
+                  "description": "The value saved, in a list, when it's selected.",
+                  "default": "NONE"
+                },
+                "divider": {
+                  "type": "string",
+                  "description": "Text above the option. Checkboxes only. Empty for none.",
+                  "default": "or"
+                }
+              }
+            }
+          ]
         }
       },
       "required": [
         "type",
-        "id",
-        "choices"
+        "id"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "choices"
+          ]
+        },
+        {
+          "required": [
+            "choicesPath"
+          ]
+        }
       ]
     },
     "Input.Date": {
@@ -1689,6 +1786,9 @@
         },
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
+        },
+        "showUnder": {
+          "$ref": "#/definitions/attribute.showUnder"
         },
         "validation": {
           "$ref": "#/definitions/attribute.validation"
@@ -1754,6 +1854,9 @@
         },
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
+        },
+        "showUnder": {
+          "$ref": "#/definitions/attribute.showUnder"
         },
         "validation": {
           "$ref": "#/definitions/attribute.validation"
@@ -1825,6 +1928,9 @@
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
         },
+        "showUnder": {
+          "$ref": "#/definitions/attribute.showUnder"
+        },
         "validation": {
           "$ref": "#/definitions/attribute.validation"
         },
@@ -1894,6 +2000,9 @@
         },
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
+        },
+        "showUnder": {
+          "$ref": "#/definitions/attribute.showUnder"
         },
         "validation": {
           "$ref": "#/definitions/attribute.validation"
@@ -1973,6 +2082,9 @@
         },
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
+        },
+        "showUnder": {
+          "$ref": "#/definitions/attribute.showUnder"
         },
         "validation": {
           "$ref": "#/definitions/attribute.validation"
@@ -2063,6 +2175,9 @@
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
         },
+        "showUnder": {
+          "$ref": "#/definitions/attribute.showUnder"
+        },
         "validation": {
           "$ref": "#/definitions/attribute.validation"
         },
@@ -2130,6 +2245,9 @@
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
         },
+        "showUnder": {
+          "$ref": "#/definitions/attribute.showUnder"
+        },
         "validation": {
           "$ref": "#/definitions/attribute.validation"
         },
@@ -2196,6 +2314,9 @@
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
         },
+        "showUnder": {
+          "$ref": "#/definitions/attribute.showUnder"
+        },
         "validation": {
           "$ref": "#/definitions/attribute.validation"
         }
@@ -2250,6 +2371,9 @@
         },
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
+        },
+        "showUnder": {
+          "$ref": "#/definitions/attribute.showUnder"
         },
         "validation": {
           "$ref": "#/definitions/attribute.validation"
@@ -2346,6 +2470,9 @@
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
         },
+        "showUnder": {
+          "$ref": "#/definitions/attribute.showUnder"
+        },
         "validation": {
           "$ref": "#/definitions/attribute.validation"
         },
@@ -2411,6 +2538,9 @@
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
         },
+        "showUnder": {
+          "$ref": "#/definitions/attribute.showUnder"
+        },
         "validation": {
           "$ref": "#/definitions/attribute.validation"
         }
@@ -2453,6 +2583,9 @@
         },
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
+        },
+        "showUnder": {
+          "$ref": "#/definitions/attribute.showUnder"
         },
         "validation": {
           "$ref": "#/definitions/attribute.validation"
@@ -3806,6 +3939,29 @@
       "type": "string",
       "description": "Expression; the element shows only when it's true, for example data.count > 0."
     },
+    "attribute.showUnder": {
+      "type": "object",
+      "description": "Shows this input under a choice of an Input.ChoiceSet before it in the same list of elements, while that choice is selected: under the radio or checkbox, or below a dropdown. Add `showWhen` only if there's another condition: both must be true.",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/attribute.id"
+        },
+        "value": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null"
+          ],
+          "description": "The `value` of the choice to show under."
+        }
+      },
+      "required": [
+        "id",
+        "value"
+      ]
+    },
     "attribute.disableWhen": {
       "type": "string",
       "description": "Expression; the button is disabled while it's true, for example !data.agreed."
@@ -3999,6 +4155,9 @@
         },
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
+        },
+        "showUnder": {
+          "$ref": "#/definitions/attribute.showUnder"
         },
         "disableWhen": {
           "$ref": "#/definitions/attribute.disableWhen"
@@ -4474,6 +4633,9 @@
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
         },
+        "showUnder": {
+          "$ref": "#/definitions/attribute.showUnder"
+        },
         "spacing": {
           "$ref": "#/definitions/SpacingStyle"
         },
@@ -4642,6 +4804,9 @@
         },
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
+        },
+        "showUnder": {
+          "$ref": "#/definitions/attribute.showUnder"
         },
         "validation": {
           "$ref": "#/definitions/attribute.validation"

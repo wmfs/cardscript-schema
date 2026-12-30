@@ -5,6 +5,7 @@ const validator = require('./../lib/').validateForm
 const { schema } = require('./../lib/')
 const chai = require('chai')
 const expect = chai.expect
+const { validate } = require('jsonschema')
 
 const SHARED = ['showWhen', 'disableWhen', 'validation', 'tooltip', 'title', 'subtitle', 'icon', 'id',
   'onChangeResetDataPaths', 'onSelectionEndpoint']
@@ -13,6 +14,10 @@ const card = (body, actions) => ({ type: 'AdaptiveCard', version: '1.0', body, a
 const errorsOf = result => result.errors
   .map(e => `${e.property} ${e.message}`)
   .filter(e => !/allOf|is not any of/.test(e))
+
+// Against the element's own definition: a card only checks the shared attributes
+const elementErrors = element =>
+  validate(element, { $ref: `#/definitions/${element.type}`, definitions: schema.definitions }).errors.length
 
 describe('Shared attribute definitions', () => {
   it('defines each shared attribute once, with a type and description', () => {
@@ -25,8 +30,8 @@ describe('Shared attribute definitions', () => {
   })
 
   it('components reference the shared definitions rather than their own', () => {
-    // Fact.title and Input.Choice title/icon label a row or option, not a component
-    const OWN = ['Fact.title', 'Input.Choice.title', 'Input.Choice.icon']
+    // Fact.title and Input.Choice title/subtitle label a row or option, not a component
+    const OWN = ['Fact.title', 'Input.Choice.title', 'Input.Choice.subtitle']
     for (const [name, d] of Object.entries(schema.definitions)) {
       for (const a of SHARED) {
         const p = d.properties && d.properties[a]
@@ -119,6 +124,44 @@ describe('Shared attribute definitions', () => {
       'instance.body[0].tag.color is not one of enum values: brand,ok,warn,danger,info,grey,live,link,accent,good,warning,attention,light,standard,dark,black',
       'instance.body[0].tag is not allowed to have the additional property "spacing"'
     ])
+  })
+
+  it('a choice takes a hint, tooltip, colour, showWhen and divider, and true or false values (sc-34906)', () => {
+    const ok = validator(card([{
+      type: 'Input.ChoiceSet',
+      id: 'contact',
+      choices: [
+        { title: 'Yes', value: true, subtitle: 'We reply in 2 days', tooltip: 'By email', color: 'ok', showWhen: 'data.a' },
+        { title: 'No', value: false, divider: 'or', subtitle: ['One', 'Two'] },
+        { title: 'Unknown', value: null }
+      ]
+    }]))
+    expect(errorsOf(ok)).to.eql([])
+    expect(elementErrors({ type: 'Input.ChoiceSet', id: 'a', choices: [{ title: 'No', value: false, subtitle: ['One', 'Two'] }] })).to.equal(0)
+    expect(elementErrors({ type: 'Input.ChoiceSet', id: 'a', choices: [{ title: 'No', value: false, color: 'pink' }] })).to.be.above(0)
+  })
+
+  it('a ChoiceSet needs choices or choicesPath (sc-34906)', () => {
+    const set = rest => elementErrors({ type: 'Input.ChoiceSet', id: 'a', ...rest })
+    expect(set({ choices: [] })).to.equal(0)
+    expect(set({ choicesPath: 'data.options' })).to.equal(0)
+    expect(set({})).to.be.above(0)
+  })
+
+  it('noneOption is on or off, or its own text and value (sc-34906)', () => {
+    const set = noneOption => elementErrors({ type: 'Input.ChoiceSet', id: 'a', isMultiSelect: true, choices: [], noneOption })
+    for (const good of [true, false, {}, { title: 'N/A', value: 'NA', divider: '' }]) expect(set(good), JSON.stringify(good)).to.equal(0)
+    for (const bad of ['yes', { text: 'N/A' }]) expect(set(bad), JSON.stringify(bad)).to.be.above(0)
+  })
+
+  it('every input can show under a choice (sc-34906)', () => {
+    for (const [type, d] of Object.entries(schema.definitions)) {
+      if (!type.startsWith('Input.') || type === 'Input.Choice') continue
+      expect(d.properties.showUnder, type).to.eql({ $ref: '#/definitions/attribute.showUnder' })
+    }
+    const input = showUnder => validator(card([{ type: 'Input.Text', id: 'other', showUnder }]))
+    expect(errorsOf(input({ id: 'a', value: 'OTHER' }))).to.eql([])
+    expect(errorsOf(input({ id: 'a' }))).to.eql(['instance.body[0].showUnder requires property "value"'])
   })
 
   it('a TagGroup holds several tags with the input tag attributes (sc-34765)', () => {
