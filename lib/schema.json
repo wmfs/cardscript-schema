@@ -1072,6 +1072,9 @@
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
         },
+        "keepWhenHidden": {
+          "$ref": "#/definitions/attribute.keepWhenHidden"
+        },
         "tags": {
           "type": "array",
           "description": "Tags shown beside the title. Each takes the same attributes as a Tag, apart from `type` and `spacing`.",
@@ -1124,6 +1127,9 @@
         },
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
+        },
+        "keepWhenHidden": {
+          "$ref": "#/definitions/attribute.keepWhenHidden"
         }
       },
       "required": [
@@ -1156,6 +1162,9 @@
         },
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
+        },
+        "keepWhenHidden": {
+          "$ref": "#/definitions/attribute.keepWhenHidden"
         }
       },
       "required": [
@@ -1216,6 +1225,9 @@
         },
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
+        },
+        "keepWhenHidden": {
+          "$ref": "#/definitions/attribute.keepWhenHidden"
         },
         "background": {
           "type": "string",
@@ -1643,6 +1655,9 @@
         "showUnder": {
           "$ref": "#/definitions/attribute.showUnder"
         },
+        "keepWhenHidden": {
+          "$ref": "#/definitions/attribute.keepWhenHidden"
+        },
         "validation": {
           "$ref": "#/definitions/attribute.validation"
         },
@@ -1781,6 +1796,9 @@
         "showUnder": {
           "$ref": "#/definitions/attribute.showUnder"
         },
+        "keepWhenHidden": {
+          "$ref": "#/definitions/attribute.keepWhenHidden"
+        },
         "validation": {
           "$ref": "#/definitions/attribute.validation"
         },
@@ -1849,6 +1867,9 @@
         "showUnder": {
           "$ref": "#/definitions/attribute.showUnder"
         },
+        "keepWhenHidden": {
+          "$ref": "#/definitions/attribute.keepWhenHidden"
+        },
         "validation": {
           "$ref": "#/definitions/attribute.validation"
         },
@@ -1915,6 +1936,9 @@
         },
         "showUnder": {
           "$ref": "#/definitions/attribute.showUnder"
+        },
+        "keepWhenHidden": {
+          "$ref": "#/definitions/attribute.keepWhenHidden"
         },
         "validation": {
           "$ref": "#/definitions/attribute.validation"
@@ -2014,6 +2038,9 @@
         "showUnder": {
           "$ref": "#/definitions/attribute.showUnder"
         },
+        "keepWhenHidden": {
+          "$ref": "#/definitions/attribute.keepWhenHidden"
+        },
         "validation": {
           "$ref": "#/definitions/attribute.validation"
         },
@@ -2084,6 +2111,9 @@
         "showUnder": {
           "$ref": "#/definitions/attribute.showUnder"
         },
+        "keepWhenHidden": {
+          "$ref": "#/definitions/attribute.keepWhenHidden"
+        },
         "validation": {
           "$ref": "#/definitions/attribute.validation"
         },
@@ -2152,6 +2182,9 @@
         },
         "showUnder": {
           "$ref": "#/definitions/attribute.showUnder"
+        },
+        "keepWhenHidden": {
+          "$ref": "#/definitions/attribute.keepWhenHidden"
         },
         "validation": {
           "$ref": "#/definitions/attribute.validation"
@@ -2237,6 +2270,9 @@
         "showUnder": {
           "$ref": "#/definitions/attribute.showUnder"
         },
+        "keepWhenHidden": {
+          "$ref": "#/definitions/attribute.keepWhenHidden"
+        },
         "validation": {
           "$ref": "#/definitions/attribute.validation"
         },
@@ -2305,6 +2341,9 @@
         "showUnder": {
           "$ref": "#/definitions/attribute.showUnder"
         },
+        "keepWhenHidden": {
+          "$ref": "#/definitions/attribute.keepWhenHidden"
+        },
         "validation": {
           "$ref": "#/definitions/attribute.validation"
         }
@@ -2350,6 +2389,9 @@
         },
         "showUnder": {
           "$ref": "#/definitions/attribute.showUnder"
+        },
+        "keepWhenHidden": {
+          "$ref": "#/definitions/attribute.keepWhenHidden"
         },
         "validation": {
           "$ref": "#/definitions/attribute.validation"
@@ -3260,6 +3302,9 @@
         },
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
+        },
+        "keepWhenHidden": {
+          "$ref": "#/definitions/attribute.keepWhenHidden"
         }
       },
       "required": [
@@ -3296,6 +3341,9 @@
         },
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
+        },
+        "keepWhenHidden": {
+          "$ref": "#/definitions/attribute.keepWhenHidden"
         },
         "alignment": {
           "type": "string",
@@ -3702,6 +3750,10 @@
       "type": "string",
       "description": "Expression; the element shows only when it's true, for example data.count > 0."
     },
+    "attribute.keepWhenHidden": {
+      "type": "boolean",
+      "description": "Keeps the answer when the input is hidden. Without it, an answer the user hides goes back to its default on submit. On a container, it keeps the answers that were showing in it when the container is hidden."
+    },
     "attribute.showUnder": {
       "type": "object",
       "description": "Shows this input under a choice of an Input.ChoiceSet before it in the same list of elements, while that choice is selected: under the radio or checkbox, or below a dropdown. Add `showWhen` only if there's another condition: both must be true.",
@@ -3921,6 +3973,9 @@
         },
         "showUnder": {
           "$ref": "#/definitions/attribute.showUnder"
+        },
+        "keepWhenHidden": {
+          "$ref": "#/definitions/attribute.keepWhenHidden"
         },
         "disableWhen": {
           "$ref": "#/definitions/attribute.disableWhen"
@@ -4399,6 +4454,9 @@
         "showUnder": {
           "$ref": "#/definitions/attribute.showUnder"
         },
+        "keepWhenHidden": {
+          "$ref": "#/definitions/attribute.keepWhenHidden"
+        },
         "spacing": {
           "$ref": "#/definitions/SpacingStyle"
         },
@@ -4570,6 +4628,9 @@
         },
         "showUnder": {
           "$ref": "#/definitions/attribute.showUnder"
+        },
+        "keepWhenHidden": {
+          "$ref": "#/definitions/attribute.keepWhenHidden"
         },
         "validation": {
           "$ref": "#/definitions/attribute.validation"
