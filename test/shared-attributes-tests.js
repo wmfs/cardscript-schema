@@ -92,6 +92,17 @@ describe('Shared attribute definitions', () => {
     expect(schema.definitions['attribute.width'].enum).to.eql(['postcode', '10', '20', 'full'])
   })
 
+  it('Input.Text takes a style and autocomplete (sc-34883)', () => {
+    expect(schema.definitions['Input.Text'].properties.style).to.eql({ $ref: '#/definitions/TextInputStyle' })
+    expect(schema.definitions.TextInputStyle.enum).to.eql(['text', 'tel', 'email'])
+
+    const ok = validator(card([
+      { type: 'Input.Text', id: 'email', style: 'email', autocomplete: 'email' },
+      { type: 'Input.Text', id: 'phone', style: 'tel', autocomplete: 'tel', maxLength: 20 }
+    ]))
+    expect(errorsOf(ok)).to.eql([])
+  })
+
   it('inputs take a tag beside their label, made from the Tag attributes (sc-35359)', () => {
     for (const type of ['Input.Text', 'Input.Email', 'Input.Name', 'Input.TelephoneNumber', 'Input.Number',
       'Input.Time', 'Input.Date', 'Input.DateTime', 'Input.ChoiceSet']) {
