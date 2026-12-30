@@ -6,7 +6,7 @@ const { Validator } = require('jsonschema')
 const schema = require('../lib/schema.json')
 
 describe('Action.Execute schema', () => {
-  const actionSchema = { definitions: schema.definitions, $ref: '#/definitions/Action.Execute' }
+  const actionSchema = { id: schema.id, definitions: schema.definitions, $ref: '#/definitions/Action.Execute' }
   const valid = action => new Validator().validate(action, actionSchema).valid
 
   it('needs stateMachineName', () => {
@@ -22,7 +22,7 @@ describe('Action.Execute schema', () => {
 })
 
 describe('List and Table with lookup', () => {
-  const validAs = type => element => new Validator().validate(element, { definitions: schema.definitions, $ref: `#/definitions/${type}` }).valid
+  const validAs = type => element => new Validator().validate(element, { id: schema.id, definitions: schema.definitions, $ref: `#/definitions/${type}` }).valid
 
   it('need arrayPath or lookup', () => {
     expect(validAs('List')({ type: 'List', id: 'a', lookup: 'people' })).to.equal(true)
