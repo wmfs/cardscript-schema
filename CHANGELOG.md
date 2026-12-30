@@ -1,3 +1,19 @@
+## [1.59.0](https://github.com/wmfs/cardscript-schema/compare/v1.58.0...v1.59.0) (2026-12-30)
+
+### New Feature(s) :rocket:
+
+* [sc-34906] Add showUnder, noneOption and choice hints to Input.ChoiceSet ([#377](https://github.com/wmfs/cardscript-schema/issues/377)) ([261ecd2](https://github.com/wmfs/cardscript-schema/commit/261ecd2d319a6d469429d98710424425daa33bb1))
+
+### Bug Fix(es) :bug:
+
+* [sc-34906] Give test schemas an id, for jsonschema 1.5.0 on Node 24 ([#378](https://github.com/wmfs/cardscript-schema/issues/378)) ([e6a2a24](https://github.com/wmfs/cardscript-schema/commit/e6a2a24ccab39ca306721e2bd05d594da91e91a3))
+
+### Build system dependencies :hammer:
+
+* **deps-dev:** update dependency @wmfs/cardscript-examples to v1.27.0 ([#370](https://github.com/wmfs/cardscript-schema/issues/370)) ([73d62cb](https://github.com/wmfs/cardscript-schema/commit/73d62cb5030d630ebe4ddc12b0497a78639d1a99))
+* **deps-dev:** update dependency semantic-release to v26.0.3 ([#376](https://github.com/wmfs/cardscript-schema/issues/376)) ([7a95c56](https://github.com/wmfs/cardscript-schema/commit/7a95c568ed5d88e6599ad69ca92b3451015b32ab))
+* **deps:** update dependency jsonschema to v1.5.0 ([#366](https://github.com/wmfs/cardscript-schema/issues/366)) ([4195283](https://github.com/wmfs/cardscript-schema/commit/419528396ca83e9869eb4be3db9b01bc8a41226d))
+
 ## [1.58.0](https://github.com/wmfs/cardscript-schema/compare/v1.57.0...v1.58.0) (2026-12-22)
 
 ### New Feature(s) :rocket:
