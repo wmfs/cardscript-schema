@@ -1,3 +1,9 @@
+## [1.61.0](https://github.com/wmfs/cardscript-schema/compare/v1.60.0...v1.61.0) (2026-12-30)
+
+### New Feature(s) :rocket:
+
+* [sc-34883] Input.Text, Email, TelephoneNumber and Name: style, autocomplete, character count and schema clean-up ([#380](https://github.com/wmfs/cardscript-schema/issues/380)) ([dfaf8b0](https://github.com/wmfs/cardscript-schema/commit/dfaf8b0866812385c7af91cbcb7c3920d04ffcbd))
+
 ## [1.60.0](https://github.com/wmfs/cardscript-schema/compare/v1.59.0...v1.60.0) (2026-12-30)
 
 ### New Feature(s) :rocket:
