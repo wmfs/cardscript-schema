@@ -59,6 +59,48 @@ These attributes are defined once and used by every component that supports them
 - `definitions.attributes` checks them on every element and action, nested ones included, whatever the element type
 - To add one: add `attribute.<name>`, add it to `definitions.attributes.properties`, and reference it from each component that supports it
 
+## <a name="visibility"></a>Which inputs are showing
+
+`visibility` is the one place that works out whether an input is showing, from `showWhen` (its own and its parents') and `showUnder`. cardscript-to-quasar uses it for the card and its error summary. A host app can use it so a hidden input doesn't block a submit.
+
+```javascript
+const { visibility } = require('@wmfs/cardscript-schema')
+
+visibility.hiddenFields(card.body, data) // ['reasonOther']
+```
+
+- `hiddenFields(body, data, $q)`: ids of the inputs hidden now. A condition that can't be worked out counts as showing. `$q` is only needed if a `showWhen` uses it
+- `shownWhen(body)`: `{ id: [conditions] }`, all of which must be true. Inputs that always show are left out
+- The same id more than once: it shows while any of them does
+- Inputs in a card list use the list's own data for `showUnder`
+- `followUps(body)`, `showWhenOf(element, dataPath)` and `cardListDataPath(id)`: for building the card
+
+### Clearing hidden answers
+
+An answer the user hides, e.g. "Other: please specify" after "Other" is unticked, shouldn't be submitted. A host app clears them like this:
+
+```javascript
+let start = visibility.trackHidden(body, data)                         // when the card opens
+start = visibility.trackHidden(body, data, { start })                  // each time the data changes
+start = visibility.trackHidden(body, data, { start, before })          // after the host changes the data itself
+const output = visibility.clearHidden(body, data, { start, defaults }) // on submit, once the card is valid
+```
+
+- A hidden answer goes back to its default (from cardscript-extract-defaults, otherwise `null`) if it has been showing since the card opened, or has changed
+- One that has been hidden all along and hasn't changed is left alone: the card may have loaded it for something else to use
+- Clearing one answer can hide another, so it carries on until nothing more is hidden
+- It covers inputs, with what they keep beside their answer (e.g. an address picker's fields), selections in a `List`, and lookups. It doesn't cover inputs in a card list, or the position from an `Input.Map`
+- A condition that fails counts as showing, so its answer is kept. Allow for a cleared answer being `null`: `(data.reasons || []).includes('OTHER')`
+- `$q` isn't used, so an answer isn't cleared because the screen size changed
+- `start` is plain data. Save it with a draft, so reopening the draft doesn't lose track
+- `clearHidden` returns a copy of the data
+
+To keep an answer when it's hidden, set `keepWhenHidden` on the input. On a container, it keeps the answers that were showing in it when the container is hidden:
+
+```json
+{ "type": "Input.Text", "id": "reason", "showWhen": "data.status === 'OPEN'", "keepWhenHidden": true }
+```
+
 ## <a name="action-buttons"></a>Action buttons
 
 Every action that shows a button (`Action.Submit`, `Action.Cancel`, `Action.PushCard` and the rest) takes the same `style`, `icon` and `tooltip` (`definitions.ButtonStyle`).

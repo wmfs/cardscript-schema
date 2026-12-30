@@ -143,6 +143,18 @@ describe('Shared attribute definitions', () => {
     ])
   })
 
+  it('every input and container can keep its answers when hidden (sc-35471)', () => {
+    const inputs = Object.keys(schema.definitions).filter(type => type.startsWith('Input.') && type !== 'Input.Choice')
+    for (const type of [...inputs, 'Container', 'Column', 'ColumnSet', 'Tab', 'TabSet', 'Collapsible']) {
+      expect(schema.definitions[type].properties.keepWhenHidden, type).to.eql({ $ref: '#/definitions/attribute.keepWhenHidden' })
+    }
+
+    const ok = validator(card([{ type: 'Container', keepWhenHidden: true, items: [{ type: 'Input.Text', id: 'a', keepWhenHidden: true }] }]))
+    expect(errorsOf(ok)).to.eql([])
+    const bad = validator(card([{ type: 'Input.Text', id: 'a', keepWhenHidden: 'yes' }]))
+    expect(errorsOf(bad)).to.include('instance.body[0].keepWhenHidden is not of a type(s) boolean')
+  })
+
   it('a choice takes a hint, tooltip, colour, showWhen and divider, and true or false values (sc-34906)', () => {
     const ok = validator(card([{
       type: 'Input.ChoiceSet',
