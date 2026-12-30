@@ -1,3 +1,67 @@
+## [1.59.0](https://github.com/wmfs/cardscript-schema/compare/v1.58.0...v1.59.0) (2026-12-30)
+
+### New Feature(s) :rocket:
+
+* [sc-34906] Add showUnder, noneOption and choice hints to Input.ChoiceSet ([#377](https://github.com/wmfs/cardscript-schema/issues/377)) ([261ecd2](https://github.com/wmfs/cardscript-schema/commit/261ecd2d319a6d469429d98710424425daa33bb1))
+
+### Bug Fix(es) :bug:
+
+* [sc-34906] Give test schemas an id, for jsonschema 1.5.0 on Node 24 ([#378](https://github.com/wmfs/cardscript-schema/issues/378)) ([e6a2a24](https://github.com/wmfs/cardscript-schema/commit/e6a2a24ccab39ca306721e2bd05d594da91e91a3))
+
+### Build system dependencies :hammer:
+
+* **deps-dev:** update dependency @wmfs/cardscript-examples to v1.27.0 ([#370](https://github.com/wmfs/cardscript-schema/issues/370)) ([73d62cb](https://github.com/wmfs/cardscript-schema/commit/73d62cb5030d630ebe4ddc12b0497a78639d1a99))
+* **deps-dev:** update dependency semantic-release to v26.0.3 ([#376](https://github.com/wmfs/cardscript-schema/issues/376)) ([7a95c56](https://github.com/wmfs/cardscript-schema/commit/7a95c568ed5d88e6599ad69ca92b3451015b32ab))
+* **deps:** update dependency jsonschema to v1.5.0 ([#366](https://github.com/wmfs/cardscript-schema/issues/366)) ([4195283](https://github.com/wmfs/cardscript-schema/commit/419528396ca83e9869eb4be3db9b01bc8a41226d))
+
+## [1.58.0](https://github.com/wmfs/cardscript-schema/compare/v1.57.0...v1.58.0) (2026-12-22)
+
+### New Feature(s) :rocket:
+
+* [sc-35263] Remove the Input.ApiLookup and Action.ApiLookup definitions ([#375](https://github.com/wmfs/cardscript-schema/issues/375)) ([e57687e](https://github.com/wmfs/cardscript-schema/commit/e57687ed0826a1f6c0a1cbc67100311358c3fee8))
+
+## [1.57.0](https://github.com/wmfs/cardscript-schema/compare/v1.56.0...v1.57.0) (2026-12-22)
+
+### New Feature(s) :rocket:
+
+* [sc-35263] Retire Input.ApiLookup: move cards to independent inputs and Action.ApiLookup ([#374](https://github.com/wmfs/cardscript-schema/issues/374)) ([ae81971](https://github.com/wmfs/cardscript-schema/commit/ae81971bdc9fb2b222e49b17fb74b9004970a565))
+
+## [1.56.0](https://github.com/wmfs/cardscript-schema/compare/v1.55.0...v1.56.0) (2026-12-21)
+
+### New Feature(s) :rocket:
+
+* [sc-35436] Remove badge and Collapsible badgeColor: use tags ([#373](https://github.com/wmfs/cardscript-schema/issues/373)) ([83d54c6](https://github.com/wmfs/cardscript-schema/commit/83d54c60d884cf1f7ba82475d1399fc371ce2ab0))
+
+## [1.55.0](https://github.com/wmfs/cardscript-schema/compare/v1.54.0...v1.55.0) (2026-12-21)
+
+### New Feature(s) :rocket:
+
+* [sc-35436] Tag: Table flag and Collapsible badge use the Tag builder ([#372](https://github.com/wmfs/cardscript-schema/issues/372)) ([21c72a9](https://github.com/wmfs/cardscript-schema/commit/21c72a9b4a255a9205b9fd49aa2153456f16a90a))
+
+## [1.54.0](https://github.com/wmfs/cardscript-schema/compare/v1.53.0...v1.54.0) (2026-12-21)
+
+### New Feature(s) :rocket:
+
+* [sc-35116] List badge is a list of tags; remove Chip ([#371](https://github.com/wmfs/cardscript-schema/issues/371)) ([5bf0b09](https://github.com/wmfs/cardscript-schema/commit/5bf0b09bd8b0f95c5baf540b15eddad9e3f0058f))
+
+## [1.53.0](https://github.com/wmfs/cardscript-schema/compare/v1.52.0...v1.53.0) (2026-12-21)
+
+### New Feature(s) :rocket:
+
+* [sc-35116] Tag: merge Chip and List/FactSet/MarkupTable badges into one Tag element ([#369](https://github.com/wmfs/cardscript-schema/issues/369)) ([3840f07](https://github.com/wmfs/cardscript-schema/commit/3840f07aa01b899a834e6f35520e79cea101d011))
+
+## [1.52.0](https://github.com/wmfs/cardscript-schema/compare/v1.51.0...v1.52.0) (2026-12-21)
+
+### New Feature(s) :rocket:
+
+* [sc-34765] Chip → Tag and TagGroup, and Icon size and altText ([#367](https://github.com/wmfs/cardscript-schema/issues/367)) ([a6330f0](https://github.com/wmfs/cardscript-schema/commit/a6330f02e7c02ac865ca8b4e244d60e3c9754d8c))
+
+## [1.51.0](https://github.com/wmfs/cardscript-schema/compare/v1.50.0...v1.51.0) (2026-12-21)
+
+### New Feature(s) :rocket:
+
+* [sc-34933] Shared button styles, icons and tooltips for all actions ([#365](https://github.com/wmfs/cardscript-schema/issues/365)) ([4a78f03](https://github.com/wmfs/cardscript-schema/commit/4a78f03a9cb5e9f2e7344fbe526d32749d09f7ea))
+
 ## [1.50.0](https://github.com/wmfs/cardscript-schema/compare/v1.49.0...v1.50.0) (2026-12-18)
 
 ### New Feature(s) :rocket:

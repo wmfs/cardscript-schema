@@ -162,7 +162,7 @@
           "$ref": "#/definitions/Action.CopyToClipboard"
         },
         {
-          "$ref": "#/definitions/Action.ApiLookup"
+          "$ref": "#/definitions/Action.Execute"
         },
         {
           "$ref": "#/definitions/Action.PrintCard"
@@ -186,6 +186,12 @@
         },
         "title": {
           "$ref": "#/definitions/attribute.title"
+        },
+        "icon": {
+          "$ref": "#/definitions/attribute.icon"
+        },
+        "tooltip": {
+          "$ref": "#/definitions/attribute.tooltip"
         },
         "id": {
           "$ref": "#/definitions/attribute.id"
@@ -219,13 +225,7 @@
           "description": "Colour name: a design token (brand, ok, warn, danger, info, grey, live, link). The Adaptive Cards names (accent, good, warning, attention, light, standard, dark, black) still work."
         },
         "style": {
-          "type": "string",
-          "enum": [
-            "positive",
-            "primary",
-            "standard"
-          ],
-          "description": "Visual style."
+          "$ref": "#/definitions/ButtonStyle"
         }
       },
       "required": [
@@ -242,6 +242,12 @@
         },
         "title": {
           "$ref": "#/definitions/attribute.title"
+        },
+        "icon": {
+          "$ref": "#/definitions/attribute.icon"
+        },
+        "tooltip": {
+          "$ref": "#/definitions/attribute.tooltip"
         },
         "url": {
           "type": "string",
@@ -280,13 +286,7 @@
           "description": "Colour name: a design token (brand, ok, warn, danger, info, grey, live, link). The Adaptive Cards names (accent, good, warning, attention, light, standard, dark, black) still work."
         },
         "style": {
-          "type": "string",
-          "enum": [
-            "positive",
-            "primary",
-            "standard"
-          ],
-          "description": "Visual style."
+          "$ref": "#/definitions/ButtonStyle"
         }
       },
       "required": [
@@ -305,6 +305,12 @@
         },
         "title": {
           "$ref": "#/definitions/attribute.title"
+        },
+        "icon": {
+          "$ref": "#/definitions/attribute.icon"
+        },
+        "tooltip": {
+          "$ref": "#/definitions/attribute.tooltip"
         },
         "stateMachineName": {
           "type": "string",
@@ -346,13 +352,7 @@
           "description": "Colour name: a design token (brand, ok, warn, danger, info, grey, live, link). The Adaptive Cards names (accent, good, warning, attention, light, standard, dark, black) still work."
         },
         "style": {
-          "type": "string",
-          "enum": [
-            "positive",
-            "primary",
-            "standard"
-          ],
-          "description": "Visual style."
+          "$ref": "#/definitions/ButtonStyle"
         }
       },
       "required": [
@@ -414,6 +414,12 @@
         "title": {
           "$ref": "#/definitions/attribute.title"
         },
+        "icon": {
+          "$ref": "#/definitions/attribute.icon"
+        },
+        "tooltip": {
+          "$ref": "#/definitions/attribute.tooltip"
+        },
         "stateMachineName": {
           "type": "string",
           "description": "The state machine to launch."
@@ -454,13 +460,7 @@
           "description": "Colour name: a design token (brand, ok, warn, danger, info, grey, live, link). The Adaptive Cards names (accent, good, warning, attention, light, standard, dark, black) still work."
         },
         "style": {
-          "type": "string",
-          "enum": [
-            "positive",
-            "primary",
-            "standard"
-          ],
-          "description": "Visual style."
+          "$ref": "#/definitions/ButtonStyle"
         }
       },
       "required": [
@@ -480,6 +480,12 @@
         },
         "title": {
           "$ref": "#/definitions/attribute.title"
+        },
+        "icon": {
+          "$ref": "#/definitions/attribute.icon"
+        },
+        "tooltip": {
+          "$ref": "#/definitions/attribute.tooltip"
         },
         "data": {
           "type": [
@@ -525,13 +531,7 @@
           "description": "Submit without checking validation."
         },
         "style": {
-          "type": "string",
-          "enum": [
-            "positive",
-            "primary",
-            "standard"
-          ],
-          "description": "Visual style."
+          "$ref": "#/definitions/ButtonStyle"
         }
       },
       "required": [
@@ -570,6 +570,10 @@
             "dropdown"
           ],
           "default": "list"
+        },
+        "horizontalAlignment": {
+          "$ref": "#/definitions/HorizontalAlignment",
+          "description": "Buttons only: left (default), center or right."
         },
         "title": {
           "$ref": "#/definitions/attribute.title"
@@ -758,10 +762,16 @@
                   "$ref": "#/definitions/Input.FileUpload"
                 },
                 {
-                  "$ref": "#/definitions/Input.ApiLookup"
+                  "$ref": "#/definitions/Input.Email"
+                },
+                {
+                  "$ref": "#/definitions/Input.Name"
                 },
                 {
                   "$ref": "#/definitions/Input.Signature"
+                },
+                {
+                  "$ref": "#/definitions/Input.TelephoneNumber"
                 },
                 {
                   "$ref": "#/definitions/Input.DateTime"
@@ -779,7 +789,10 @@
                   "$ref": "#/definitions/Collapsible"
                 },
                 {
-                  "$ref": "#/definitions/Chip"
+                  "$ref": "#/definitions/Tag"
+                },
+                {
+                  "$ref": "#/definitions/TagGroup"
                 },
                 {
                   "$ref": "#/definitions/CardList"
@@ -877,15 +890,18 @@
         },
         "instanceTemplate": {
           "type": "object",
-          "description": "Template for how each record is shown: title, subtitle, icon, avatar and badge.",
+          "description": "Template for how each record is shown: title, subtitle, icon, avatar and tags.",
           "properties": {
             "avatar": {
               "type": "string",
               "description": "Avatar on each row: letter, icon or image."
             },
-            "badge": {
-              "type": "object",
-              "description": "Badge or badges shown on the item."
+            "tags": {
+              "type": "array",
+              "description": "Tags shown on each record. Each takes the same attributes as a Tag, apart from `type` and `spacing`.",
+              "items": {
+                "$ref": "#/definitions/attribute.tag"
+              }
             },
             "disableDelete": {
               "type": "boolean",
@@ -942,25 +958,25 @@
       },
       "type": "object"
     },
-    "Chip": {
+    "Tag": {
       "additionalProperties": true,
       "type": "object",
-      "description": "A chip to display some text.",
+      "description": "A status tag: short text, with an optional icon, on a tint of its colour.",
       "properties": {
         "type": {
           "type": "string",
-          "description": "Must be `\"Chip\"`.",
+          "description": "Must be `\"Tag\"`.",
           "enum": [
-            "Chip"
+            "Tag"
           ]
         },
         "text": {
           "type": "string",
-          "description": "Text to be displayed in chip."
+          "description": "Text to show in the tag."
         },
         "color": {
           "type": "string",
-          "description": "Colour name: a design token (brand, ok, warn, danger, info, grey, live, link). The Adaptive Cards names (accent, good, warning, attention, light, standard, dark, black) still work.",
+          "description": "Colour name: a design token (brand, ok, warn, danger, info, grey, live, link). The Adaptive Cards names (accent, good, warning, attention, light, standard, dark, black) still work. Grey when not set.",
           "enum": [
             "brand",
             "ok",
@@ -983,33 +999,53 @@
         "icon": {
           "$ref": "#/definitions/attribute.icon"
         },
+        "outline": {
+          "type": "boolean",
+          "description": "A border and text in the colour, with no fill, e.g. for a tag on a tinted row. Filled when not set."
+        },
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
-        },
-        "style": {
-          "type": "string",
-          "enum": [
-            "badge"
-          ],
-          "description": "Visual style."
         },
         "spacing": {
           "$ref": "#/definitions/SpacingStyle",
           "description": "Space above and below the tag. When not set, the tag has even space all round."
-        },
-        "topSpacing": {
-          "type": "string",
-          "enum": [
-            "medium",
-            "none",
-            "small"
-          ],
-          "description": "Retired: use spacing."
         }
       },
       "required": [
         "type",
         "text"
+      ]
+    },
+    "TagGroup": {
+      "additionalProperties": true,
+      "type": "object",
+      "description": "Several tags in one row, wrapping onto the next line when there is no room.",
+      "properties": {
+        "type": {
+          "type": "string",
+          "description": "Must be `\"TagGroup\"`.",
+          "enum": [
+            "TagGroup"
+          ]
+        },
+        "tags": {
+          "type": "array",
+          "description": "The tags, in order. Each takes the same attributes as a Tag, apart from `type` and `spacing`.",
+          "items": {
+            "$ref": "#/definitions/attribute.tag"
+          }
+        },
+        "showWhen": {
+          "$ref": "#/definitions/attribute.showWhen"
+        },
+        "spacing": {
+          "$ref": "#/definitions/SpacingStyle",
+          "description": "Space above and below the group."
+        }
+      },
+      "required": [
+        "type",
+        "tags"
       ]
     },
     "ChoiceInputStyle": {
@@ -1045,31 +1081,12 @@
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
         },
-        "badge": {
-          "type": "string",
-          "description": "Text shown in a badge next to the title."
-        },
-        "badgeColor": {
-          "type": "string",
-          "enum": [
-            "brand",
-            "ok",
-            "warn",
-            "danger",
-            "info",
-            "grey",
-            "live",
-            "link",
-            "accent",
-            "good",
-            "warning",
-            "attention",
-            "light",
-            "standard",
-            "dark",
-            "black"
-          ],
-          "description": "Colour name: a design token (brand, ok, warn, danger, info, grey, live, link). The Adaptive Cards names (accent, good, warning, attention, light, standard, dark, black) still work."
+        "tags": {
+          "type": "array",
+          "description": "Tags shown beside the title. Each takes the same attributes as a Tag, apart from `type` and `spacing`.",
+          "items": {
+            "$ref": "#/definitions/attribute.tag"
+          }
         }
       },
       "required": [
@@ -1276,12 +1293,12 @@
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
         },
-        "badge": {
-          "type": [
-            "object",
-            "array"
-          ],
-          "description": "One badge or a list of badges, each with colour (or color) and showWhen."
+        "tags": {
+          "type": "array",
+          "description": "Tags shown under the fact. Each takes the same attributes as a Tag, apart from `type` and `spacing`.",
+          "items": {
+            "$ref": "#/definitions/attribute.tag"
+          }
         },
         "choices": {
           "type": "array",
@@ -1494,92 +1511,6 @@
         "person"
       ]
     },
-    "Input.ApiLookup": {
-      "additionalProperties": true,
-      "type": "object",
-      "description": "Lets a user look up a value via an API.",
-      "allOf": [
-        {
-          "$ref": "#/definitions/CardElement"
-        }
-      ],
-      "properties": {
-        "id": {
-          "$ref": "#/definitions/attribute.id"
-        },
-        "type": {
-          "type": "string",
-          "description": "Must be `\"Input.ApiLookup\"`.",
-          "enum": [
-            "Input.ApiLookup"
-          ]
-        },
-        "showPagination": {
-          "type": "boolean",
-          "description": "Whether or not to show pagination for the results",
-          "default": false
-        },
-        "resultsPerPage": {
-          "type": "integer",
-          "description": "Amount of results to show per page",
-          "default": 15
-        },
-        "buttonText": {
-          "type": "string",
-          "description": "Text to display for the button to launch the api lookup",
-          "default": "Go"
-        },
-        "endpoint": {
-          "type": "object",
-          "description": "The endpoint to gather results from.",
-          "properties": {
-            "name": {
-              "type": "string",
-              "description": "Name of the endpoint"
-            }
-          },
-          "required": [
-            "name"
-          ]
-        },
-        "ctxPaths": {
-          "type": "object",
-          "description": "Specify paths to data",
-          "properties": {
-            "results": {
-              "type": "string",
-              "description": "Path to the results of the api lookup"
-            },
-            "totalHits": {
-              "type": "string",
-              "description": "Path to the value of the total hits from the results of the api lookup"
-            }
-          },
-          "required": [
-            "results",
-            "totalHits"
-          ]
-        },
-        "parametersCard": {
-          "$ref": "#/definitions/AdaptiveCard"
-        },
-        "resultsCard": {
-          "$ref": "#/definitions/AdaptiveCard"
-        },
-        "showWhen": {
-          "$ref": "#/definitions/attribute.showWhen"
-        },
-        "validation": {
-          "$ref": "#/definitions/attribute.validation"
-        }
-      },
-      "required": [
-        "type",
-        "id",
-        "endpoint",
-        "ctxPaths"
-      ]
-    },
     "Input.Choice": {
       "type": "object",
       "description": "Describes a choice for use in a ChoiceSet.",
@@ -1595,13 +1526,56 @@
           "type": "string",
           "description": "Text to display."
         },
-        "icon": {
-          "type": "string",
-          "description": "Name of an icon to display for the choice."
-        },
         "value": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null"
+          ],
+          "description": "The value saved when this choice is selected. Multi-select saves a list of values."
+        },
+        "subtitle": {
+          "type": [
+            "string",
+            "array"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "Hint text under the choice. Takes a list, one line each. Radios and checkboxes only, not dropdowns."
+        },
+        "tooltip": {
+          "$ref": "#/definitions/attribute.tooltip"
+        },
+        "color": {
           "type": "string",
-          "description": "The raw value for the choice. **NOTE:** do not use a `,` in the value, since a `ChoiceSet` with `isMultiSelect` set to `true` returns a comma-delimited string of choice values."
+          "enum": [
+            "brand",
+            "ok",
+            "warn",
+            "danger",
+            "info",
+            "grey",
+            "live",
+            "link",
+            "accent",
+            "good",
+            "warning",
+            "attention",
+            "light",
+            "standard",
+            "dark",
+            "black"
+          ],
+          "description": "Colour of the radio or checkbox when selected. Brand blue when not set."
+        },
+        "showWhen": {
+          "$ref": "#/definitions/attribute.showWhen"
+        },
+        "divider": {
+          "type": "string",
+          "description": "Text on its own line above the choice, for example `or`. Radios and checkboxes only."
         }
       },
       "required": [
@@ -1641,15 +1615,21 @@
           "$ref": "#/definitions/ChoiceInputStyle"
         },
         "type": {
-          "description": "Must be `\"Input.ChoiceInput\"`.",
+          "description": "Must be `\"Input.ChoiceSet\"`.",
           "enum": [
             "Input.ChoiceSet"
           ],
           "type": "string"
         },
         "value": {
-          "type": "string",
-          "description": "The initial choice (or set of choices) that should be selected. For multi-select, specify a comma-separated string of values."
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null",
+            "array"
+          ],
+          "description": "The choice selected at the start. For multi-select, a list of values or a comma-separated string."
         },
         "title": {
           "$ref": "#/definitions/attribute.title"
@@ -1668,6 +1648,9 @@
         },
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
+        },
+        "showUnder": {
+          "$ref": "#/definitions/attribute.showUnder"
         },
         "validation": {
           "$ref": "#/definitions/attribute.validation"
@@ -1692,17 +1675,62 @@
         },
         "hideSelectAllPrompt": {
           "type": "boolean",
-          "description": "Hide the 'Select all' option."
+          "description": "Hide the \"Select all that apply.\" hint on a multi-select."
         },
         "keepSelectedColor": {
           "type": "boolean",
           "description": "Keep the choice colour when selected."
+        },
+        "noneOption": {
+          "description": "Adds a \"None of these\" option to the end of a multi-select. Selecting it clears the other choices, and selecting another choice clears it. `true` for the default text, or an object to change it.",
+          "default": false,
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "description": "Text of the option.",
+                  "default": "None of these"
+                },
+                "value": {
+                  "type": [
+                    "string",
+                    "number",
+                    "boolean"
+                  ],
+                  "description": "The value saved, in a list, when it's selected.",
+                  "default": "NONE"
+                },
+                "divider": {
+                  "type": "string",
+                  "description": "Text above the option. Checkboxes only. Empty for none.",
+                  "default": "or"
+                }
+              }
+            }
+          ]
         }
       },
       "required": [
         "type",
-        "id",
-        "choices"
+        "id"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "choices"
+          ]
+        },
+        {
+          "required": [
+            "choicesPath"
+          ]
+        }
       ]
     },
     "Input.Date": {
@@ -1758,6 +1786,9 @@
         },
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
+        },
+        "showUnder": {
+          "$ref": "#/definitions/attribute.showUnder"
         },
         "validation": {
           "$ref": "#/definitions/attribute.validation"
@@ -1824,6 +1855,9 @@
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
         },
+        "showUnder": {
+          "$ref": "#/definitions/attribute.showUnder"
+        },
         "validation": {
           "$ref": "#/definitions/attribute.validation"
         },
@@ -1846,6 +1880,85 @@
             "string"
           ],
           "description": "Lowest value allowed. For dates, a date or $TODAY."
+        }
+      },
+      "required": [
+        "type",
+        "id"
+      ]
+    },
+    "Input.Email": {
+      "additionalProperties": true,
+      "type": "object",
+      "description": "Lets a user enter an email.",
+      "allOf": [
+        {
+          "$ref": "#/definitions/CardElement"
+        },
+        {
+          "$ref": "#/definitions/CardscriptField"
+        }
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/attribute.id"
+        },
+        "type": {
+          "type": "string",
+          "description": "Must be `\"Input.Email\"`.",
+          "enum": [
+            "Input.Email"
+          ]
+        },
+        "icon": {
+          "$ref": "#/definitions/attribute.icon"
+        },
+        "title": {
+          "$ref": "#/definitions/attribute.title"
+        },
+        "subtitle": {
+          "$ref": "#/definitions/attribute.subtitle"
+        },
+        "tooltip": {
+          "$ref": "#/definitions/attribute.tooltip"
+        },
+        "tag": {
+          "$ref": "#/definitions/attribute.tag"
+        },
+        "showWhen": {
+          "$ref": "#/definitions/attribute.showWhen"
+        },
+        "showUnder": {
+          "$ref": "#/definitions/attribute.showUnder"
+        },
+        "validation": {
+          "$ref": "#/definitions/attribute.validation"
+        },
+        "onChangeResetDataPaths": {
+          "$ref": "#/definitions/attribute.onChangeResetDataPaths"
+        },
+        "editor": {
+          "type": "boolean",
+          "description": "Use a rich text editor."
+        },
+        "fillMask": {
+          "type": "boolean",
+          "description": "Show the mask characters before typing."
+        },
+        "isMultiline": {
+          "type": "boolean",
+          "description": "Multi-line text area."
+        },
+        "mask": {
+          "type": "string",
+          "description": "Input mask, for example ##-##-##."
+        },
+        "placeholder": {
+          "type": "string",
+          "description": "Avoid: it disappears as soon as the user types, and is hard to read. Put guidance in `subtitle` instead."
+        },
+        "width": {
+          "$ref": "#/definitions/attribute.width"
         }
       },
       "required": [
@@ -1888,6 +2001,9 @@
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
         },
+        "showUnder": {
+          "$ref": "#/definitions/attribute.showUnder"
+        },
         "validation": {
           "$ref": "#/definitions/attribute.validation"
         },
@@ -1922,6 +2038,82 @@
         "onUploadEndpoint": {
           "type": "object",
           "description": "State machine called after an upload."
+        }
+      },
+      "required": [
+        "type",
+        "id"
+      ]
+    },
+    "Input.Name": {
+      "additionalProperties": true,
+      "type": "object",
+      "description": "Lets a user enter a name.",
+      "allOf": [
+        {
+          "$ref": "#/definitions/CardElement"
+        }
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/attribute.id"
+        },
+        "type": {
+          "type": "string",
+          "description": "Must be `\"Input.Name\"`.",
+          "enum": [
+            "Input.Name"
+          ]
+        },
+        "icon": {
+          "$ref": "#/definitions/attribute.icon"
+        },
+        "title": {
+          "$ref": "#/definitions/attribute.title"
+        },
+        "subtitle": {
+          "$ref": "#/definitions/attribute.subtitle"
+        },
+        "tooltip": {
+          "$ref": "#/definitions/attribute.tooltip"
+        },
+        "tag": {
+          "$ref": "#/definitions/attribute.tag"
+        },
+        "showWhen": {
+          "$ref": "#/definitions/attribute.showWhen"
+        },
+        "showUnder": {
+          "$ref": "#/definitions/attribute.showUnder"
+        },
+        "validation": {
+          "$ref": "#/definitions/attribute.validation"
+        },
+        "onChangeResetDataPaths": {
+          "$ref": "#/definitions/attribute.onChangeResetDataPaths"
+        },
+        "editor": {
+          "type": "boolean",
+          "description": "Use a rich text editor."
+        },
+        "fillMask": {
+          "type": "boolean",
+          "description": "Show the mask characters before typing."
+        },
+        "isMultiline": {
+          "type": "boolean",
+          "description": "Multi-line text area."
+        },
+        "mask": {
+          "type": "string",
+          "description": "Input mask, for example ##-##-##."
+        },
+        "placeholder": {
+          "type": "string",
+          "description": "Avoid: it disappears as soon as the user types, and is hard to read. Put guidance in `subtitle` instead."
+        },
+        "width": {
+          "$ref": "#/definitions/attribute.width"
         }
       },
       "required": [
@@ -1982,6 +2174,9 @@
         },
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
+        },
+        "showUnder": {
+          "$ref": "#/definitions/attribute.showUnder"
         },
         "validation": {
           "$ref": "#/definitions/attribute.validation"
@@ -2050,6 +2245,9 @@
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
         },
+        "showUnder": {
+          "$ref": "#/definitions/attribute.showUnder"
+        },
         "validation": {
           "$ref": "#/definitions/attribute.validation"
         },
@@ -2116,6 +2314,9 @@
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
         },
+        "showUnder": {
+          "$ref": "#/definitions/attribute.showUnder"
+        },
         "validation": {
           "$ref": "#/definitions/attribute.validation"
         }
@@ -2123,6 +2324,90 @@
       "required": [
         "id",
         "type"
+      ]
+    },
+    "Input.TelephoneNumber": {
+      "additionalProperties": true,
+      "type": "object",
+      "description": "Lets a user enter a telephone number.",
+      "allOf": [
+        {
+          "$ref": "#/definitions/CardElement"
+        }
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/attribute.id"
+        },
+        "type": {
+          "type": "string",
+          "description": "Must be `\"Input.TelephoneNumber\"`.",
+          "enum": [
+            "Input.TelephoneNumber"
+          ]
+        },
+        "connectionType": {
+          "type": "string",
+          "description": "What type of phone is this number related to?.",
+          "enum": [
+            "mobile",
+            "landline"
+          ]
+        },
+        "icon": {
+          "$ref": "#/definitions/attribute.icon"
+        },
+        "title": {
+          "$ref": "#/definitions/attribute.title"
+        },
+        "subtitle": {
+          "$ref": "#/definitions/attribute.subtitle"
+        },
+        "tooltip": {
+          "$ref": "#/definitions/attribute.tooltip"
+        },
+        "tag": {
+          "$ref": "#/definitions/attribute.tag"
+        },
+        "showWhen": {
+          "$ref": "#/definitions/attribute.showWhen"
+        },
+        "showUnder": {
+          "$ref": "#/definitions/attribute.showUnder"
+        },
+        "validation": {
+          "$ref": "#/definitions/attribute.validation"
+        },
+        "onChangeResetDataPaths": {
+          "$ref": "#/definitions/attribute.onChangeResetDataPaths"
+        },
+        "editor": {
+          "type": "boolean",
+          "description": "Use a rich text editor."
+        },
+        "fillMask": {
+          "type": "boolean",
+          "description": "Show the mask characters before typing."
+        },
+        "isMultiline": {
+          "type": "boolean",
+          "description": "Multi-line text area."
+        },
+        "mask": {
+          "type": "string",
+          "description": "Input mask, for example ##-##-##."
+        },
+        "placeholder": {
+          "type": "string",
+          "description": "Avoid: it disappears as soon as the user types, and is hard to read. Put guidance in `subtitle` instead."
+        },
+        "width": {
+          "$ref": "#/definitions/attribute.width"
+        }
+      },
+      "required": [
+        "type",
+        "id"
       ]
     },
     "Input.Text": {
@@ -2197,6 +2482,9 @@
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
         },
+        "showUnder": {
+          "$ref": "#/definitions/attribute.showUnder"
+        },
         "validation": {
           "$ref": "#/definitions/attribute.validation"
         },
@@ -2262,6 +2550,9 @@
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
         },
+        "showUnder": {
+          "$ref": "#/definitions/attribute.showUnder"
+        },
         "validation": {
           "$ref": "#/definitions/attribute.validation"
         }
@@ -2304,6 +2595,9 @@
         },
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
+        },
+        "showUnder": {
+          "$ref": "#/definitions/attribute.showUnder"
         },
         "validation": {
           "$ref": "#/definitions/attribute.validation"
@@ -2386,6 +2680,10 @@
           "type": "string",
           "description": "Points to the array of data to be displayed."
         },
+        "lookup": {
+          "type": "string",
+          "description": "Id of the Action.Execute (with ctxPaths) whose results to show. Reads `data.<id>.results` unless arrayPath is given, and shows the number of results or \"No results\" (notFoundText) after a search."
+        },
         "selectionType": {
           "type": "string",
           "description": "Whether the use can select a value.",
@@ -2415,99 +2713,12 @@
               "type": "string",
               "description": "Template to render for the stamp of the list item"
             },
-            "badge": {
-              "type": [
-                "string",
-                "object",
-                "array"
-              ],
-              "description": "Badge text, or one badge or a list of badges with text, color, icon, outline and showWhen.",
+            "tags": {
+              "type": "array",
+              "description": "Tags shown on each item. Each takes the same attributes as a Tag, apart from `type` and `spacing`.",
               "items": {
-                "type": "object",
-                "properties": {
-                  "colour": {
-                    "type": "string",
-                    "enum": [
-                      "brand",
-                      "ok",
-                      "warn",
-                      "danger",
-                      "info",
-                      "grey",
-                      "live",
-                      "link",
-                      "accent",
-                      "good",
-                      "warning",
-                      "attention",
-                      "light",
-                      "standard",
-                      "dark",
-                      "black"
-                    ],
-                    "description": "Colour name: a design token (brand, ok, warn, danger, info, grey, live, link). The Adaptive Cards names (accent, good, warning, attention, light, standard, dark, black) still work. Same as color."
-                  },
-                  "color": {
-                    "type": "string",
-                    "enum": [
-                      "brand",
-                      "ok",
-                      "warn",
-                      "danger",
-                      "info",
-                      "grey",
-                      "live",
-                      "link",
-                      "accent",
-                      "good",
-                      "warning",
-                      "attention",
-                      "light",
-                      "standard",
-                      "dark",
-                      "black"
-                    ],
-                    "description": "Colour name: a design token (brand, ok, warn, danger, info, grey, live, link). The Adaptive Cards names (accent, good, warning, attention, light, standard, dark, black) still work."
-                  },
-                  "icon": {
-                    "type": "string",
-                    "description": "Material icon name."
-                  },
-                  "outline": {
-                    "type": "boolean",
-                    "description": "Outlined rather than filled."
-                  },
-                  "showWhen": {
-                    "$ref": "#/definitions/attribute.showWhen"
-                  },
-                  "text": {
-                    "type": "string",
-                    "description": "Text to show or copy."
-                  }
-                }
+                "$ref": "#/definitions/attribute.tag"
               }
-            },
-            "badgeColor": {
-              "type": "string",
-              "enum": [
-                "brand",
-                "ok",
-                "warn",
-                "danger",
-                "info",
-                "grey",
-                "live",
-                "link",
-                "accent",
-                "good",
-                "warning",
-                "attention",
-                "light",
-                "standard",
-                "dark",
-                "black"
-              ],
-              "description": "Colour name: a design token (brand, ok, warn, danger, info, grey, live, link). The Adaptive Cards names (accent, good, warning, attention, light, standard, dark, black) still work."
             }
           }
         },
@@ -2589,8 +2800,19 @@
       },
       "required": [
         "id",
-        "type",
-        "arrayPath"
+        "type"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "arrayPath"
+          ]
+        },
+        {
+          "required": [
+            "lookup"
+          ]
+        }
       ]
     },
     "Map": {
@@ -2903,12 +3125,12 @@
                 "type": "string",
                 "description": "Points to the data to be displayed in the column."
               },
-              "badge": {
-                "type": [
-                  "object",
-                  "array"
-                ],
-                "description": "One badge or a list of badges, each with colour (or color) and showWhen."
+              "tags": {
+                "type": "array",
+                "description": "Tags shown in the cell. Each takes the same attributes as a Tag, apart from `type` and `spacing`.",
+                "items": {
+                  "$ref": "#/definitions/attribute.tag"
+                }
               },
               "choices": {
                 "type": "array",
@@ -3247,6 +3469,19 @@
         "padding"
       ]
     },
+    "ButtonStyle": {
+      "type": "string",
+      "enum": [
+        "start",
+        "primary",
+        "secondary",
+        "quiet",
+        "warning",
+        "positive",
+        "standard"
+      ],
+      "description": "Button style: `start` (green, begins a form or task), `primary` (blue, the main action), `secondary` (outlined, e.g. Back or Cancel), `quiet` (text only, for minor actions) or `warning` (red, for destructive actions; say what it does, e.g. Delete audit). `positive` and `standard`, the Adaptive Cards names, still work as `start` and `secondary`. Left out, Submit is `start`, Cancel, NextTab and PreviousTab are `secondary` and other actions are `primary`. `color` changes the colour but keeps the style."
+    },
     "Tab": {
       "additionalProperties": true,
       "type": "object",
@@ -3381,6 +3616,10 @@
           "type": "string",
           "description": "Points to the array of data to be displayed."
         },
+        "lookup": {
+          "type": "string",
+          "description": "Id of the Action.Execute (with ctxPaths) whose results to show. Reads `data.<id>.results` unless arrayPath is given, and shows the number of results or \"No results\" (notFoundText) after a search."
+        },
         "rowKey": {
           "type": "string",
           "description": "The property that uniquely identifies the row."
@@ -3403,8 +3642,36 @@
                 "description": "Options, each with title and value."
               },
               "flag": {
-                "type": "string",
-                "description": "Show a flag on the item."
+                "type": "object",
+                "description": "A tag shown in the cell when the row's `field` has `value`. Takes the same attributes as a Tag, apart from `type`, `spacing` and `showWhen`.",
+                "additionalProperties": false,
+                "properties": {
+                  "field": {
+                    "type": "string",
+                    "description": "The row's field to check."
+                  },
+                  "value": {
+                    "type": "string",
+                    "description": "Show the tag when the field has this value."
+                  },
+                  "text": {
+                    "$ref": "#/definitions/Tag/properties/text"
+                  },
+                  "color": {
+                    "$ref": "#/definitions/Tag/properties/color"
+                  },
+                  "icon": {
+                    "$ref": "#/definitions/attribute.icon"
+                  },
+                  "outline": {
+                    "$ref": "#/definitions/Tag/properties/outline"
+                  }
+                },
+                "required": [
+                  "field",
+                  "value",
+                  "text"
+                ]
               },
               "format": {
                 "type": "string",
@@ -3468,8 +3735,19 @@
       "required": [
         "id",
         "type",
-        "arrayPath",
         "columns"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "arrayPath"
+          ]
+        },
+        {
+          "required": [
+            "lookup"
+          ]
+        }
       ]
     },
     "TextBlock": {
@@ -3662,15 +3940,38 @@
     },
     "attribute.icon": {
       "type": "string",
-      "description": "Material icon name, for example home."
+      "description": "Material icon name, for example home. On actions it shows before the title; with no title the action is a round icon button."
     },
     "attribute.tooltip": {
       "type": "string",
-      "description": "Help text shown on an info icon."
+      "description": "Help text. Inputs show it on an info icon. Actions show it when the pointer is over the button, and an icon-only button uses it as its name."
     },
     "attribute.showWhen": {
       "type": "string",
       "description": "Expression; the element shows only when it's true, for example data.count > 0."
+    },
+    "attribute.showUnder": {
+      "type": "object",
+      "description": "Shows this input under a choice of an Input.ChoiceSet before it in the same list of elements, while that choice is selected: under the radio or checkbox, or below a dropdown. Add `showWhen` only if there's another condition: both must be true.",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/attribute.id"
+        },
+        "value": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null"
+          ],
+          "description": "The `value` of the choice to show under."
+        }
+      },
+      "required": [
+        "id",
+        "value"
+      ]
     },
     "attribute.disableWhen": {
       "type": "string",
@@ -3755,23 +4056,23 @@
     },
     "attribute.tag": {
       "type": "object",
-      "description": "A status tag beside the input's label, e.g. \"Missing risk factor\". Takes the same attributes as a Chip, apart from `type` and `spacing`.",
+      "description": "A tag: the same attributes as a Tag, apart from `type` and `spacing`. Used for an input's tag beside its label, e.g. \"Missing risk factor\", for the tags in a TagGroup, and for the tags of a List, FactSet, MarkupTable, CardList and Collapsible.",
       "additionalProperties": false,
       "properties": {
         "text": {
-          "$ref": "#/definitions/Chip/properties/text"
+          "$ref": "#/definitions/Tag/properties/text"
         },
         "color": {
-          "$ref": "#/definitions/Chip/properties/color"
+          "$ref": "#/definitions/Tag/properties/color"
         },
         "icon": {
           "$ref": "#/definitions/attribute.icon"
         },
+        "outline": {
+          "$ref": "#/definitions/Tag/properties/outline"
+        },
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
-        },
-        "style": {
-          "$ref": "#/definitions/Chip/properties/style"
         }
       },
       "required": [
@@ -3812,6 +4113,38 @@
     },
     "attributes": {
       "description": "Shared attributes, checked on every element and action whatever its type, including nested ones.",
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "enum": [
+                  "Action.Submit",
+                  "Action.OpenUrl",
+                  "Action.Cancel",
+                  "Action.PushCard",
+                  "Action.ReplaceCard",
+                  "Action.CopyToClipboard",
+                  "Action.Execute",
+                  "Action.PrintCard",
+                  "Action.NextTab",
+                  "Action.PreviousTab"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "style": {
+                "$ref": "#/definitions/ButtonStyle"
+              }
+            }
+          }
+        }
+      ],
       "properties": {
         "id": {
           "$ref": "#/definitions/attribute.id"
@@ -3833,6 +4166,9 @@
         },
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
+        },
+        "showUnder": {
+          "$ref": "#/definitions/attribute.showUnder"
         },
         "disableWhen": {
           "$ref": "#/definitions/attribute.disableWhen"
@@ -3945,6 +4281,20 @@
         },
         "spacing": {
           "$ref": "#/definitions/SpacingStyle"
+        },
+        "size": {
+          "type": "string",
+          "description": "Icon size: small (20px), default (32px), large (48px) or extraLarge (64px).",
+          "enum": [
+            "small",
+            "default",
+            "large",
+            "extraLarge"
+          ]
+        },
+        "altText": {
+          "type": "string",
+          "description": "What the icon means, read by screen readers. Leave out when the icon is decorative (its meaning is in the text beside it): screen readers then skip it."
         }
       },
       "required": [
@@ -4099,7 +4449,7 @@
     "Pagination": {
       "additionalProperties": true,
       "type": "object",
-      "description": "Page numbers for a paged list or table. Changing page calls a state machine (endpoint).",
+      "description": "Page numbers for a paged list or table. With `lookup`, pages through that lookup's results; otherwise changing page calls a state machine (endpoint).",
       "properties": {
         "type": {
           "type": "string",
@@ -4129,6 +4479,10 @@
             "black"
           ],
           "description": "Colour name: a design token (brand, ok, warn, danger, info, grey, live, link). The Adaptive Cards names (accent, good, warning, attention, light, standard, dark, black) still work."
+        },
+        "lookup": {
+          "type": "string",
+          "description": "Id of the Action.Execute (with ctxPaths) to page through. Sets page, totalPages and endpoint, and disables the pages while searching."
         },
         "endpoint": {
           "type": "object",
@@ -4289,6 +4643,9 @@
         },
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
+        },
+        "showUnder": {
+          "$ref": "#/definitions/attribute.showUnder"
         },
         "spacing": {
           "$ref": "#/definitions/SpacingStyle"
@@ -4459,6 +4816,9 @@
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
         },
+        "showUnder": {
+          "$ref": "#/definitions/attribute.showUnder"
+        },
         "validation": {
           "$ref": "#/definitions/attribute.validation"
         }
@@ -4511,13 +4871,7 @@
           "$ref": "#/definitions/attribute.showWhen"
         },
         "style": {
-          "type": "string",
-          "enum": [
-            "positive",
-            "primary",
-            "standard"
-          ],
-          "description": "Visual style."
+          "$ref": "#/definitions/ButtonStyle"
         },
         "text": {
           "type": "string",
@@ -4525,22 +4879,28 @@
         },
         "title": {
           "$ref": "#/definitions/attribute.title"
+        },
+        "icon": {
+          "$ref": "#/definitions/attribute.icon"
+        },
+        "tooltip": {
+          "$ref": "#/definitions/attribute.tooltip"
         }
       },
       "required": [
         "type"
       ]
     },
-    "Action.ApiLookup": {
+    "Action.Execute": {
       "additionalProperties": true,
       "type": "object",
-      "description": "Runs a state machine and puts its result in the card data, without leaving the card.",
+      "description": "Asks the host to run something (in Tymly, a state machine) and puts the result in the card data, without leaving the card: refresh, calculate, suggest, validate or search. Unlike the Adaptive Cards Action.Execute (verb and data, the host replies with a card), it takes stateMachineName and input. With an `id` and `ctxPaths` it is a lookup: its search fields are ordinary inputs, its state is kept in `data.<id>` (`results`, `summary.totalHits`, `pagination`, `loading`, `searched`), and `List`, `Table` and `Pagination` show it with `lookup`.",
       "properties": {
         "type": {
           "type": "string",
-          "description": "Must be `\"Action.ApiLookup\"`.",
+          "description": "Must be `\"Action.Execute\"`.",
           "enum": [
-            "Action.ApiLookup"
+            "Action.Execute"
           ]
         },
         "color": {
@@ -4575,6 +4935,59 @@
           "type": "object",
           "description": "Input passed to the state machine. Values starting $. read card data."
         },
+        "ctxPaths": {
+          "type": "object",
+          "description": "Makes this a lookup (needs `id`): where the state machine returns the results and the total. Results go to `data.<id>.results`, the total to `data.<id>.summary.totalHits`.",
+          "properties": {
+            "results": {
+              "type": "string",
+              "description": "Path to the results in the state machine output."
+            },
+            "totalHits": {
+              "type": "string",
+              "description": "Path to the total number of results. Without it, the number of results."
+            }
+          },
+          "required": [
+            "results"
+          ]
+        },
+        "resultsPerPage": {
+          "type": "integer",
+          "description": "Lookups: results per page. The state machine gets `page`, `offset` and `limit` in its input."
+        },
+        "sendLocation": {
+          "type": "boolean",
+          "default": false,
+          "description": "Lookups: sends the user's location as `$GEOLOCATION` (`{ lat, lng }`, or null)."
+        },
+        "validateInputs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Ids of the inputs to check before running. Only these are checked, not the whole card."
+        },
+        "searchAsYouType": {
+          "type": "boolean",
+          "default": false,
+          "description": "Lookups: searches a moment after the search fields stop changing, as well as on the button."
+        },
+        "debounce": {
+          "type": "integer",
+          "default": 500,
+          "description": "Lookups with searchAsYouType: milliseconds to wait after the last change."
+        },
+        "showClear": {
+          "type": "boolean",
+          "default": false,
+          "description": "Lookups: shows a Clear button that puts the search fields back to their defaults and clears the results."
+        },
+        "clearTitle": {
+          "type": "string",
+          "default": "Clear",
+          "description": "Lookups: label for the Clear button."
+        },
         "showWhen": {
           "$ref": "#/definitions/attribute.showWhen"
         },
@@ -4583,21 +4996,36 @@
           "description": "State machine to start."
         },
         "style": {
-          "type": "string",
-          "enum": [
-            "positive",
-            "primary",
-            "standard"
-          ],
-          "description": "Visual style."
+          "$ref": "#/definitions/ButtonStyle"
         },
         "title": {
           "$ref": "#/definitions/attribute.title"
+        },
+        "icon": {
+          "$ref": "#/definitions/attribute.icon"
+        },
+        "tooltip": {
+          "$ref": "#/definitions/attribute.tooltip"
         }
       },
       "required": [
-        "type"
-      ]
+        "type",
+        "stateMachineName"
+      ],
+      "dependencies": {
+        "ctxPaths": [
+          "id"
+        ],
+        "resultsPerPage": [
+          "ctxPaths"
+        ],
+        "searchAsYouType": [
+          "ctxPaths"
+        ],
+        "showClear": [
+          "ctxPaths"
+        ]
+      }
     },
     "Action.PrintCard": {
       "additionalProperties": true,
@@ -4643,16 +5071,16 @@
           "$ref": "#/definitions/attribute.showWhen"
         },
         "style": {
-          "type": "string",
-          "enum": [
-            "positive",
-            "primary",
-            "standard"
-          ],
-          "description": "Visual style."
+          "$ref": "#/definitions/ButtonStyle"
         },
         "title": {
           "$ref": "#/definitions/attribute.title"
+        },
+        "icon": {
+          "$ref": "#/definitions/attribute.icon"
+        },
+        "tooltip": {
+          "$ref": "#/definitions/attribute.tooltip"
         }
       },
       "required": [
@@ -4703,16 +5131,16 @@
           "$ref": "#/definitions/attribute.showWhen"
         },
         "style": {
-          "type": "string",
-          "enum": [
-            "positive",
-            "primary",
-            "standard"
-          ],
-          "description": "Visual style."
+          "$ref": "#/definitions/ButtonStyle"
         },
         "title": {
           "$ref": "#/definitions/attribute.title"
+        },
+        "icon": {
+          "$ref": "#/definitions/attribute.icon"
+        },
+        "tooltip": {
+          "$ref": "#/definitions/attribute.tooltip"
         }
       },
       "required": [
@@ -4763,16 +5191,16 @@
           "$ref": "#/definitions/attribute.showWhen"
         },
         "style": {
-          "type": "string",
-          "enum": [
-            "positive",
-            "primary",
-            "standard"
-          ],
-          "description": "Visual style."
+          "$ref": "#/definitions/ButtonStyle"
         },
         "title": {
           "$ref": "#/definitions/attribute.title"
+        },
+        "icon": {
+          "$ref": "#/definitions/attribute.icon"
+        },
+        "tooltip": {
+          "$ref": "#/definitions/attribute.tooltip"
         }
       },
       "required": [
