@@ -17,7 +17,7 @@ const errorsOf = result => result.errors
 
 // Against the element's own definition: a card only checks the shared attributes
 const elementErrors = element =>
-  validate(element, { $ref: `#/definitions/${element.type}`, definitions: schema.definitions }).errors.length
+  validate(element, { id: schema.id, $ref: `#/definitions/${element.type}`, definitions: schema.definitions }).errors.length
 
 describe('Shared attribute definitions', () => {
   it('defines each shared attribute once, with a type and description', () => {
