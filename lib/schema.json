@@ -762,16 +762,7 @@
                   "$ref": "#/definitions/Input.FileUpload"
                 },
                 {
-                  "$ref": "#/definitions/Input.Email"
-                },
-                {
-                  "$ref": "#/definitions/Input.Name"
-                },
-                {
                   "$ref": "#/definitions/Input.Signature"
-                },
-                {
-                  "$ref": "#/definitions/Input.TelephoneNumber"
                 },
                 {
                   "$ref": "#/definitions/Input.DateTime"
@@ -1887,85 +1878,6 @@
         "id"
       ]
     },
-    "Input.Email": {
-      "additionalProperties": true,
-      "type": "object",
-      "description": "Lets a user enter an email.",
-      "allOf": [
-        {
-          "$ref": "#/definitions/CardElement"
-        },
-        {
-          "$ref": "#/definitions/CardscriptField"
-        }
-      ],
-      "properties": {
-        "id": {
-          "$ref": "#/definitions/attribute.id"
-        },
-        "type": {
-          "type": "string",
-          "description": "Must be `\"Input.Email\"`.",
-          "enum": [
-            "Input.Email"
-          ]
-        },
-        "icon": {
-          "$ref": "#/definitions/attribute.icon"
-        },
-        "title": {
-          "$ref": "#/definitions/attribute.title"
-        },
-        "subtitle": {
-          "$ref": "#/definitions/attribute.subtitle"
-        },
-        "tooltip": {
-          "$ref": "#/definitions/attribute.tooltip"
-        },
-        "tag": {
-          "$ref": "#/definitions/attribute.tag"
-        },
-        "showWhen": {
-          "$ref": "#/definitions/attribute.showWhen"
-        },
-        "showUnder": {
-          "$ref": "#/definitions/attribute.showUnder"
-        },
-        "validation": {
-          "$ref": "#/definitions/attribute.validation"
-        },
-        "onChangeResetDataPaths": {
-          "$ref": "#/definitions/attribute.onChangeResetDataPaths"
-        },
-        "editor": {
-          "type": "boolean",
-          "description": "Use a rich text editor."
-        },
-        "fillMask": {
-          "type": "boolean",
-          "description": "Show the mask characters before typing."
-        },
-        "isMultiline": {
-          "type": "boolean",
-          "description": "Multi-line text area."
-        },
-        "mask": {
-          "type": "string",
-          "description": "Input mask, for example ##-##-##."
-        },
-        "placeholder": {
-          "type": "string",
-          "description": "Avoid: it disappears as soon as the user types, and is hard to read. Put guidance in `subtitle` instead."
-        },
-        "width": {
-          "$ref": "#/definitions/attribute.width"
-        }
-      },
-      "required": [
-        "type",
-        "id"
-      ]
-    },
     "Input.FileUpload": {
       "additionalProperties": true,
       "type": "object",
@@ -2038,82 +1950,6 @@
         "onUploadEndpoint": {
           "type": "object",
           "description": "State machine called after an upload."
-        }
-      },
-      "required": [
-        "type",
-        "id"
-      ]
-    },
-    "Input.Name": {
-      "additionalProperties": true,
-      "type": "object",
-      "description": "Lets a user enter a name.",
-      "allOf": [
-        {
-          "$ref": "#/definitions/CardElement"
-        }
-      ],
-      "properties": {
-        "id": {
-          "$ref": "#/definitions/attribute.id"
-        },
-        "type": {
-          "type": "string",
-          "description": "Must be `\"Input.Name\"`.",
-          "enum": [
-            "Input.Name"
-          ]
-        },
-        "icon": {
-          "$ref": "#/definitions/attribute.icon"
-        },
-        "title": {
-          "$ref": "#/definitions/attribute.title"
-        },
-        "subtitle": {
-          "$ref": "#/definitions/attribute.subtitle"
-        },
-        "tooltip": {
-          "$ref": "#/definitions/attribute.tooltip"
-        },
-        "tag": {
-          "$ref": "#/definitions/attribute.tag"
-        },
-        "showWhen": {
-          "$ref": "#/definitions/attribute.showWhen"
-        },
-        "showUnder": {
-          "$ref": "#/definitions/attribute.showUnder"
-        },
-        "validation": {
-          "$ref": "#/definitions/attribute.validation"
-        },
-        "onChangeResetDataPaths": {
-          "$ref": "#/definitions/attribute.onChangeResetDataPaths"
-        },
-        "editor": {
-          "type": "boolean",
-          "description": "Use a rich text editor."
-        },
-        "fillMask": {
-          "type": "boolean",
-          "description": "Show the mask characters before typing."
-        },
-        "isMultiline": {
-          "type": "boolean",
-          "description": "Multi-line text area."
-        },
-        "mask": {
-          "type": "string",
-          "description": "Input mask, for example ##-##-##."
-        },
-        "placeholder": {
-          "type": "string",
-          "description": "Avoid: it disappears as soon as the user types, and is hard to read. Put guidance in `subtitle` instead."
-        },
-        "width": {
-          "$ref": "#/definitions/attribute.width"
         }
       },
       "required": [
@@ -2324,90 +2160,6 @@
       "required": [
         "id",
         "type"
-      ]
-    },
-    "Input.TelephoneNumber": {
-      "additionalProperties": true,
-      "type": "object",
-      "description": "Lets a user enter a telephone number.",
-      "allOf": [
-        {
-          "$ref": "#/definitions/CardElement"
-        }
-      ],
-      "properties": {
-        "id": {
-          "$ref": "#/definitions/attribute.id"
-        },
-        "type": {
-          "type": "string",
-          "description": "Must be `\"Input.TelephoneNumber\"`.",
-          "enum": [
-            "Input.TelephoneNumber"
-          ]
-        },
-        "connectionType": {
-          "type": "string",
-          "description": "What type of phone is this number related to?.",
-          "enum": [
-            "mobile",
-            "landline"
-          ]
-        },
-        "icon": {
-          "$ref": "#/definitions/attribute.icon"
-        },
-        "title": {
-          "$ref": "#/definitions/attribute.title"
-        },
-        "subtitle": {
-          "$ref": "#/definitions/attribute.subtitle"
-        },
-        "tooltip": {
-          "$ref": "#/definitions/attribute.tooltip"
-        },
-        "tag": {
-          "$ref": "#/definitions/attribute.tag"
-        },
-        "showWhen": {
-          "$ref": "#/definitions/attribute.showWhen"
-        },
-        "showUnder": {
-          "$ref": "#/definitions/attribute.showUnder"
-        },
-        "validation": {
-          "$ref": "#/definitions/attribute.validation"
-        },
-        "onChangeResetDataPaths": {
-          "$ref": "#/definitions/attribute.onChangeResetDataPaths"
-        },
-        "editor": {
-          "type": "boolean",
-          "description": "Use a rich text editor."
-        },
-        "fillMask": {
-          "type": "boolean",
-          "description": "Show the mask characters before typing."
-        },
-        "isMultiline": {
-          "type": "boolean",
-          "description": "Multi-line text area."
-        },
-        "mask": {
-          "type": "string",
-          "description": "Input mask, for example ##-##-##."
-        },
-        "placeholder": {
-          "type": "string",
-          "description": "Avoid: it disappears as soon as the user types, and is hard to read. Put guidance in `subtitle` instead."
-        },
-        "width": {
-          "$ref": "#/definitions/attribute.width"
-        }
-      },
-      "required": [
-        "type",
-        "id"
       ]
     },
     "Input.Text": {
