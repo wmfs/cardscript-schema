@@ -101,6 +101,31 @@ To keep an answer when it's hidden, set `keepWhenHidden` on the input. On a cont
 { "type": "Input.Text", "id": "reason", "showWhen": "data.status === 'OPEN'", "keepWhenHidden": true }
 ```
 
+## <a name="dates"></a>Dates and times
+
+`dates` is the one place that reads dates and times and works out their `min` and `max`. The host app's date inputs, cardscript-to-vuelidate and the error messages all use it, so they can't disagree.
+
+```javascript
+const { dates } = require('@wmfs/cardscript-schema')
+
+const element = { type: 'Input.DateTime', id: 'visitedAt', max: '$NOW' }
+dates.check(element, '2026-12-15T14:30:00+00:00', data) // null: nothing wrong
+dates.check(element, '31/2/2026 14:30', data)           // { rule: 'realDate', problem: 'real' }
+```
+
+| `min` or `max` | `Input.Date` | `Input.DateTime` | `Input.Time` |
+|---|---|---|---|
+| `$TODAY` | Today | Any time today | Ignored |
+| `$NOW` | Today | This minute | This minute |
+| `$.path` (another answer, or card data) | Compares the day | Compares the date and time | Compares the time |
+| A fixed value | `2026-01-31` | `2026-01-31` (any time that day) or `2026-01-31T09:00:00` | `09:00` |
+
+- Limits are worked out when checking, in local time, so a card left open overnight is right. A `$.` path with no date in it is no limit
+- While what the user typed isn't a real date, the answer is `null` and what they typed (`31/2/2026`, or `31//2026` when the month is missing) is in `data.<id>_$TYPED` (`typedKey(id)`). The answer fails `realDate`, so it can't be submitted
+- `check(element, value, data, now)`: what's wrong, as `{ rule, ... }`, or `null`. `rule` is `realDate`, `minimumDate` or `maximumDate`
+- `Input.DateRange` saves two dates, under `startId` and `endId`. `checkRange(element, data, now)` checks each end, then that the end isn't before the start (`rangeOrder`), then `maxDays` (`rangeLength`). Either end can be empty, unless `validation.required` is set. The end date means the whole of that day
+- `read(value, kind)`: a saved or typed answer. `isDayAllowed` and `isTimeAllowed`: for a calendar and a clock. `toSaved(date)`: the format to save
+
 ## <a name="action-buttons"></a>Action buttons
 
 Every action that shows a button (`Action.Submit`, `Action.Cancel`, `Action.PushCard` and the rest) takes the same `style`, `icon` and `tooltip` (`definitions.ButtonStyle`).
@@ -164,9 +189,9 @@ Cards never call a backend themselves. When a card needs to open something, fetc
 | `launch` | `clickToLaunch` (also a Map's `markerActionLabel`) | `mode`, `launch` (the item's first launch, or `null`) | Open it, without ending the current card |
 | `fetch` | `Action.Execute`, `Pagination` | `endpoint` (`{ stateMachineName, input }`), `key?`, `validateInputs?` | Check only the `validateInputs` fields (`vm.v$.data[id]`), then run it and merge the result into the card data. While it runs, set `internals.executing[key]` (after a short delay) to show the button's spinner |
 | `fetch` | `Action.Execute`, `Pagination` (a lookup: `id` and `ctxPaths`) | `lookup` (`{ id, stateMachineName, input, ctxPaths, resultsPerPage?, sendLocation?, validateInputs? }`) | Run it and put the results in `data[id]` (see Lookups). `Action.Execute` starts at page 1; `Pagination` fetches `data[id].pagination.page` |
-| `fetch` | `Input.ChoiceSet`, `Input.Date`, `Input.DateTime` | `endpoint` (`onSelectionEndpoint`: `{ name, params }`; `params` use `{{ }}` templates) | As above. Sent after the new value is in the card data |
+| `fetch` | `Input.ChoiceSet`, `Input.Date`, `Input.DateTime` | `endpoint` (`onSelectionEndpoint`: `{ name, params }`; `params` use `{{ }}` templates) | As above. Sent after the new value is in the card data. For a date, only once it's a real date |
 | `fetch` | `List` | `endpoint` (`onSelectionEndpoint`) | As above, with the whole card data as input |
-| `reset` | `Action.Execute` (showClear) | `lookup` (id), `fields` (search field ids) | Put the fields back to the card's starting values (and their `SelectedChoices`, `_$DATE` and `Selected` values), and `data[lookup]` back to its starting state |
+| `reset` | `Action.Execute` (showClear) | `lookup` (id), `fields` (search field ids) | Put the fields back to the card's starting values (and their `SelectedChoices`, `_$TYPED` and `Selected` values), and `data[lookup]` back to its starting state |
 | `upload` | `Input.FileUpload` | `id`, `endpoint` (`onUploadEndpoint` or `null`), `fields` (extra fields, `[{ name, value }]`) | Return the form fields to send with the upload |
 
 To add a request: use `hostRequest` in the builder, add a row here, and handle it in each host app.

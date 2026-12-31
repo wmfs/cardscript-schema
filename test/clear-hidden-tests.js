@@ -165,18 +165,17 @@ describe('Clearing hidden answers (sc-35471)', () => {
     const hide = [{ show: false }]
     const showWhen = 'data.show'
 
-    it('chosen titles, day, month and year, and a signature\'s name', () => {
+    it('chosen titles, an unfinished date, and a signature\'s name', () => {
       const items = [
         { type: 'Input.ChoiceSet', id: 'a', choicesPath: 'data.list', showWhen },
-        { type: 'Input.Date', id: 'b', theme: 'GDS', showWhen },
+        { type: 'Input.Date', id: 'b', showWhen },
         { type: 'Input.Signature', id: 'c', allowNameInput: true, showWhen },
         { type: 'Input.Signature', id: 'd', showWhen }
       ]
-      const empty = { date: null, month: null, year: null }
       const result = submit(items,
-        { show: true, a: 1, aSelectedChoices: [{}], b: '2026-01-02', b_$DATE: { date: 2 }, c: 'img', cName: 'Sam', d: 'img', dName: 'not the signature\'s' },
-        hide, { aSelectedChoices: [], b_$DATE: empty })
-      expect(result).to.eql({ show: false, a: null, aSelectedChoices: [], b: null, b_$DATE: empty, c: null, cName: null, d: null, dName: 'not the signature\'s' })
+        { show: true, a: 1, aSelectedChoices: [{}], b: null, b_$TYPED: '31/2', c: 'img', cName: 'Sam', d: 'img', dName: 'not the signature\'s' },
+        hide, { aSelectedChoices: [] })
+      expect(result).to.eql({ show: false, a: null, aSelectedChoices: [], b: null, b_$TYPED: null, c: null, cName: null, d: null, dName: 'not the signature\'s' })
     })
 
     it('selections in a list', () => {
@@ -211,5 +210,16 @@ describe('Clearing hidden answers (sc-35471)', () => {
     const find = { results: [] }
     expect(submit(items, data, [{ show: false }], { find })).to.eql({ show: false, find, run: 1 })
     expect(submit(items, data, [{ show: false }]).find).to.eql({ results: [1] })
+  })
+})
+
+describe('Clearing a hidden date range (sc-34894)', () => {
+  it('clears both of its answers', () => {
+    const body = [
+      choice('wants', [true, false]),
+      { type: 'Input.DateRange', id: 'dates', startId: 'from', endId: 'to', showWhen: 'data.wants === true' }
+    ]
+    expect(submit(body, {}, [{ wants: true }, { from: '2026-12-01', to: '2026-12-02' }, { wants: false }]))
+      .to.eql({ wants: false, from: null, to: null })
   })
 })
